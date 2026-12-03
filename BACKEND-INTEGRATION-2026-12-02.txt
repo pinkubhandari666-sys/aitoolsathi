@@ -1,0 +1,21 @@
+AIToolSathi backend integration
+
+- Replaced the old ghostscript-backend implementation with the supplied backend v1.7.0.
+- Existing frontend API URL remains https://aitoolsathi-pdf-api.onrender.com.
+- Existing frontend endpoint paths remain /compress, /compress-jpeg and /compress-image.
+- PDF upload limit configured to 250 MB using MAX_UPLOAD_MB=250.
+- Image upload limit remains separately controlled by MAX_IMAGE_UPLOAD_MB (backend default 20 MB).
+- Website pages, designs, SEO files and other frontend features were retained from the supplied website ZIP.
+
+Deploy: push the complete website package to GitHub, then deploy the Render Blueprint using the root render.yaml (rootDir: ghostscript-backend). Verify /health and test each compression endpoint after deployment.
+
+Note: 250 MB is the configured upload ceiling, not a guarantee that every 250 MB PDF can finish compression on a free Render instance; memory, CPU and request duration still depend on the PDF and hosting plan.
+
+
+AUDIT FIXES APPLIED (2026-12-02)
+- PDF uploads are streamed to a temporary file in 1 MB chunks, capped at MAX_UPLOAD_MB (250 MB by Render configuration), instead of holding the full PDF upload in a second in-memory bytes buffer.
+- A single-process semaphore serializes large PDF upload/compression jobs to reduce concurrent memory pressure.
+- CORS exposes compression result headers to the browser (original size, compressed size, target status, DPI/quality and output format).
+- Ghostscript per-profile timeout increased to 180 seconds. Hosting request/memory limits still apply; 250 MB is the configured upload cap, not a guarantee every 250 MB PDF will finish on the Free instance.
+- Gemini 3.8 Flash is now used only by the dedicated AI Document Maker function. AI Writer, Ask PDF and PDF Summary use the 3.6/3.5 fallback chain.
+- Added a lightweight per-instance 15-requests-per-hour throttle to the dedicated AI Document Maker function. This is not a global distributed quota and can reset when the serverless instance is recycled.

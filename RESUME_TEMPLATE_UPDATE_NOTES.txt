@@ -1,0 +1,71 @@
+AIToolSathi Resume Maker Update
+
+Added the screenshot-matched "Navy & Gold — Classic Sidebar" resume template.
+
+Included in both:
+- Homepage Resume Maker modal (index.html)
+- Dedicated Resume Maker page (resume-maker/index.html)
+
+Design elements:
+- Light grey main column with navy right sidebar
+- Gold vertical accent and gold section rules
+- Large serif FULL NAME heading and spaced professional title
+- Profile, Professional Experience, then Education in the requested order
+- Circular photo/initials badge
+- Contact, Key Skills with proficiency bars, Tools, and Languages in sidebar
+- Optional Availability field and References on request text
+
+Existing tools and other site pages were left unchanged.
+
+Validation performed:
+- JavaScript syntax checks passed for homepage and dedicated Resume Maker page.
+- Mock PDF-renderer tests passed for both implementations, confirming key sections are generated.
+- ZIP archive integrity checked after packaging.
+
+
+Added: Premium Detailed — Photo + Education + Internship template.
+
+Integrated into both:
+- Homepage Resume Maker modal (index.html)
+- Dedicated Resume Maker page (resume-maker/index.html)
+
+New editable sections:
+- Internship Experience (role, organization, location, start/end dates, duration, responsibilities/projects)
+- Projects (title, role, date, link, description/outcome)
+- Certifications & Courses (name, issuer, issue date, credential ID/URL, details)
+- Personal Details (DOB, gender, nationality, marital status)
+
+PDF renderer:
+- New premium navy header and navy left sidebar with gold accent
+- Circular profile photo in the header
+- Detailed Education History and separate Internship Experience sections
+- Projects and Certifications sections
+- Skills, tools, languages, references and personal details in sidebar
+
+The original templates and other tool files were retained.
+
+
+2026-11-29: Added two additional detailed resume designs in both homepage and dedicated Resume Maker:
+- Emerald Editorial — Photo + Timeline
+- Burgundy Executive — Photo + Sidebar
+Both use the same editable resume fields and PDF renderer, including education history, internship experience, work experience, projects, certifications, skills, tools, languages, personal details, references, hobbies, and declaration.
+
+
+Audit correction 2026-11-29:
+- Removed duplicate Hobbies, References, and Declaration PDF sections from the dedicated Resume Maker renderer.
+- Updated the form validation so Hobbies or Declaration are counted as entered details.
+- Rechecked homepage and dedicated page inline JavaScript syntax.
+
+2026-11-30: Resume renderer correction for Executive Premium, Creative Portfolio,
+Canva Modern — Photo Header, and Canva Pro — Photo Sidebar.
+- Both homepage and dedicated Resume Maker now pass the structured resume data
+  object to the same full-detail PDF renderer for these four templates.
+- Preview and downloaded PDF use the same renderer for these template IDs.
+- Restored output of education, work experience, internships, projects,
+  certifications, skills, tools, languages, references, personal details,
+  hobbies, declaration, and additional details.
+- Added template-specific header/sidebar/photo handling for the four layouts.
+- Removed duplicate Hobbies and Declaration object keys in the dedicated page.
+- Verified JavaScript syntax for all inline scripts on both pages and checked
+  required renderer/data-field wiring. Browser PDF visual rendering remains to
+  be verified in the deployed site with actual user-entered data.
