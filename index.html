@@ -654,7 +654,7 @@ const ATS_SEO_PAGES = {
 </style>
 <style>#aits-original-guide{padding:42px 0;background:#f8fafc}#aits-original-guide .wrap{max-width:1040px;margin:auto;padding:0 20px}#aits-original-guide h2{font-size:1.65rem;margin:0 0 16px}#aits-original-guide p{line-height:1.75;color:#435064;margin:0 0 14px}</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3773073955353988"
      crossorigin="anonymous"></script>
-<style>.invoice-global-link{display:inline-block;margin:6px 10px;padding:8px 12px;border-radius:9px;background:#f1efff;color:#4b3cc4!important;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #ddd9ff}.invoice-global-link:hover{background:#e7e2ff}</style></head><body>
+<style>.invoice-global-link{display:inline-block;margin:6px 10px;padding:8px 12px;border-radius:9px;background:#f1efff;color:#4b3cc4!important;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #ddd9ff}.invoice-global-link:hover{background:#e7e2ff}</style><style id="resume-dynamic-form-css">.resume-personal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.resume-dynamic-section{border:1px solid #e3e7ef;border-radius:12px;padding:14px;margin:14px 0;background:#fff}.resume-dynamic-section h3{margin:0 0 10px}.resume-entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;border:1px solid #e6e9ef;border-radius:10px;padding:10px;margin:8px 0}.resume-entry input,.resume-entry textarea{width:100%;min-width:0;padding:9px;border:1px solid #d7dce5;border-radius:7px}.resume-entry textarea{grid-column:1/-1}.resume-remove{background:#fee2e2;color:#991b1b;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}.resume-dynamic-section>.btn{margin-top:5px}@media(max-width:560px){.resume-entry{grid-template-columns:1fr 1fr}.resume-entry textarea{grid-column:1/-1}}</style></head><body>
 <header><div class="wrap nav"><a class="logo" href="#">AI <b>Tool Saathi</b></a><nav><a href="#ai">AI Tools</a><a href="#pdf">PDF Tools</a><a href="#image">Image Tools</a><a href="#docs">Document Tools</a></nav><div class="auth-actions"><button class="auth-btn primary" id="loginOpen">Login / Sign up</button><div class="auth-user" id="authUser"><div class="auth-profile"><img alt="" class="auth-avatar" id="authAvatar"/><span id="authName"></span><button id="logoutBtn">Logout</button></div></div></div></div></header>
 <main><section class="hero"><div class="wrap"><span class="badge">AI + PDF + Image + Document Tools</span><h1>Everything you need in one smart toolbox.</h1><p>Create, convert, compress, edit and use AI tools from one simple, mobile-friendly website.</p><div class="search"><input id="search" placeholder="Search tools: Merge PDF, Resize Image..."/><button class="btn" onclick="filterTools()">Search</button></div></div></section>
 <section><div class="wrap"><div class="head"><h2>Popular Tools</h2><p>Start quickly with the most useful tools.</p></div><div class="grid">
@@ -972,7 +972,7 @@ const templates={
 'Ask PDF':`<div class="field"><label>Upload a PDF</label><input id="tf" type="file" accept=".pdf,application/pdf"><div class="mini">Select a text-based PDF. Scanned PDFs may need OCR before you can ask questions.</div></div><div class="field"><label>Your question about this PDF</label><textarea id="askPdfQuestion" rows="3" placeholder="Ask a question based on the uploaded PDF…"></textarea></div><div class="row"><div class="field"><label>Answer language</label><select id="askPdfLanguage"><option>Match my question</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><button class="btn" id="go">Ask Gemini about this PDF</button><div id="st" class="status">Upload a PDF and enter a question. The answer will be based on the extracted PDF text.</div><div class="field"><label>Answer</label><textarea id="askPdfAnswer" rows="12" placeholder="Your answer will appear here…"></textarea></div>`,
 'PDF Summary':`<div class="field"><label>Upload a PDF</label><input id="tf" type="file" accept=".pdf,application/pdf"><div class="mini">Select a text-based PDF. Scanned PDFs may need OCR before summarizing.</div></div><div class="row"><div class="field"><label>Summary length</label><select id="summaryLength"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="detailed">Detailed</option></select></div><div class="field"><label>Output language</label><select id="summaryLanguage"><option>Match document</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><button class="btn" id="go">Summarize PDF with Gemini</button><div id="st" class="status">Upload a PDF to create an AI summary.</div><div class="field"><label>PDF Summary</label><textarea id="pdfSummaryOutput" rows="16" placeholder="Your summary will appear here…"></textarea></div>`,
 
-'Resume Maker':`<div class="row"><div class="field"><label>Resume template</label><select id="resumeTemplate"><option value="professional">Professional — Clean</option><option value="modern">Modern — Stylish</option><option value="simple">Simple — Basic</option><option value="swiss">Swiss</option><option value="serif">Serif</option><option value="coral">Coral</option><option value="spearmint">Spearmint</option><option value="modernWriter">Modern Writer</option><option value="nova">Nova Inspired</option><option value="executive">Executive Premium</option><option value="creative">Creative Portfolio</option><option value="canvaModern">Canva Modern — Photo Header</option><option value="canvaSidebar">Canva Pro — Photo Sidebar</option></select></div></div><div id="resumeTemplateGallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0 18px"><div class="resume-template-card" data-template="professional" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial;color:#222"><div style="font-size:15px;font-weight:700">YOUR NAME</div><div style="font-size:6px;margin:4px 0">Mobile · Email</div><hr><b>PROFILE</b><div style="height:22px"></div><b>SKILLS</b><div style="height:22px"></div><b>EXPERIENCE</b></div><div style="font-size:12px;margin-top:5px">Professional</div></div><div class="resume-template-card" data-template="modern" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial"><div style="background:#5b3fd1;color:#fff;padding:5px;font-size:13px;font-weight:700">YOUR NAME</div><div style="margin-top:7px"><b>EXPERIENCE</b><div style="height:22px"></div><b>EDUCATION</b><div style="height:22px"></div></div></div><div style="font-size:12px;margin-top:5px">Modern</div></div><div class="resume-template-card" data-template="simple" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial;color:#222"><div style="font-size:14px;font-weight:700;text-align:center">YOUR NAME</div><hr><b>SKILLS</b><div style="height:25px"></div><b>EDUCATION</b><div style="height:25px"></div></div><div style="font-size:12px;margin-top:5px">Simple</div></div></div><div class="field" id="resumePhotoWrap"><label>Profile / Passport Photo (optional)</label><input id="resumePhoto" type="file" accept="image/*"><div class="mini">Photo selected template ke layout ke hisaab se resume mein add hogi. Best result ke liye clear, front-facing photo upload karein.</div><div id="resumePhotoPreview" style="display:none;margin-top:8px"><img id="resumePhotoPreviewImg" alt="Resume photo preview" style="width:84px;height:84px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #0f766e;box-shadow:0 2px 8px #0002"></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px"><div class="field"><label>Full Name *</label><input id="resumeName" value="Rahul Kumar" placeholder="Rahul Kumar"></div><div class="field"><label>Mobile</label><input id="resumeMobile" placeholder="9876543210"></div><div class="field"><label>Email</label><input id="resumeEmail" placeholder="name@email.com"></div><div class="field"><label>Father Name</label><input id="resumeFather" placeholder="Father's name"></div><div class="field"><label>Date of Birth</label><input id="resumeDob" placeholder="DD/MM/YYYY"></div><div class="field"><label>Qualification</label><input id="resumeQualification" placeholder="B.Sc / ITI / 12th"></div></div><div class="field"><label>Address</label><textarea id="resumeAddress" rows="2" placeholder="Village, District, State"></textarea></div><div class="field"><label>Career Objective</label><textarea id="resumeObjective" rows="3" placeholder="A short professional objective"></textarea></div><div class="field"><label>Skills</label><textarea id="resumeSkills" rows="3" placeholder="Computer, MS Office, Communication, etc."></textarea></div><div class="field"><label>Experience</label><textarea id="resumeExperience" rows="3" placeholder="Company, post, experience details"></textarea></div><div class="field"><label>Education details</label><textarea id="resumeEducation" rows="4" placeholder="Matric | JAC | 2014 | 316 | First | 63.5&#10;Inter | JAC | 2016 | 244 | Second | 48.8&#10;B.Sc | BBMKU | 2019 | 1680 | First | 69"></textarea><div class="mini">Har qualification, board/university, passing year, marks aur percentage alag line mein likh sakte hain.</div></div><details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">Advanced: paste all details as text</summary><textarea id="resumePrompt" style="min-height:130px;margin-top:8px" placeholder="Name: Rahul Kumar, Father Name: Ramesh Kumar, Address: Dhanbad, Mobile: 9876543210, Email: rahul@email.com, Qualification: B.Sc, Skills: Computer"></textarea></details><button class="btn" id="resumeGo">📄 Create Resume PDF</button><div id="resumeStatus" class="status">Template select karke form me details bhariye. PDF direct selected template ke format me banega.</div>`,
+'Resume Maker':`<div class="row"><div class="field"><label>Resume template</label><select id="resumeTemplate"><option value="professional">Professional — Clean</option><option value="modern">Modern — Stylish</option><option value="simple">Simple — Basic</option><option value="swiss">Swiss</option><option value="serif">Serif</option><option value="coral">Coral</option><option value="spearmint">Spearmint</option><option value="modernWriter">Modern Writer</option><option value="nova">Nova Inspired</option><option value="executive">Executive Premium</option><option value="creative">Creative Portfolio</option><option value="canvaModern">Canva Modern — Photo Header</option><option value="canvaSidebar">Canva Pro — Photo Sidebar</option><option value="classicGold">Classic Gold Executive</option><option value="geometricBlue">Geometric Blue Professional</option><option value="blackSky">Black & Sky Blue Professional</option><option value="tealNavySidebar">Navy & Teal — Photo Sidebar</option></select></div></div><div id="resumeTemplateGallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0 18px"><div class="resume-template-card" data-template="professional" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial;color:#222"><div style="font-size:15px;font-weight:700">YOUR NAME</div><div style="font-size:6px;margin:4px 0">Mobile · Email</div><hr><b>PROFILE</b><div style="height:22px"></div><b>SKILLS</b><div style="height:22px"></div><b>EXPERIENCE</b></div><div style="font-size:12px;margin-top:5px">Professional</div></div><div class="resume-template-card" data-template="modern" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial"><div style="background:#5b3fd1;color:#fff;padding:5px;font-size:13px;font-weight:700">YOUR NAME</div><div style="margin-top:7px"><b>EXPERIENCE</b><div style="height:22px"></div><b>EDUCATION</b><div style="height:22px"></div></div></div><div style="font-size:12px;margin-top:5px">Modern</div></div><div class="resume-template-card" data-template="simple" style="border:1px solid #ddd;border-radius:8px;padding:7px;cursor:pointer;background:#fff"><div style="height:120px;border:1px solid #eee;padding:8px;font:7px Arial;color:#222"><div style="font-size:14px;font-weight:700;text-align:center">YOUR NAME</div><hr><b>SKILLS</b><div style="height:25px"></div><b>EDUCATION</b><div style="height:25px"></div></div><div style="font-size:12px;margin-top:5px">Simple</div></div></div><div class="field" id="resumePhotoWrap"><label>Profile / Passport Photo (optional)</label><input id="resumePhoto" type="file" accept="image/*"><div class="mini">Photo selected template ke layout ke hisaab se resume mein add hogi. Best result ke liye clear, front-facing photo upload karein.</div><div id="resumePhotoPreview" style="display:none;margin-top:8px"><img id="resumePhotoPreviewImg" alt="Resume photo preview" style="width:84px;height:84px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #0f766e;box-shadow:0 2px 8px #0002"></div></div><div class="resume-personal-grid"><div class="field"><label>Full Name *</label><input id="resumeName" placeholder="Your full name"></div><div class="field"><label>Professional Title</label><input id="resumeTitle" placeholder="e.g. Accountant / Software Engineer"></div><div class="field"><label>Mobile country code</label><select id="resumeCountry"><option value="+91">India +91</option><option value="+1">USA / Canada +1</option><option value="+44">United Kingdom +44</option><option value="+971">UAE +971</option><option value="+966">Saudi Arabia +966</option><option value="+880">Bangladesh +880</option><option value="+977">Nepal +977</option><option value="+61">Australia +61</option><option value="+49">Germany +49</option><option value="+65">Singapore +65</option><option value="+92">Pakistan +92</option><option value="+94">Sri Lanka +94</option><option value="+33">France +33</option><option value="+81">Japan +81</option><option value="+86">China +86</option><option value="+27">South Africa +27</option></select></div><div class="field"><label>Mobile number</label><input id="resumeMobile" inputmode="tel" placeholder="10 digit number"></div><div class="field"><label>Email</label><input id="resumeEmail" type="email" placeholder="name@email.com"></div><div class="field"><label>Website / LinkedIn</label><input id="resumeWebsite" placeholder="linkedin.com/in/yourname"></div><div class="field"><label>Address / Location</label><input id="resumeAddress" placeholder="City, State, Country"></div><div class="field"><label>Father Name (optional)</label><input id="resumeFather" placeholder="Father name"></div><div class="field"><label>Availability (optional)</label><input id="resumeAvailability" placeholder="e.g. Immediate / 30 days notice"></div><div class="field"><label>Date of Birth (optional)</label><input id="resumeDob" placeholder="DD/MM/YYYY"></div><div class="field"><label>Gender (optional)</label><input id="resumeGender" placeholder="Gender"></div><div class="field"><label>Nationality (optional)</label><input id="resumeNationality" placeholder="Nationality"></div><div class="field"><label>Marital Status (optional)</label><input id="resumeMarital" placeholder="Marital status"></div></div><div class="field"><label>About Me / Professional Summary</label><textarea id="resumeSummary" rows="3" placeholder="Professional profile summary"></textarea></div><div class="field"><label>Career Objective</label><textarea id="resumeObjective" rows="2" placeholder="Career objective"></textarea></div><div class="resume-dynamic-section"><h3>Education History</h3><div id="resumeEducationRows"></div><button type="button" class="btn" id="addResumeEducation">＋ Add Education</button></div><div class="resume-dynamic-section"><h3>Work Experience</h3><div id="resumeExperienceRows"></div><button type="button" class="btn" id="addResumeExperience">＋ Add Experience</button></div><div class="resume-dynamic-section"><h3>Internship Experience</h3><div id="resumeInternshipRows"></div><button type="button" class="btn" id="addResumeInternship">＋ Add Internship</button></div><div class="resume-dynamic-section"><h3>Projects</h3><div id="resumeProjectRows"></div><button type="button" class="btn" id="addResumeProject">＋ Add Project</button></div><div class="resume-dynamic-section"><h3>Certifications & Courses</h3><div id="resumeCertificationRows"></div><button type="button" class="btn" id="addResumeCertification">＋ Add Certification</button></div><div class="resume-dynamic-section"><h3>Professional Skills</h3><div id="resumeProfessionalSkillRows"></div><button type="button" class="btn" id="addResumeProfessionalSkill">＋ Add Skill</button></div><div class="resume-dynamic-section"><h3>Technical Skills</h3><div id="resumeTechnicalSkillRows"></div><button type="button" class="btn" id="addResumeTechnicalSkill">＋ Add Technical Skill</button></div><div class="resume-dynamic-section"><h3>Tools & Software</h3><div id="resumeToolRows"></div><button type="button" class="btn" id="addResumeTool">＋ Add Tool</button></div><div class="resume-dynamic-section"><h3>Languages</h3><div id="resumeLanguageRows"></div><button type="button" class="btn" id="addResumeLanguage">＋ Add Language</button></div><div class="resume-dynamic-section"><h3>References</h3><div id="resumeReferenceRows"></div><button type="button" class="btn" id="addResumeReference">＋ Add Reference</button></div><div class="field"><label>Hobbies & Interests (optional)</label><textarea id="resumeHobbies" rows="2" placeholder="e.g. Reading, volunteering, sports"></textarea></div><div class="field"><label>Declaration (optional)</label><textarea id="resumeDeclaration" rows="2" placeholder="I hereby declare that the information provided is true and correct."></textarea></div><div class="field"><label>Certifications / Awards / Projects / Additional Details</label><textarea id="resumeAdditional" rows="4" placeholder="Add relevant certifications, awards, projects and achievements"></textarea></div><details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">Advanced: paste all details as text</summary><textarea id="resumePrompt" style="min-height:100px;margin-top:8px" placeholder="Optional extra details"></textarea></details><button class="btn" id="resumeGo">📄 Create Resume PDF</button><div id="resumeStatus" class="status">Template select karke form me details bhariye. PDF direct selected template ke format me banega.</div>`,
 'Copy / Recreate Document':fileBox('.pdf,.docx,.txt',false)+`<div class="mini">Purane PDF/DOCX/TXT se text nikalkar naya editable document/PDF banega. Complex design, images aur exact page layout har file me same nahi reh sakta.</div><div class="field"><label>New document title (optional)</label><input id="recreateTitle" placeholder="My New Document"></div><button class="btn" id="recreateGo">📋 Copy Text & Create New Document</button><div id="recreateStatus" class="status">Purana document select kijiye.</div><div class="field"><label>Extracted text preview</label><textarea id="recreatePreview" style="min-height:260px" readonly></textarea></div>`,
 
 'Merge PDF':fileBox('.pdf',true)+`<button class="btn" id="go">Merge & Download</button><div id="st" class="status">Choose 2 or more PDFs.</div>`,
@@ -1005,9 +1005,9 @@ const templates={
   <div class="color-actions"><button class="btn" id="editReset" type="button">Reset</button><button class="btn" id="editApply" type="button" disabled>⬇️ Download</button></div><div id="editStatus" class="status">Choose an image to start.</div>
 </div>`,
 'Passport Photo Maker':`<div class="passport-app">
-  <div class="drop"><b>Upload passport photo</b><div class="mini">Clear front-facing portrait with good lighting works best. Photo processing happens in your browser.</div><input id="ppFile" type="file" accept="image/*"></div>
+  <div class="drop"><b>Upload passport photo</b><div class="mini">Clear front-facing portrait with good lighting works best. Photo processing happens in your browser.</div><input id="ppFile" type="file" accept="image/*" multiple><div class="mini">You can select multiple photos at once. Tap any thumbnail below to edit that person individually.</div><div id="ppGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:12px"></div></div>
   <div class="row"><div class="field"><label>Background colour</label><select id="ppBg"><option value="#ffffff">White</option><option value="#add8e6">Light Blue</option><option value="#0000ff">Blue</option><option value="#dce6f1">Off White</option><option value="#d3d3d3">Grey</option><option value="#ff0000">Red</option><option value="custom">Custom colour</option></select></div><div class="field"><label>Custom colour</label><input id="ppCustom" type="color" value="#ffffff"></div><div class="field"><label>Photo size</label><select id="ppSize"><option value="35x45">35 × 45 mm (Passport)</option><option value="2x2">2 × 2 inch</option><option value="25x35">25 × 35 mm</option></select></div></div>
-  <div class="row"><div class="field"><label>Resolution mode</label><select id="ppResolutionMode"><option value="dpi" selected>DPI (recommended)</option><option value="pixel">Custom pixels</option></select></div><div class="field" id="ppDpiField"><label>Resolution (DPI)</label><select id="ppDpi"><option value="72">72 DPI</option><option value="150">150 DPI</option><option value="200" selected>200 DPI (Default)</option><option value="300">300 DPI</option><option value="600">600 DPI</option><option value="custom">Custom DPI</option></select></div><div class="field" id="ppCustomDpiField" style="display:none"><label>Custom DPI</label><input id="ppCustomDpi" type="number" min="30" max="1200" value="200"></div></div><div class="row" id="ppPixelFields" style="display:none"><div class="field"><label>Width (pixels)</label><input id="ppPixelWidth" type="number" min="1" max="10000" value="276"></div><div class="field"><label>Height (pixels)</label><input id="ppPixelHeight" type="number" min="1" max="10000" value="354"></div></div><div class="mini" id="ppResolutionHelp">Default output: 200 DPI. Pixel dimensions update automatically when photo size or DPI changes.</div>\n  <div class="row"><div class="field"><label>Copies on A4 sheet</label><select id="ppCopies"><option>8</option><option selected>12</option><option>16</option><option>20</option><option>24</option></select></div><div class="field"><label>Output format</label><select id="ppFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
+  <div class="row"><div class="field"><label>Resolution mode</label><select id="ppResolutionMode"><option value="dpi" selected>DPI (recommended)</option><option value="pixel">Custom pixels</option></select></div><div class="field" id="ppDpiField"><label>Resolution (DPI)</label><select id="ppDpi"><option value="72">72 DPI</option><option value="150">150 DPI</option><option value="200" selected>200 DPI (Default)</option><option value="300">300 DPI</option><option value="600">600 DPI</option><option value="custom">Custom DPI</option></select></div><div class="field" id="ppCustomDpiField" style="display:none"><label>Custom DPI</label><input id="ppCustomDpi" type="number" min="30" max="1200" value="200"></div></div><div class="row" id="ppPixelFields" style="display:none"><div class="field"><label>Width (pixels)</label><input id="ppPixelWidth" type="number" min="1" max="10000" value="276"></div><div class="field"><label>Height (pixels)</label><input id="ppPixelHeight" type="number" min="1" max="10000" value="354"></div></div><div class="mini" id="ppResolutionHelp">Default output: 200 DPI. Pixel dimensions update automatically when photo size or DPI changes.</div>\n  <div class="row"><div class="field"><label>Copies of selected photo</label><select id="ppCopies"><option selected>1</option><option>2</option><option>4</option><option>8</option><option>12</option></select></div><div class="field"><label>Output format</label><select id="ppFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
   <div style="border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fafaff">
     <b>✨ Photo Enhancement & Framing</b>
     <div class="row">
@@ -1532,7 +1532,7 @@ function initPassportPhotoTool(){
  const preview=document.getElementById('ppPreview'),original=document.getElementById('ppOriginal'),status=document.getElementById('ppStatus'),process=document.getElementById('ppProcess'),download=document.getElementById('ppDownload'),sheet=document.getElementById('ppSheet');
  if(!file||file.dataset.ready)return;file.dataset.ready='1';
  const controls={bright:document.getElementById('ppBright'),contrast:document.getElementById('ppContrast'),saturate:document.getElementById('ppSaturate'),warm:document.getElementById('ppWarm'),zoom:document.getElementById('ppZoom'),position:document.getElementById('ppPosition')};
- let source=null,processed=null,segmentation=null,modelPromise=null,currentObjectUrl=null,pendingResult=null;
+ let source=null,processed=null,personCutout=null,segmentation=null,modelPromise=null,currentObjectUrl=null,pendingResult=null;
  const say=t=>{if(status)status.textContent=t};
  function selectedDpi(){const d=document.getElementById('ppDpi'),customD=document.getElementById('ppCustomDpi');if(d&&d.value==='custom')return Math.max(30,Math.min(1200,Number(customD&&customD.value)||200));return Math.max(30,Math.min(1200,Number(d&&d.value)||200))}
  function physicalMm(){const v=size.value;return v==='2x2'?[50.8,50.8]:v==='25x35'?[25,35]:[35,45]}
@@ -1543,7 +1543,7 @@ function initPassportPhotoTool(){
  function bgColor(){return bg.value==='custom'?custom.value:bg.value}
  function renderPreview(){if(!source)return;const [w,h]=dimensions();const base=cropCanvas(processed||source,w,h);preview.width=w;preview.height=h;const ctx=preview.getContext('2d');ctx.clearRect(0,0,w,h);const warm=Number(controls.warm.value)||0;ctx.filter=`brightness(${controls.bright.value}%) contrast(${controls.contrast.value}%) saturate(${controls.saturate.value}%)`;ctx.drawImage(base,0,0);ctx.filter='none';if(warm){ctx.fillStyle=warm>0?`rgba(255,170,80,${Math.abs(warm)/500})`:`rgba(80,150,255,${Math.abs(warm)/500})`;ctx.fillRect(0,0,w,h)}download.disabled=false;sheet.disabled=false}
  function updateControlLabels(){[['bright','ppBrightVal','%'],['contrast','ppContrastVal','%'],['saturate','ppSaturateVal','%'],['warm','ppWarmVal',''],['zoom','ppZoomVal','%'],['position','ppPositionVal','%']].forEach(([k,id,suffix])=>{document.getElementById(id).textContent=controls[k].value+suffix})}
- Object.values(controls).forEach(el=>el.addEventListener('input',()=>{updateControlLabels();renderPreview()}));
+ Object.values(controls).forEach(el=>el.addEventListener('input',()=>{updateControlLabels();renderPreview();saveActivePhoto()}));
  document.getElementById('ppAuto').addEventListener('click',()=>{controls.bright.value=105;controls.contrast.value=108;controls.saturate.value=106;controls.warm.value=3;updateControlLabels();renderPreview();say('Auto enhancement applied. Adjust the sliders for a natural result.')});
  document.getElementById('ppReset').addEventListener('click',()=>{Object.entries({bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50}).forEach(([k,v])=>controls[k].value=v);updateControlLabels();renderPreview();say('Photo adjustments reset.')});
  updateControlLabels();
@@ -1552,8 +1552,52 @@ function initPassportPhotoTool(){
  [resolutionMode,dpiSelect,customDpi,pixelWidth,pixelHeight].filter(Boolean).forEach(el=>el.addEventListener('input',()=>{if(el===dpiSelect||el===customDpi)updatePixelDefaults();syncResolutionControls();if(source)renderPreview()}));
  [resolutionMode,dpiSelect].filter(Boolean).forEach(el=>el.addEventListener('change',()=>{if(el===dpiSelect||el===resolutionMode)syncResolutionControls();if(source)renderPreview()}));
  size.addEventListener('change',()=>{updatePixelDefaults();syncResolutionControls();if(source)renderPreview()});
- file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\//.test(f.type)){say('Please select a JPG, PNG or other image file.');return}if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(f);const img=new Image();img.onload=()=>{source=img;processed=null;original.src=currentObjectUrl;process.disabled=false;renderPreview();say('Photo loaded. Choose a background colour, then tap “Remove background & apply colour”. You can download the original crop too.');};img.onerror=()=>say('Could not open this image. Please try another photo.');img.src=currentObjectUrl;});
- [bg,custom,size].forEach(el=>el.addEventListener('change',()=>{if(source){processed=null;renderPreview();say('Settings updated. Tap “Remove background & apply colour” to apply the selected background.')}}));
+ const ppGallery=document.getElementById('ppGallery');
+ const ppItems=[];let ppActive=-1,ppIsProcessing=false;
+ function saveActivePhoto(){
+   if(ppActive<0)return;const it=ppItems[ppActive];
+   Object.assign(it,{source,processed,personCutout,controls:Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]))});
+ }
+ function drawPhotoGallery(){
+   if(!ppGallery)return;
+   ppGallery.innerHTML=ppItems.map((it,i)=>`<button type="button" data-pp-index="${i}" style="border:${i===ppActive?'3px solid #5b4bdb':'1px solid #d7dbe5'};border-radius:10px;padding:5px;background:${i===ppActive?'#f1efff':'#fff'};min-width:0;cursor:pointer"><img src="${it.url}" alt="Photo ${i+1}" style="width:100%;height:82px;object-fit:cover;border-radius:6px"><span style="display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i+1}. ${it.file.name.replace(/[&<>"]/g,'')}</span><span style="font-size:10px;color:#6554c0">${it.processed?'Edited':'Tap to edit'}</span></button>`).join('');
+ }
+ async function activatePhoto(index){
+   if(ppIsProcessing&&index!==ppActive){say('Please wait until background removal finishes before switching photos.');return}
+   if(index<0||index>=ppItems.length)return;
+   saveActivePhoto();ppActive=index;const it=ppItems[index];
+   source=it.source||null;processed=it.processed||null;personCutout=it.personCutout||null;currentObjectUrl=it.url;
+   if(!source){source=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=it.url});it.source=source;}
+   const savedControls=it.controls||{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50};Object.entries(savedControls).forEach(([k,v])=>{if(controls[k])controls[k].value=v});
+   original.src=it.url;process.disabled=false;download.disabled=false;sheet.disabled=false;
+   updateControlLabels();renderPreview();drawPhotoGallery();
+   say(`Photo ${index+1} selected: ${it.file.name}. Edit this photo; other uploaded photos remain unchanged.`);
+ }
+ file.addEventListener('change',async()=>{
+   if(ppIsProcessing){file.value='';say('Please wait until background removal finishes before adding more photos.');return}
+   const chosen=Array.from(file.files||[]).filter(f=>/^image\//.test(f.type));
+   if(!chosen.length){say('Please select JPG, PNG or other image files.');return}
+   const start=ppItems.length;
+   chosen.forEach(f=>ppItems.push({file:f,url:URL.createObjectURL(f),source:null,processed:null,personCutout:null,controls:{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50}}));
+   // Decode every selected file up front so the A4 sheet can render all people, not only the active editor photo.
+   await Promise.all(ppItems.slice(start).map(it=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{it.source=im;resolve()};im.onerror=()=>reject(new Error('Could not read '+it.file.name));im.src=it.url})));
+   drawPhotoGallery();await activatePhoto(start);
+   // Each uploaded person gets their own A4 placement, linked to their own edited preview.
+   for(let i=start;i<ppItems.length;i++){if(!ppPlacements.some(p=>p.photoIndex===i))ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:i});}
+   ppAutoArrange();
+   if(chosen.length>1)say(`${chosen.length} photos uploaded. Tap any thumbnail to edit that person separately.`);
+ });
+ ppGallery.addEventListener('click',e=>{const b=e.target.closest('[data-pp-index]');if(b&&!ppIsProcessing)activatePhoto(Number(b.dataset.ppIndex)).catch(err=>say('Could not open photo: '+err.message));});
+
+ [bg,custom].forEach(el=>el.addEventListener('change',()=>{if(!source)return;if(personCutout){applySelectedBackground();say('Background colour updated. No need to download or upload the photo again.');}else{renderPreview();say('Background colour selected. Tap “Remove background & apply colour” once to remove the original background.');}}));
+ size.addEventListener('change',()=>{if(source){renderPreview();say(personCutout?'Photo size updated. Background is preserved.':'Photo size updated.');}});
+ function applySelectedBackground(){
+   if(!personCutout)return;
+   const w=personCutout.width,h=personCutout.height;
+   const out=document.createElement('canvas');out.width=w;out.height=h;
+   const ox=out.getContext('2d');ox.fillStyle=bgColor();ox.fillRect(0,0,w,h);ox.drawImage(personCutout,0,0);
+   processed=out;renderPreview();saveActivePhoto();
+ }
  async function loadModel(){
    if(modelPromise)return modelPromise;
    modelPromise=(async()=>{
@@ -1568,20 +1612,27 @@ function initPassportPhotoTool(){
    return modelPromise;
  }
  process.addEventListener('click',async()=>{
-   if(!source){say('Please upload a photo first.');return}
-   process.disabled=true;download.disabled=true;sheet.disabled=true;
+   if(ppIsProcessing)return;
+   if(!source||ppActive<0){say('Please upload a photo first.');return}
+   // Lock the active record while MediaPipe is processing. Its result must never
+   // be applied to a different thumbnail if the user taps another photo.
+   ppIsProcessing=true;
+   const processingIndex=ppActive;
+   const processingSource=source;
+   process.disabled=true;download.disabled=true;sheet.disabled=true;file.disabled=true;
+   if(ppGallery)ppGallery.style.pointerEvents='none';
    try{
      say('Loading background-removal engine…');const seg=await loadModel();
      say('Detecting the person and changing the background…');
      const result=await new Promise(async(resolve,reject)=>{
        const timeout=setTimeout(()=>{pendingResult=null;reject(new Error('Background removal timed out. Please retry with a smaller photo.'))},45000);
        pendingResult={resolve:v=>{clearTimeout(timeout);resolve(v)}};
-       try{await seg.send({image:source})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
+       try{await seg.send({image:processingSource})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
      });
      if(!result||!result.segmentationMask)throw new Error('The person could not be detected in this photo. Try a clear, front-facing portrait.');
-     const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
-     // Apply the same free edge refinement used by the dedicated Passport Photo Maker.
-     // Original subject pixels are retained; only the segmentation alpha mask is softened.
+     const w=processingSource.naturalWidth||processingSource.width,h=processingSource.naturalHeight||processingSource.height;
+     // Refine the segmentation edge locally without changing the original face/clothing pixels.
+     // A very light mask blur reduces jagged edges; low-alpha cleanup limits faint halos.
      const mask=document.createElement('canvas');mask.width=w;mask.height=h;
      const mx=mask.getContext('2d',{willReadFrequently:true});
      mx.save();mx.filter='blur(0.55px)';mx.drawImage(result.segmentationMask,0,0,w,h);mx.restore();
@@ -1589,11 +1640,22 @@ function initPassportPhotoTool(){
      for(let i=3;i<ma.length;i+=4){if(ma[i]<8)ma[i]=0;else if(ma[i]>248)ma[i]=255;}
      mx.putImageData(md,0,0);
      const cut=document.createElement('canvas');cut.width=w;cut.height=h;
-     const cx=cut.getContext('2d');cx.drawImage(source,0,0,w,h);
+     const cx=cut.getContext('2d');cx.drawImage(processingSource,0,0,w,h);
      cx.globalCompositeOperation='destination-in';cx.drawImage(mask,0,0,w,h);cx.globalCompositeOperation='source-over';
-     const out=document.createElement('canvas');out.width=w;out.height=h;const ox=out.getContext('2d');ox.fillStyle=bgColor();ox.fillRect(0,0,w,h);ox.drawImage(cut,0,0);processed=out;renderPreview();say('Background changed successfully with refined edges. Download the passport photo or A4 sheet.');
+     // Store the cutout on the exact photo record that started this operation.
+     const targetItem=ppItems[processingIndex];
+     if(!targetItem)throw new Error('The selected photo is no longer available.');
+     targetItem.personCutout=cut;
+     personCutout=cut;
+     applySelectedBackground();
+     saveActivePhoto();drawPhotoGallery();say('Background changed successfully for photo '+(processingIndex+1)+'. You can now change its colour any time without re-uploading.');
    }catch(e){console.error('Passport photo background removal:',e);say('Background change could not complete: '+(e&&e.message?e.message:'Unknown error')+'. Check your internet connection and try again. The cropped original photo is still available to download.');renderPreview();}
-   finally{process.disabled=false;download.disabled=!source;sheet.disabled=!source;}
+   finally{
+     ppIsProcessing=false;file.disabled=false;
+     if(ppGallery)ppGallery.style.pointerEvents='';
+     process.disabled=!source;download.disabled=!source;sheet.disabled=!source;
+     saveActivePhoto();drawPhotoGallery();
+   }
  });
  function crc32Bytes(bytes){let crc=-1;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return (crc^(-1))>>>0}
  function withDpiMetadata(blob,dpi){return blob.arrayBuffer().then(buf=>{const a=new Uint8Array(buf);if(blob.type==='image/jpeg'&&a[0]===255&&a[1]===216){const x=Math.max(1,Math.min(65535,Math.round(dpi)));if(a[2]===255&&a[3]===224&&a[6]===74&&a[7]===70&&a[8]===73&&a[9]===70){a[13]=1;a[14]=(x>>8)&255;a[15]=x&255;a[16]=(x>>8)&255;a[17]=x&255;return new Blob([a],{type:blob.type})}const app=new Uint8Array([255,224,0,16,74,70,73,70,0,1,1,1,1,(x>>8)&255,x&255,(x>>8)&255,x&255,0,0]);const out=new Uint8Array(a.length+app.length);out.set(a.slice(0,2));out.set(app,2);out.set(a.slice(2),2+app.length);return new Blob([out],{type:blob.type})}if(blob.type==='image/png'&&a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71){const ppm=Math.round(dpi/0.0254),data=new Uint8Array(9);const dv=new DataView(data.buffer);dv.setUint32(0,ppm);dv.setUint32(4,ppm);data[8]=1;const type=new TextEncoder().encode('pHYs'),crcInput=new Uint8Array(13);crcInput.set(type);crcInput.set(data,4);const chunk=new Uint8Array(4+4+9+4);new DataView(chunk.buffer).setUint32(0,9);chunk.set(type,4);chunk.set(data,8);new DataView(chunk.buffer).setUint32(17,crc32Bytes(crcInput));const out=new Uint8Array(a.length+chunk.length);out.set(a.slice(0,33));out.set(chunk,33);out.set(a.slice(33),33+chunk.length);return new Blob([out],{type:blob.type})}return blob})}
@@ -1604,6 +1666,22 @@ function initPassportPhotoTool(){
    try{exportBlob(makeA4Canvas(),'passport-photo-A4-sheet.'+(format.value==='image/png'?'png':'jpg'))}
    catch(e){say(e.message||'Could not create A4 sheet.')}
  });
+ function photoCanvasForIndex(index){
+   const it=ppItems[Number.isInteger(index)?index:ppActive];
+   if(!it)return preview;
+   if(index===undefined||index===ppActive)return preview;
+   if(!it.source)return null;
+   const vals=Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
+   try{
+     const savedControls=it.controls||{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50};Object.entries(savedControls).forEach(([k,v])=>{if(controls[k])controls[k].value=v});
+     const [w,h]=dimensions(),base=cropCanvas(it.processed||it.source,w,h),out=document.createElement('canvas');
+     out.width=w;out.height=h;const ctx=out.getContext('2d');
+     ctx.filter=`brightness(${controls.bright.value}%) contrast(${controls.contrast.value}%) saturate(${controls.saturate.value}%)`;
+     ctx.drawImage(base,0,0);ctx.filter='none';const warm=Number(controls.warm.value)||0;
+     if(warm){ctx.fillStyle=warm>0?`rgba(255,170,80,${Math.abs(warm)/500})`:`rgba(80,150,255,${Math.abs(warm)/500})`;ctx.fillRect(0,0,w,h)}
+     return out;
+   }finally{Object.entries(vals).forEach(([k,v])=>{if(controls[k])controls[k].value=v});}
+ }
  function makeA4Canvas(){
    const a4=document.createElement('canvas');a4.width=2480;a4.height=3508;
    const c=a4.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,a4.width,a4.height);
@@ -1611,7 +1689,8 @@ function initPassportPhotoTool(){
    const sx=a4.width/620,sy=a4.height/877;
    ppPlacements.forEach(p=>{
      if(p.x+p.w>620||p.y+p.h>877||p.x<0||p.y<0)throw new Error('A photo is outside the A4 page. Move it inside the page.');
-     c.drawImage(preview,p.x*sx,p.y*sy,p.w*sx,p.h*sy);
+     const photoCanvas=photoCanvasForIndex(p.photoIndex);
+     if(photoCanvas&&photoCanvas.width)c.drawImage(photoCanvas,p.x*sx,p.y*sy,p.w*sx,p.h*sy);
      c.strokeStyle='#d0d0d0';c.lineWidth=2;c.strokeRect(p.x*sx,p.y*sy,p.w*sx,p.h*sy);
    });
    return a4;
@@ -1670,7 +1749,8 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
    const ctx=layoutCtx;ctx.clearRect(0,0,620,877);ctx.fillStyle='#fff';ctx.fillRect(0,0,620,877);
    ctx.strokeStyle='#d9dde7';ctx.lineWidth=1;ctx.strokeRect(.5,.5,619,876);
    ppPlacements.forEach((p,i)=>{
-     if(preview.width&&p.w>0&&p.h>0)ctx.drawImage(preview,p.x,p.y,p.w,p.h);
+     const itemCanvas=photoCanvasForIndex(p.photoIndex);
+     if(itemCanvas&&itemCanvas.width&&p.w>0&&p.h>0)ctx.drawImage(itemCanvas,p.x,p.y,p.w,p.h);
      const rowSelected=ppRowMove&&ppSelected>=0&&Math.abs(p.y-ppPlacements[ppSelected].y)<4;
      ctx.strokeStyle=(i===ppSelected||rowSelected)?'#5b4bdb':'#aeb5c3';ctx.lineWidth=(i===ppSelected||rowSelected)?3:1.2;ctx.strokeRect(p.x,p.y,p.w,p.h);
      if(i===ppSelected){ctx.fillStyle='#5b4bdb';ctx.fillRect(p.x,p.y,Math.min(30,p.w),18);ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.fillText(String(i+1),p.x+5,p.y+13);}
@@ -1702,7 +1782,7 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
        if(y+box.h>877){layoutStatus.textContent='Page is full. Remove a photo or reduce photo size/gap.';return;}
      }
    }
-   ppPlacements.push({x,y,w:box.w,h:box.h});ppSelected=ppPlacements.length-1;ppDrawLayout();
+   ppPlacements.push({x,y,w:box.w,h:box.h,photoIndex:duplicate&&ppSelected>=0?ppPlacements[ppSelected].photoIndex:Math.max(0,ppActive)});ppSelected=ppPlacements.length-1;ppDrawLayout();
  }
  document.getElementById('ppAddOne').addEventListener('click',()=>ppAddPhoto(false));
  document.getElementById('ppDuplicateOne').addEventListener('click',()=>ppAddPhoto(true));
@@ -1735,16 +1815,18 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
  });
  const ppStopDrag=()=>{ppDrag=null};layoutCanvas.addEventListener('pointerup',ppStopDrag);layoutCanvas.addEventListener('pointercancel',ppStopDrag);
  copies.addEventListener('change',()=>{
-   if(!preview.width)return;const n=Math.max(1,Math.min(24,Number(copies.value)||12));
-   while(ppPlacements.length<n)ppAddPhoto(false);
-   while(ppPlacements.length>n)ppPlacements.pop();
+   if(!preview.width||ppActive<0)return;
+   const n=Math.max(1,Math.min(24,Number(copies.value)||1));
+   const own=ppPlacements.map((p,i)=>p.photoIndex===ppActive?i:-1).filter(i=>i>=0);
+   while(own.length<n){ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:ppActive});own.push(ppPlacements.length-1);}
+   while(own.length>n){const idx=own.pop();ppPlacements.splice(idx,1);}
    ppSelected=ppPlacements.length?Math.min(ppSelected,ppPlacements.length-1):-1;ppAutoArrange();
  });
  const ppBaseRenderPreview=renderPreview;
  renderPreview=function(){
    ppBaseRenderPreview();
    if(preview.width){
-     if(!ppPlacements.length){const n=Math.max(1,Math.min(24,Number(copies.value)||12));for(let i=0;i<n;i++)ppPlacements.push({x:0,y:0,w:0,h:0});ppAutoArrange();}
+     if(!ppPlacements.length){const n=Math.max(1,ppItems.length);for(let i=0;i<n;i++)ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:i});ppAutoArrange();}
      else {const box=ppPhotoBox();if(Math.abs(ppPlacements[0].w-box.w)>1||Math.abs(ppPlacements[0].h-box.h)>1)ppAutoArrange();else ppDrawLayout();}
    }else ppDrawLayout();
  };
@@ -4458,6 +4540,239 @@ function initDocumentRecreator(){
   };
 }
 
+
+function resumeAddEntry(containerId, fields){
+ const host=document.getElementById(containerId); if(!host)return;
+ const row=document.createElement('div');row.className='resume-entry';
+ fields.forEach(f=>{const el=f[2]==='textarea'?document.createElement('textarea'):document.createElement('input');el.placeholder=f[1];el.dataset.field=f[0];if(f[2]!=='textarea')el.type=f[2]||'text';row.appendChild(el);});
+ const rm=document.createElement('button');rm.type='button';rm.className='resume-remove';rm.textContent='Remove';rm.onclick=()=>row.remove();row.appendChild(rm);host.appendChild(row);
+}
+function resumeCollectRows(id){return [...document.querySelectorAll('#'+id+' .resume-entry')].map(r=>Object.fromEntries([...r.querySelectorAll('[data-field]')].map(x=>[x.dataset.field,(x.value||'').trim()]))).filter(o=>Object.values(o).some(Boolean));}
+function makePremiumResumePdf(data,template){
+ const PDF=window.jspdf?.jsPDF;if(!PDF)throw new Error('PDF engine load nahi hua. Internet on karke reload karein.');
+ const pdf=new PDF({unit:'mm',format:'a4'});const W=210,H=297;let y=18;const navy=[30,43,67],gold=[190,155,91],blue=[37,84,180],sky=[125,199,226];
+ const palette={
+  professional:{side:[31,55,85],accent:[45,111,170],bg:[246,249,252],dark:[25,48,75]},
+  modern:{side:[58,45,112],accent:[139,92,246],bg:[249,247,255],dark:[54,39,105]},
+  simple:{side:[75,85,99],accent:[156,163,175],bg:[250,250,250],dark:[45,52,60]},
+  swiss:{side:[35,39,43],accent:[230,75,65],bg:[250,250,248],dark:[28,32,36]},
+  serif:{side:[83,48,57],accent:[173,119,94],bg:[250,247,243],dark:[75,42,49]},
+  coral:{side:[151,55,65],accent:[239,112,112],bg:[255,247,246],dark:[130,45,56]},
+  spearmint:{side:[38,101,82],accent:[88,176,143],bg:[245,251,247],dark:[30,83,67]},
+  modernWriter:{side:[111,48,82],accent:[218,91,145],bg:[255,247,251],dark:[100,39,73]},
+  nova:{side:[44,63,128],accent:[91,119,224],bg:[246,248,255],dark:[34,49,111]},
+  classicGold:{side:navy,accent:gold,bg:[244,245,247],dark:navy},executive:{side:navy,accent:gold,bg:[244,245,247],dark:navy},
+  blackSky:{side:[10,10,12],accent:sky,bg:[130,202,228],dark:[10,10,12]},
+  creative:{side:[17,111,125],accent:[31,180,166],bg:[246,250,250],dark:[17,74,82]},canvaSidebar:{side:[17,111,125],accent:[31,180,166],bg:[246,250,250],dark:[17,74,82]},
+  canvaModern:{side:[23,37,84],accent:[99,102,241],bg:[248,249,255],dark:[23,37,84]}
+ };
+ const colors=palette[template]||{side:[42,77,178],accent:[63,94,197],bg:[244,247,255],dark:[34,51,105]};
+ const two=!['geometricBlue','canvaModern'].includes(template);const sideW=two?65:58;const mainX=two?sideW+12:template==='canvaModern'?18:sideW+12;const mainW=template==='canvaModern'?174:190-mainX;
+ const text=(v,x,yy,size=8,bold=false,color=[35,40,50],max=mainW)=>{pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...color);const lines=pdf.splitTextToSize(String(v||''),max);if(yy+lines.length*(size*.48+1)>H-12){pdf.addPage();if(template==='blackSky'){pdf.setFillColor(...sky);pdf.rect(0,0,W,H,'F');pdf.setFillColor(255,255,255);pdf.rect(6,6,198,285,'F');pdf.setFillColor(8,8,10);pdf.rect(10,10,56,277,'F');pdf.rect(70,10,130,277,'F');}else{pdf.setFillColor(...colors.bg);pdf.rect(0,0,W,H,'F');if(two){pdf.setFillColor(...colors.side);pdf.rect(0,0,sideW,H,'F');}if(template==='canvaModern'){pdf.setFillColor(...colors.side);pdf.rect(0,0,W,48,'F');pdf.setFillColor(...colors.accent);pdf.rect(0,46,W,2,'F');}}yy=18;}pdf.text(lines,x,yy);return yy+lines.length*(size*.48+1)+2;};
+ const section=(title,x,yy,w,color)=>{if(yy>H-24){pdf.addPage();if(template==='blackSky'){pdf.setFillColor(...sky);pdf.rect(0,0,W,H,'F');pdf.setFillColor(255,255,255);pdf.rect(6,6,198,285,'F');pdf.setFillColor(8,8,10);pdf.rect(10,10,56,277,'F');pdf.rect(70,10,130,277,'F');}else{pdf.setFillColor(...colors.bg);pdf.rect(0,0,W,H,'F');if(two){pdf.setFillColor(...colors.side);pdf.rect(0,0,sideW,H,'F');}if(template==='canvaModern'){pdf.setFillColor(...colors.side);pdf.rect(0,0,W,48,'F');pdf.setFillColor(...colors.accent);pdf.rect(0,46,W,2,'F');}}yy=18;}pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...color);pdf.text(title.toUpperCase(),x,yy);pdf.setDrawColor(...colors.accent);pdf.setLineWidth(.8);pdf.line(x,yy+2,x+Math.min(w,55),yy+2);return yy+9;};
+ // page-one visual frame: sky outer border for black/sky design, solid sidebar for other two
+ if(template==='blackSky'){pdf.setFillColor(...sky);pdf.rect(0,0,W,H,'F');pdf.setFillColor(255,255,255);pdf.rect(6,6,198,285,'F');pdf.setFillColor(8,8,10);pdf.rect(10,10,56,277,'F');pdf.rect(70,10,130,277,'F');}
+ else{pdf.setFillColor(...colors.bg);pdf.rect(0,0,W,H,'F');if(two){pdf.setFillColor(...colors.side);pdf.rect(0,0,sideW,H,'F');}if(template==='canvaModern'){pdf.setFillColor(...colors.side);pdf.rect(0,0,W,48,'F');pdf.setFillColor(...colors.accent);pdf.rect(0,46,W,2,'F');}}
+ // Distinct header signatures for the original template family.
+ if(['professional','modern','simple','swiss','serif','coral','spearmint','modernWriter','nova'].includes(template)){
+  const x=77,w=127;
+  if(template==='modern'){pdf.setFillColor(...colors.accent);pdf.roundedRect(x,8,w,9,2,2,'F');}
+  else if(template==='simple'){pdf.setDrawColor(...colors.accent);pdf.setLineWidth(.45);pdf.line(x,12,x+w,12);}
+  else if(template==='swiss'){pdf.setFillColor(...colors.accent);pdf.rect(x,8,3,17,'F');pdf.setFillColor(...colors.side);pdf.rect(x+5,8,2,17,'F');}
+  else if(template==='serif'){pdf.setDrawColor(...colors.accent);pdf.setLineWidth(1);pdf.line(x,9,x+w,9);pdf.line(x,15,x+w,15);}
+  else if(template==='coral'){pdf.setFillColor(...colors.accent);pdf.roundedRect(x,8,w,4,2,2,'F');}
+  else if(template==='spearmint'){pdf.setFillColor(...colors.accent);pdf.circle(x+w-5,13,5,'F');pdf.circle(x+w-17,13,3,'F');}
+  else if(template==='modernWriter'){pdf.setFillColor(...colors.accent);pdf.triangle(x+w-18,7,x+w,7,x+w,25,'F');}
+  else if(template==='nova'){pdf.setFillColor(...colors.accent);pdf.rect(x,8,w,2,'F');pdf.rect(x,13,w*.58,1,'F');}
+  else {pdf.setFillColor(...colors.accent);pdf.rect(x,8,w,2,'F');}
+ }
+ // Sidebar portrait, or a top-right photo for the Canva header layout.
+ let sy=18;if(window.resumePhotoDataUrl){try{const fmt=window.resumePhotoDataUrl.startsWith('data:image/png')?'PNG':'JPEG';if(template==='canvaModern'){pdf.setFillColor(255,255,255);pdf.roundedRect(166,7,30,36,2,2,'F');pdf.addImage(window.resumePhotoDataUrl,fmt,169,10,24,30);sy=18;}else if(two||template==='blackSky'){pdf.addImage(window.resumePhotoDataUrl,fmt,template==='blackSky'?22:18,sy,template==='blackSky'?30:29,29);sy+=35;}else{pdf.addImage(window.resumePhotoDataUrl,fmt,164,12,27,34);}}catch(e){}}
+ const sx=template==='blackSky'?14:9, sw=sideW-18;const sideColor=[255,255,255];
+ const sidebarSections=[
+  ['Contact',[data.mobile,data.email,data.address,data.website].filter(Boolean)],
+  ['References',(data.references||[]).map(r=>[r.name,r.position,r.company,r.phone,r.email].filter(Boolean).join(' · ')).filter(Boolean)],
+  ['Professional Skills',(data.profSkills||[]).map(x=>x.name+(x.level?' — '+x.level+'%':'')).filter(Boolean)],
+  ['Technical Skills',(data.techSkills||[]).map(x=>x.name+(x.level?' — '+x.level+'%':'')).filter(Boolean)],
+  ['Tools',(data.tools||[]).map(x=>x.name).filter(Boolean)],
+  ['Languages',(data.languages||[]).map(x=>x.name+(x.level?' — '+x.level:'')).filter(Boolean)]
+ ].filter(x=>x[1].length);
+ // Fit all sidebar information on page one instead of letting a sidebar-only
+ // overflow create an empty/main-content page. Shrink typography as needed.
+ const sideAvailable=H-12-sy;let sideFont=6.4,sidePlan=[];
+ const measureSidebar=font=>{let total=0;const plan=[];for(const [heading,items] of sidebarSections){total+=8;const rows=[];for(const item of items){pdf.setFont('helvetica','normal');pdf.setFontSize(font);const lines=pdf.splitTextToSize(String(item),sw);rows.push(lines);total+=Math.max(1,lines.length)*(font*.48+1.15)+1.5;}plan.push({heading,rows});total+=3;}return {plan,total};};
+ let measured=measureSidebar(sideFont);while(measured.total>sideAvailable&&sideFont>4.2){sideFont=Math.max(4.2,sideFont-.25);measured=measureSidebar(sideFont);}sidePlan=measured.plan;
+ for(const block of sidePlan){pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.setTextColor(...sideColor);pdf.text(block.heading.toUpperCase(),sx,sy);sy+=7;for(const lines of block.rows){pdf.setFont('helvetica','normal');pdf.setFontSize(sideFont);pdf.setTextColor(...sideColor);pdf.text(lines,sx,sy);sy+=Math.max(1,lines.length)*(sideFont*.48+1.15)+1.5;}sy+=3;}
+ // Main column header and template-specific identity treatment.
+ const mx=template==='blackSky'?78:mainX;const mw=template==='blackSky'?115:mainW;let my=template==='canvaModern'?18:25;
+ if(template==='canvaModern'){my=text(data.name||'YOUR NAME',18,my,22,true,[255,255,255],135);if(data.title)my=text(data.title,18,my,8,true,[225,230,255],135);const contact=[data.mobile,data.email,data.address].filter(Boolean).join('  |  ');if(contact)my=text(contact,18,my,6.5,false,[240,242,255],135);my=58;}
+ else {my=text(data.name||'YOUR NAME',mx,my,template==='classicGold'||template==='executive'?25:23,true,colors.dark,mw);if(data.title)my=text(data.title,mx,my,9,true,colors.dark,mw);const contact=[data.mobile,data.email,data.website].filter(Boolean).join('  |  ');if(contact)my=text(contact,mx,my,6.8,false,[80,85,95],mw);my+=3;}
+ if(data.summary) {my=section('About Me',mx,my,mw,colors.dark);my=text(data.summary,mx,my,8,false,[55,60,70],mw);}
+ if(data.objective){my=section('Profile',mx,my,mw,colors.dark);my=text(data.objective,mx,my,8,false,[55,60,70],mw);}
+ if(data.education?.length){my=section('Education',mx,my,mw,colors.dark);for(const e of data.education){my=text([e.start,e.end,e.degree].filter(Boolean).join(' — '),mx,my,9,true,colors.dark,mw);my=text([e.institution,e.location,e.subject].filter(Boolean).join(' · '),mx,my,8,false,[55,60,70],mw);my=text([e.details,e.score].filter(Boolean).join(' | '),mx,my,7,false,[75,80,90],mw);}}
+ if(data.experience?.length){my=section('Professional Experience',mx,my,mw,colors.dark);for(const e of data.experience){my=text(e.position||'Position',mx,my,9,true,colors.dark,mw);my=text([e.company,e.location,e.start&&e.end?(e.start+' – '+e.end):e.start||e.end].filter(Boolean).join(' · '),mx,my,8,true,[65,70,80],mw);if(e.duration)my=text('Duration: '+e.duration,mx,my,7,false,[90,90,90],mw);my=text(e.details,mx,my,8,false,[55,60,70],mw);}}
+ if(data.internships?.length){my=section('Internship Experience',mx,my,mw,colors.dark);for(const e of data.internships){my=text(e.position||'Internship',mx,my,9,true,colors.dark,mw);my=text([e.company,e.location,e.start&&e.end?e.start+' – '+e.end:e.start||e.end||e.duration].filter(Boolean).join(' · '),mx,my,8,true,[65,70,80],mw);if(e.details)my=text(e.details,mx,my,7.5,false,[55,60,70],mw);}}
+ if(data.projects?.length){my=section('Projects',mx,my,mw,colors.dark);for(const p of data.projects){my=text(p.name||'Project',mx,my,9,true,colors.dark,mw);my=text([p.role,p.start,p.link].filter(Boolean).join(' · '),mx,my,7.5,false,[65,70,80],mw);if(p.details)my=text(p.details,mx,my,7.5,false,[55,60,70],mw);}}
+ if(data.certifications?.length){my=section('Certifications & Courses',mx,my,mw,colors.dark);for(const c of data.certifications){my=text(c.name||'Certificate',mx,my,8.5,true,colors.dark,mw);my=text([c.issuer,c.date,c.credential].filter(Boolean).join(' · '),mx,my,7.5,false,[65,70,80],mw);if(c.details)my=text(c.details,mx,my,7.5,false,[55,60,70],mw);}}
+ if(data.hobbies){my=section('Hobbies & Interests',mx,my,mw,colors.dark);my=text(data.hobbies,mx,my,7.5,false,[55,60,70],mw);}
+ {
+  const skills=[...(data.profSkills||[]),...(data.techSkills||[])].map(v=>v.name+(v.level?' — '+v.level+'%':'' )).filter(Boolean);
+  if(skills.length){my=section('Skills',mx,my,mw,colors.dark);my=text(skills.join('  •  '),mx,my,7.5,false,[55,60,70],mw);}
+  if(data.tools?.length){my=section('Tools & Software',mx,my,mw,colors.dark);my=text(data.tools.map(v=>v.name).filter(Boolean).join('  •  '),mx,my,7.5,false,[55,60,70],mw);}
+  if(data.languages?.length){my=section('Languages',mx,my,mw,colors.dark);my=text(data.languages.map(v=>v.name+(v.level?' — '+v.level:'' )).join('  •  '),mx,my,7.5,false,[55,60,70],mw);}
+  if(data.references?.length){my=section('References',mx,my,mw,colors.dark);for(const r of data.references){my=text(r.name||'Reference',mx,my,8.5,true,colors.dark,mw);my=text([r.position,r.company,r.phone,r.email].filter(Boolean).join(' · '),mx,my,7,false,[55,60,70],mw);}}
+  if(data.availability||data.dob||data.gender||data.nationality||data.marital||data.father||data.mother||data.passport||data.address){my=section('Personal Details',mx,my,mw,colors.dark);my=text([data.dob&&('DOB: '+data.dob),data.gender&&('Gender: '+data.gender),data.nationality&&('Nationality: '+data.nationality),data.marital&&('Marital Status: '+data.marital),data.availability&&('Availability: '+data.availability),data.father&&('Father: '+data.father),data.mother&&('Mother: '+data.mother),data.passport&&('Passport: '+data.passport),data.address].filter(Boolean).join(' · '),mx,my,7,false,[55,60,70],mw);}
+ }
+ if(data.declaration){my=section('Declaration',mx,my,mw,colors.dark);my=text(data.declaration,mx,my,7.5,false,[55,60,70],mw);}
+ if(data.additional){my=section('Achievements & Additional Details',mx,my,mw,colors.dark);my=text(data.additional,mx,my,8,false,[55,60,70],mw);}
+ const blob=pdf.output('blob');return {blob,name:'resume.pdf',data};
+}
+
+async function makeReferenceResumePdf(data,template){
+ const PDF=window.jspdf?.jsPDF;if(!PDF)throw new Error('PDF engine load nahi hua. Internet on karke reload karein.');
+ const pdf=new PDF({unit:'mm',format:'a4'}),W=210,H=297;
+ const tealSidebar=template==='tealNavySidebar',black=template==='refBlackSplit',blue=template==='refBlueDiagonal',premium=template==='premiumDetailed'||template==='executive',emerald=template==='emeraldEditorial'||template==='creative'||template==='canvaSidebar'||tealSidebar,burgundy=template==='burgundyExecutive'||template==='canvaModern',gold=template==='refNavyGold'||premium||emerald||burgundy;
+ // One-page compact mode for the two screenshot-reference layouts.
+ const verticalScale=black?0.82:blue?0.75:1;
+ const beginContentScale=()=>{if(verticalScale<1)pdf.internal.write('q 1 0 0 '+verticalScale+' 0 '+((1-verticalScale)*H*pdf.internal.scaleFactor)+' cm');};
+ const C={black:[5,5,6],white:[255,255,255],sky:[139,203,226],blue:[55,79,178],navy:emerald?[18,82,72]:burgundy?[91,30,48]:[35,54,78],gold:emerald?[190,218,199]:burgundy?[205,157,125]:[190,157,91],ink:[34,43,57],muted:[91,98,108],pale:emerald?[239,246,243]:burgundy?[249,242,239]:[239,241,244]};
+ const first=String(data.name||'Name Surname').trim().split(/\s+/),firstName=first.shift()||'Name',surname=first.join(' ')||'Surname';
+ const initials=(String(data.name||'IN').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('')||'IN').toUpperCase();
+ let mainX=tealSidebar?81:black?96:blue?96:(premium||emerald)?72:23,mainW=tealSidebar?121:black?83:blue?59:(premium||emerald)?125:111,mainY=tealSidebar?38:black?77:blue?91:(premium||emerald)?68:70,sideY=tealSidebar?70:black?94:blue?104:(premium||emerald)?68:112;
+ let overflow=[];let captureOverflow=true;let pageNo=1;
+ const photoSource=window.resumePhotoDataUrl||null;
+ async function circlePhoto(src){if(!src)return null;const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});const n=512,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),scale=Math.max(n/img.width,n/img.height),w=img.width*scale,h=img.height*scale;x.beginPath();x.arc(n/2,n/2,n/2,0,Math.PI*2);x.clip();x.drawImage(img,(n-w)/2,(n-h)/2,w,h);return c.toDataURL('image/png');}
+ const portrait=await circlePhoto(photoSource).catch(()=>null);
+ function font(size,bold=false,color=C.ink,family='helvetica'){pdf.setFont(family,bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...color);}
+ function photo(x,y,d){if(portrait){try{pdf.addImage(portrait,'PNG',x,y,d,d,undefined,'FAST');}catch(e){}}else{pdf.setFillColor(218,220,224);pdf.circle(x+d/2,y+d/2,d/2,'F');font(d*.31,true,[70,75,85]);pdf.text(initials,x+d/2,y+d*.57,{align:'center'});}pdf.setDrawColor(255,255,255);pdf.setLineWidth(1.1);pdf.circle(x+d/2,y+d/2,d/2+.6,'S');}
+ function pageFrame(){
+  if(tealSidebar){pdf.setFillColor(255,255,255);pdf.rect(0,0,W,H,'F');pdf.setFillColor(8,29,65);pdf.rect(0,0,74,H,'F');pdf.setFillColor(0,205,177);pdf.rect(73,0,1.5,H,'F');}
+  else if(premium){pdf.setFillColor(255,255,255);pdf.rect(0,0,W,H,'F');pdf.setFillColor(31,48,70);pdf.rect(0,0,W,57,'F');pdf.setFillColor(190,157,91);pdf.rect(58,57,2,232,'F');pdf.setFillColor(31,48,70);pdf.rect(0,57,58,232,'F');pdf.setFillColor(190,157,91);pdf.rect(0,56,210,1.2,'F');}
+  else if(emerald){pdf.setFillColor(255,255,255);pdf.rect(0,0,W,H,'F');pdf.setFillColor(...C.navy);pdf.rect(0,0,W,57,'F');pdf.setFillColor(...C.gold);pdf.rect(0,56,210,1.2,'F');pdf.setFillColor(...C.navy);pdf.rect(0,57,58,232,'F');pdf.setFillColor(...C.gold);pdf.rect(58,57,1.4,232,'F');pdf.setFillColor(222,237,230);pdf.circle(29,27,21,'F');}
+  else if(burgundy){pdf.setFillColor(...C.pale);pdf.rect(0,0,W,H,'F');pdf.setFillColor(...C.navy);pdf.rect(0,0,W,52,'F');pdf.setFillColor(...C.gold);pdf.rect(0,51,210,1.4,'F');pdf.setFillColor(...C.navy);pdf.roundedRect(143,59,62,230,3,3,'F');pdf.setFillColor(...C.gold);pdf.rect(140,59,2,230,'F');}
+  else if(black){pdf.setFillColor(...C.sky);pdf.rect(0,0,W,H,'F');pdf.setFillColor(...C.white);pdf.rect(21,12,167,273,'F');pdf.setFillColor(...C.black);pdf.rect(25,16,56,265,'F');pdf.rect(83,16,101,265,'F');pdf.setDrawColor(255,255,255);pdf.setLineWidth(.7);pdf.line(82,16,82,281);}
+  else if(blue){pdf.setFillColor(245,246,248);pdf.rect(0,0,W,H,'F');pdf.setFillColor(26,53,132);pdf.triangle(210,0,210,90,132,0,'F');pdf.triangle(0,297,0,222,74,297,'F');pdf.setFillColor(255,255,255);pdf.rect(48,35,114,225,'F');pdf.setFillColor(...C.blue);pdf.rect(48,85,42,120,'F');}
+  else{pdf.setFillColor(...C.pale);pdf.rect(0,0,W,H,'F');pdf.setFillColor(...C.navy);pdf.roundedRect(143,8,62,281,4,4,'F');pdf.setFillColor(...C.gold);pdf.rect(140,8,3,281,'F');pdf.setFillColor(49,68,91);pdf.triangle(143,28,205,28,205,65,'F');pdf.setFillColor(75,94,115);pdf.triangle(143,232,205,215,205,289,'F');}
+  if(black)photo(32,27,35);if(blue)photo(55,47,29);if(tealSidebar)photo(19,10,36);else if(premium||emerald)photo(11,9,38);else if(gold)photo(157,19,31);
+ }
+ function section(title,x,y,w,style='plain'){
+  if(black){font(8.3,true,C.white);pdf.text(title.toUpperCase(),x,y);pdf.setDrawColor(240,240,240);pdf.setLineWidth(.35);pdf.line(x,y+2,w+x,y+2);return y+9;}
+  if(blue){font(7.1,true,[55,65,137]);pdf.text(title.toUpperCase(),x,y);pdf.setDrawColor(190,192,202);pdf.setLineWidth(.35);pdf.line(x,y+2,w+x,y+2);return y+7;}
+  if(tealSidebar){font(8.2,true,[0,166,145]);pdf.text(title.toUpperCase(),x,y);pdf.setDrawColor(0,190,165);pdf.setLineWidth(.65);for(let dx=x+Math.min(w*.34,pdf.getTextWidth(title.toUpperCase())+4);dx<x+w;dx+=2.1)pdf.line(dx,y-1,Math.min(dx+1,x+w),y-1);return y+9;}font(9,true,C.ink);pdf.text(title.toUpperCase().split('').join(' '),x,y);pdf.setDrawColor(...C.gold);pdf.setLineWidth(1.15);pdf.line(x,y+2,x+w,y+2);return y+10;
+ }
+ function wrapped(text,width,size,color,bold=false,family='helvetica') {font(size,bold,color,family);return pdf.splitTextToSize(String(text||''),width);}
+ function addNextPage(){if(verticalScale<1)pdf.internal.write('Q');pdf.addPage();pageNo++;pageFrame();beginContentScale();if(black){mainX=96;mainW=80;mainY=25;font(12,true,C.white);pdf.text(data.name||'Resume',mainX,mainY);mainY+=12;}else if(blue){mainX=96;mainW=59;mainY=49;font(11,true,[55,65,137]);pdf.text(data.name||'Resume',mainX,mainY);mainY+=10;}else{mainX=tealSidebar?81:(premium||emerald)?72:23;mainW=tealSidebar?121:(premium||emerald)?125:111;mainY=tealSidebar?22:(premium||emerald)?68:22;font(12,true,C.ink,'times');pdf.text(data.name||'Resume',mainX,mainY);mainY+=11;}renderSidebar(true);}
+ function ensure(h){if(mainY+h>274/verticalScale)addNextPage();}
+ function body(text,size=6.2,bold=false,color=C.muted,width=mainW,family='helvetica'){
+  if(!text)return;let lines=wrapped(text,width,size,color,bold,family),lh=size*.48+1.15,idx=0;
+  while(idx<lines.length){if(mainY>273/verticalScale)addNextPage();let count=Math.max(1,Math.floor((274/verticalScale-mainY)/lh));let part=lines.slice(idx,idx+count);font(size,bold,color,family);pdf.text(part,mainX,mainY);mainY+=part.length*lh+1.4;idx+=part.length;if(idx<lines.length)addNextPage();}
+ }
+ function renderSidebar(continuation=false){
+  let x=tealSidebar?7:black?31:blue?55:(premium||emerald)?7:151,w=tealSidebar?60:black?44:blue?28:(premium||emerald)?44:48,y=continuation?(tealSidebar?70:black?24:blue?91:(premium||emerald)?68:74):(tealSidebar?70:black?94:blue?104:(premium||emerald)?68:69),bottom=black?273/verticalScale:blue?247/verticalScale:(premium||emerald)?280:278;
+  const groups=tealSidebar?[['CONTACT',[data.mobile,data.email,data.website,data.address]],['PERSONAL DETAILS',[data.dob&&('DOB: '+data.dob),data.gender&&('Gender: '+data.gender),data.nationality&&('Nationality: '+data.nationality),data.marital&&('Marital: '+data.marital),data.father&&('Father: '+data.father)]],['SKILLS',[...(data.profSkills||[]),...(data.techSkills||[])].map(s=>(s.name||'')+(s.level?'  '+s.level+'%':''))],['SOFTWARE',(data.tools||[]).map(s=>s.name)],['LANGUAGES',(data.languages||[]).map(s=>s.name+(s.level?' · '+s.level:''))],['HOBBIES',[data.hobbies]]]:black?[['CONTACTS',[data.mobile,data.email,data.website,data.address]],['REFERENCE',(data.references||[]).map(r=>[r.name,r.company,r.position,r.phone,r.email].filter(Boolean).join(' · '))],['SKILLS',(data.profSkills||[]).map(s=>(s.name||'')+(s.level?'  '+s.level+'%':''))],['TECHNICAL',(data.techSkills||[]).map(s=>(s.name||'')+(s.level?'  '+s.level+'%':''))]]:blue?[['CONTACT',[data.address,data.mobile,data.email]],['SKILLS',[...(data.profSkills||[]),...(data.techSkills||[])].map(s=>s.name)]]:[['CONTACT',[data.address,data.mobile,data.email,data.website,data.availability||'Availability on request','References on request']],['KEY SKILLS',[...(data.profSkills||[]),...(data.techSkills||[])].map(s=>s.name)],['TOOLS',(data.tools||[]).map(s=>s.name)],['LANGUAGES',(data.languages||[]).map(s=>s.name+(s.level?' · '+s.level:''))],...((premium||emerald||burgundy)?[['PERSONAL DETAILS',[data.dob&&('DOB: '+data.dob),data.gender&&('Gender: '+data.gender),data.nationality&&('Nationality: '+data.nationality),data.marital&&('Marital: '+data.marital),data.father&&('Father: '+data.father)]]]:[])];
+  for(const [title,raw] of groups){const items=raw.map(v=>String(v||'').trim()).filter(Boolean);if(!items.length)continue;const head=tealSidebar?7.1:black?7.1:blue?5.9:7.3,fs=tealSidebar?5.6:black?5.3:blue?4.8:5.6,lh=tealSidebar?3.25:black?2.9:blue?2.55:3.2;
+   if(y+6>bottom) {if(captureOverflow)overflow.push({title,items});continue;}
+   font(head,true,tealSidebar?[0,220,190]:C.white);pdf.text(title,x,y);y+=black?7:6.5;
+   for(let i=0;i<items.length;i++){
+    if(black&&title==='CONTACTS'){
+      const lines=wrapped(items[i],w-3,5.0,[25,25,25]);const need=Math.max(5.1,lines.length*2.25+1.8);
+      if(y+need>bottom){if(captureOverflow)overflow.push({title,items:items.slice(i)});break;}
+      pdf.setFillColor(248,248,248);pdf.roundedRect(x-2,y-3.7,w+4,need,1,1,'F');font(5,false,[28,28,28]);pdf.text(lines,x,y-1);y+=need+1.1;continue;
+    }
+    let lines=wrapped(items[i],w,fs,C.white);let need=lines.length*lh+1;
+    if(y+need>bottom){if(captureOverflow)overflow.push({title,items:items.slice(i)});break;}
+    font(fs,false,C.white);pdf.text(lines,x,y);y+=need;
+    if((gold||tealSidebar)&&title==='SKILLS'){
+      const skill=(data.profSkills||[]).concat(data.techSkills||[]).filter(v=>v.name)[i];
+      if(skill&&skill.level){const pct=Math.max(0,Math.min(100,Number(skill.level)||0));pdf.setFillColor(75,91,119);pdf.roundedRect(x,y-.2,w,1.7,.8,.8,'F');pdf.setFillColor(0,210,181);pdf.roundedRect(x,y-.2,w*pct/100,1.7,.8,.8,'F');y+=3.2;}
+    }
+    if(tealSidebar&&title==='SOFTWARE'){const tool=(data.tools||[]).filter(v=>v.name)[i];if(tool&&tool.level){const pct=Math.max(0,Math.min(100,Number(tool.level)||0));pdf.setFillColor(70,91,119);pdf.roundedRect(x,y-.2,w,1.5,.7,.7,'F');pdf.setFillColor(0,210,181);pdf.roundedRect(x,y-.2,w*pct/100,1.5,.7,.7,'F');y+=2.8;}}
+    if(gold&&title==='KEY SKILLS'){
+      const skill=(data.profSkills||[]).concat(data.techSkills||[]).filter(v=>v.name)[i];
+      if(skill&&skill.level){const pct=Math.max(0,Math.min(100,Number(skill.level)||0));pdf.setFillColor(91,111,132);pdf.roundedRect(x,y-.2,w,1.7,.8,.8,'F');pdf.setFillColor(...C.gold);pdf.roundedRect(x,y-.2,w*pct/100,1.7,.8,.8,'F');y+=3.2;}
+    }
+   }
+   y+=black?5:4;
+  }
+ }
+ function tealRecord(title,meta,date,details){
+  const leftX=mainX,leftW=42,rightX=mainX+49,rightW=mainW-50,top=mainY;
+  const titleLines=wrapped(title||'',leftW,7.1,C.ink,true),metaLines=wrapped(meta||'',leftW,5.6,C.muted,false),dateLines=wrapped(date||'',leftW,5.3,[0,150,132],true),detailLines=wrapped(details||'',rightW,5.7,C.ink,false);
+  const leftH=titleLines.length*3.5+metaLines.length*2.9+dateLines.length*2.8+2,rightH=detailLines.length*3.1+2,need=Math.max(leftH,rightH,10);
+  if(top+need>278){addNextPage();}
+  font(7.1,true,C.ink);if(titleLines.length)pdf.text(titleLines,leftX,mainY);
+  let ly=mainY+titleLines.length*3.5;
+  font(5.6,false,C.muted);if(metaLines.length){pdf.text(metaLines,leftX,ly);ly+=metaLines.length*2.9;}
+  font(5.3,true,[0,150,132]);if(dateLines.length)pdf.text(dateLines,leftX,ly);
+  pdf.setDrawColor(145,151,160);pdf.setLineWidth(.45);pdf.line(mainX+45,mainY-2,mainX+45,mainY+need-2);
+  font(5.7,false,C.ink);if(detailLines.length)pdf.text(detailLines,rightX,mainY);
+  mainY+=need+4;pdf.setDrawColor(218,222,226);pdf.setLineWidth(.25);pdf.line(mainX,mainY-2,mainX+mainW,mainY-2);
+ }
+ pageFrame();beginContentScale();
+ // Header typography and distinctive reference-specific composition.
+ if(tealSidebar){font(17,false,[20,34,62],'helvetica');pdf.text((data.name||'YOUR NAME').toUpperCase().split(' ').slice(0,1),81,15);font(23,true,[0,166,145]);pdf.text((data.name||'YOUR SURNAME').toUpperCase().split(' ').slice(1).join(' ')||'SURNAME',81,25);font(7.4,true,[20,34,62]);pdf.text((data.title||'PROFESSIONAL TITLE').toUpperCase(),81,32);mainY=45;}
+ else if(premium){font(20,true,C.white,'helvetica');pdf.text(pdf.splitTextToSize((data.name||'YOUR NAME').toUpperCase(),118).slice(0,1),58,25);font(8,true,[220,190,125]);pdf.text((data.title||'PROFESSIONAL TITLE').toUpperCase(),59,35);font(5.5,false,[235,239,244]);pdf.text([data.mobile,data.email,data.address].filter(Boolean).join('   |   ').slice(0,110),59,45);mainY=68;}
+ else if(emerald){font(19,true,C.white,'helvetica');pdf.text(pdf.splitTextToSize((data.name||'YOUR NAME').toUpperCase(),118).slice(0,1),58,24);font(8,true,C.gold);pdf.text((data.title||'PROFESSIONAL PROFILE').toUpperCase(),59,34);font(5.5,false,[235,245,240]);pdf.text([data.mobile,data.email,data.address].filter(Boolean).join('   |   ').slice(0,110),59,44);mainY=68;}
+ else if(burgundy){font(20,true,C.white,'times');pdf.text(pdf.splitTextToSize((data.name||'FULL NAME').toUpperCase(),118).slice(0,1),23,25);font(7.2,true,C.gold);pdf.text((data.title||'PROFESSIONAL PROFILE').toUpperCase(),23,36);font(5.4,false,[250,239,236]);pdf.text([data.mobile,data.email,data.address].filter(Boolean).join('   |   ').slice(0,105),23,44);mainY=65;}
+ else if(black){font(21,false,C.white);pdf.text(pdf.splitTextToSize(firstName,80).slice(0,1),96,36);font(19,true,C.white);pdf.text(pdf.splitTextToSize(surname,80).slice(0,1),96,47);font(7,false,[230,230,230]);pdf.text(data.title||'Job Title Here',96,55);pdf.setDrawColor(255,255,255);pdf.setLineWidth(1.4);pdf.line(96,64,179,64);mainY=78;}
+ else if(blue){font(13,true,[53,65,142]);pdf.text(pdf.splitTextToSize((data.name||'NAME SURNAME').toUpperCase(),60).slice(0,1),96,61);font(5.8,false,[95,97,110]);pdf.text((data.title||'YOUR POSITION').toUpperCase(),96,68);mainY=82;}
+ else if(!tealSidebar){font(22,true,C.ink,'times');pdf.text(pdf.splitTextToSize((data.name||'FULL NAME').toUpperCase(),119).slice(0,1),23,31);font(7.2,false,[70,76,85]);pdf.text((data.title||'P R O F E S S I O N A L  T I T L E').toUpperCase().split('').join(' '),23,41);pdf.setDrawColor(...C.gold);pdf.setLineWidth(1.8);pdf.line(23,49,75,49);mainY=66;}
+ renderSidebar(false);captureOverflow=false;
+ if(black){mainY=78;if(data.summary){mainY=section('ABOUT ME',96,mainY,82);body(data.summary,5.2,false,[235,235,235],82);mainY+=3;}if(data.objective){mainY=section('PROFILE',96,mainY,82);body(data.objective,5.2,false,[235,235,235],82);mainY+=3;}}
+ else if(blue){mainY=82;if(data.summary||data.objective){mainY=section('ABOUT ME',96,mainY,60);body(data.summary||data.objective,5.2,false,[92,94,105],60);mainY+=4;}}
+ else{mainY=tealSidebar?45:(premium||emerald)?68:burgundy?65:66;if(tealSidebar&&data.summary){mainY=section('ABOUT',mainX,mainY,mainW);body(data.summary,6.1,false,C.muted,mainW);mainY+=4;}else if(data.summary){body(data.summary,premium?6:6.2,false,C.muted,mainW);mainY+=3;}if(data.objective){mainY=section('CAREER OBJECTIVE',mainX,mainY,mainW);body(data.objective,6,false,C.muted,mainW);mainY+=3;}}
+ if(data.experience?.length){
+  mainY=section(gold?'PROFESSIONAL EXPERIENCE':blue?'WORK EXPERIENCE':'EXPERIENCE',mainX,mainY,mainW);
+  if(tealSidebar){for(const e of data.experience){tealRecord(e.position||'Position Title',[e.company,e.location].filter(Boolean).join(' · '),e.start&&e.end?e.start+' – '+e.end:e.start||e.end||'',e.details||'');}}
+  else for(let i=0;i<data.experience.length;i++){
+   const e=data.experience[i];ensure(18);
+   body(e.position||'Position Title',gold?8:6.8,true,black?C.white:C.ink,mainW,gold?'times':'helvetica');
+   if(gold){
+    const org=[e.company,e.location].filter(Boolean).join(' · '),date=e.start&&e.end?e.start+' – '+e.end:e.start||e.end||'';
+    const lines=wrapped(org,premium?92:76,5.4,C.muted,true);font(5.4,true,C.muted);if(lines.length)pdf.text(lines,mainX,mainY);if(date)pdf.text(date,mainX+mainW,mainY,{align:'right'});mainY+=Math.max(1,lines.length)*3.6+1;
+   }else{body([e.company,e.location,e.start&&e.end?e.start+' – '+e.end:e.start||e.end].filter(Boolean).join(' · '),5.4,true,black?[235,235,235]:C.muted,mainW);}
+   if(e.details)body(e.details,gold?5.35:5.4,false,black?[235,235,235]:C.muted,mainW);
+   if(gold&&i<data.experience.length-1){pdf.setDrawColor(211,214,217);pdf.setLineWidth(.35);pdf.line(mainX,mainY+1,mainX+mainW,mainY+1);mainY+=7;}else mainY+=3;
+  }
+ }
+ if(data.internships?.length){
+  mainY=section('INTERNSHIP EXPERIENCE',mainX,mainY,mainW);
+  for(let i=0;i<data.internships.length;i++){
+   const e=data.internships[i];ensure(18);
+   body(e.position||'Internship Role',7.1,true,C.ink,mainW,'times');
+   const org=[e.company,e.location].filter(Boolean).join(' · '),date=e.start&&e.end?e.start+' – '+e.end:e.start||e.end||e.duration||'';
+   const lines=wrapped(org,premium?92:76,5.4,C.muted,true);font(5.4,true,C.muted);if(lines.length)pdf.text(lines,mainX,mainY);if(date)pdf.text(date,mainX+mainW,mainY,{align:'right'});mainY+=Math.max(1,lines.length)*3.6+1;
+   if(e.details)body(e.details,5.35,false,C.muted,mainW);
+   if(i<data.internships.length-1){pdf.setDrawColor(211,214,217);pdf.setLineWidth(.35);pdf.line(mainX,mainY+1,mainX+mainW,mainY+1);mainY+=6;}else mainY+=3;
+  }
+ }
+ if(data.education?.length){
+  mainY=section('EDUCATION HISTORY',mainX,mainY,mainW);
+  if(tealSidebar){for(const e of data.education){tealRecord(e.degree||'Degree / Certification',[e.institution,e.location,e.subject].filter(Boolean).join(' · '),e.start&&e.end?e.start+' – '+e.end:e.start||e.end||'',[e.details,e.score].filter(Boolean).join(' | '));}}
+  else for(const e of data.education){ensure(15);
+   if(blue){body([e.start,e.end].filter(Boolean).join(' – '),5.2,false,C.muted,13);let oldX=mainX;mainX+=17;body(e.degree||'DEGREE / CERTIFICATION',5.4,true,[55,65,137],mainW-17);body([e.institution,e.location,e.subject].filter(Boolean).join(' · '),4.9,false,C.muted,mainW-17);mainX=oldX;}
+   else if(gold){
+    body(e.degree||'Degree or Certification',7.1,true,C.ink,mainW,'times');
+    const org=[e.institution,e.location,e.subject].filter(Boolean).join(' · '),date=e.start&&e.end?e.start+' – '+e.end:e.start||e.end||'';
+    const lines=wrapped(org,76,5.5,C.muted,false);font(5.5,false,C.muted);if(lines.length)pdf.text(lines,mainX,mainY);if(date)pdf.text(date,mainX+mainW,mainY,{align:'right'});mainY+=Math.max(1,lines.length)*3.6+1;
+    if(e.details||e.score)body([e.details,e.score].filter(Boolean).join(' | '),5.2,false,C.muted,mainW);
+   }else{body([e.start,e.end].filter(Boolean).join(' – '),5.5,true,C.muted,mainW);body(e.degree||'Degree / Certification',7,true,black?C.white:C.ink,mainW,'helvetica');body([e.institution,e.location,e.subject].filter(Boolean).join(' · '),5.6,false,black?[235,235,235]:C.muted,mainW);if(e.details||e.score)body([e.details,e.score].filter(Boolean).join(' | '),5.2,false,black?[235,235,235]:C.muted,mainW);}
+   mainY+=3;
+  }
+ }
+ if(data.projects?.length){mainY=section('PROJECTS & ACHIEVEMENTS',mainX,mainY,mainW);for(const p of data.projects){ensure(14);body(p.name||'Project',6.8,true,C.ink,mainW,'times');body([p.role,p.start,p.link].filter(Boolean).join(' · '),5.2,true,C.muted,mainW);if(p.details)body(p.details,5.25,false,C.muted,mainW);mainY+=2;}}
+ if(data.certifications?.length){mainY=section('CERTIFICATIONS & COURSES',mainX,mainY,mainW);for(const c of data.certifications){ensure(12);body(c.name||'Certificate',6.5,true,C.ink,mainW,'times');body([c.issuer,c.date,c.credential].filter(Boolean).join(' · '),5.2,false,C.muted,mainW);if(c.details)body(c.details,5.1,false,C.muted,mainW);mainY+=2;}}
+ if(data.hobbies){mainY=section('HOBBIES & INTERESTS',mainX,mainY,mainW);body(data.hobbies,5.6,false,C.muted,mainW);}
+ if(data.references?.length){mainY=section('REFERENCES',mainX,mainY,mainW);for(const r of data.references){ensure(10);body(r.name||'Reference',6.5,true,C.ink,mainW,'times');body([r.position,r.company,r.phone,r.email].filter(Boolean).join(' · '),5.2,false,C.muted,mainW);}}
+ if(data.declaration){mainY=section('DECLARATION',mainX,mainY,mainW);body(data.declaration,5.6,false,C.muted,mainW);}
+ if(!gold&&data.tools?.length){mainY=section('TOOLS',mainX,mainY,mainW);body(data.tools.map(x=>x.name).filter(Boolean).join(' · '),5.6,false,black?[235,235,235]:C.muted,mainW);}
+ if(!gold&&data.languages?.length){mainY=section('LANGUAGES',mainX,mainY,mainW);body(data.languages.map(x=>x.name+(x.level?' — '+x.level:'')).join(' · '),5.6,false,black?[235,235,235]:C.muted,mainW);}
+ if(data.additional){mainY=section('ADDITIONAL DETAILS',mainX,mainY,mainW);body(data.additional,5.6,false,black?[235,235,235]:C.muted,mainW);}
+ if(overflow.length){mainY=section('ADDITIONAL SIDEBAR INFORMATION',mainX,mainY,mainW);for(const g of overflow){body(g.title,6.3,true,black?C.white:C.ink,mainW);for(const item of g.items)body('• '+item,5.4,false,black?[235,235,235]:C.muted,mainW);}}
+ if(verticalScale<1)pdf.internal.write('Q');
+ return {blob:pdf.output('blob'),name:'resume.pdf',data};
+}
+
 function initResumeMaker(){
   const go=document.getElementById('resumeGo');
   const st=document.getElementById('resumeStatus');
@@ -4465,6 +4780,13 @@ function initResumeMaker(){
   const photo=document.getElementById('resumePhoto');
   const photoWrap=document.getElementById('resumePhotoWrap');
   const prompt=document.getElementById('resumePrompt');
+  const adders=[['addResumeEducation','resumeEducationRows',[['degree','Degree / Qualification'],['institution','Board / University'],['subject','Subject / Field'],['start','Start year'],['end','Passing year'],['location','City / Location'],['score','Marks / CGPA / %'],['details','Honours / details','textarea']]],['addResumeExperience','resumeExperienceRows',[['position','Job title'],['company','Company name'],['location','City / Country'],['start','Joining date'],['end','Leaving date / Present'],['duration','Working duration (optional)'],['details','Responsibilities / achievements','textarea']]],['addResumeInternship','resumeInternshipRows',[['position','Internship role'],['company','Company / Organization'],['location','City / Country'],['start','Start date'],['end','End date'],['duration','Duration'],['details','Responsibilities / projects / learning','textarea']]],['addResumeProject','resumeProjectRows',[['name','Project title'],['role','Your role'],['start','Date / Year'],['link','Project link'],['details','Project description / outcome','textarea']]],['addResumeCertification','resumeCertificationRows',[['name','Certificate / Course name'],['issuer','Issuing organization'],['date','Issue date / Year'],['credential','Credential ID / URL'],['details','Skills / details','textarea']]],['addResumeProfessionalSkill','resumeProfessionalSkillRows',[['name','Professional skill'],['level','Proficiency %']]],['addResumeTechnicalSkill','resumeTechnicalSkillRows',[['name','Technical skill'],['level','Proficiency %']]],['addResumeTool','resumeToolRows',[['name','Tool / Software']]],['addResumeLanguage','resumeLanguageRows',[['name','Language'],['level','Proficiency']]],['addResumeReference','resumeReferenceRows',[['name','Reference name'],['position','Position'],['company','Company'],['phone','Phone'],['email','Email']]]];
+  adders.forEach(([btn,host,fields])=>{const b=document.getElementById(btn);if(b)b.onclick=()=>resumeAddEntry(host,fields);});
+  if(document.getElementById('resumeEducationRows')&&!document.querySelector('#resumeEducationRows .resume-entry'))resumeAddEntry('resumeEducationRows',[['degree','Degree / Qualification'],['institution','Board / University'],['subject','Subject / Field'],['start','Start year'],['end','Passing year'],['location','City / Location'],['score','Marks / CGPA / %'],['details','Honours / details','textarea']]);
+  if(document.getElementById('resumeExperienceRows')&&!document.querySelector('#resumeExperienceRows .resume-entry'))resumeAddEntry('resumeExperienceRows',[['position','Job title'],['company','Company name'],['location','City / Country'],['start','Joining date'],['end','Leaving date / Present'],['details','Responsibilities / achievements','textarea']]);
+  if(document.getElementById('resumeInternshipRows')&&!document.querySelector('#resumeInternshipRows .resume-entry'))resumeAddEntry('resumeInternshipRows',[['position','Internship role'],['company','Company / Organization'],['location','City / Country'],['start','Start date'],['end','End date'],['duration','Duration'],['details','Responsibilities / projects / learning','textarea']]);
+  if(document.getElementById('resumeProjectRows')&&!document.querySelector('#resumeProjectRows .resume-entry'))resumeAddEntry('resumeProjectRows',[['name','Project title'],['role','Your role'],['start','Date / Year'],['link','Project link'],['details','Project description / outcome','textarea']]);
+  if(document.getElementById('resumeCertificationRows')&&!document.querySelector('#resumeCertificationRows .resume-entry'))resumeAddEntry('resumeCertificationRows',[['name','Certificate / Course name'],['issuer','Issuing organization'],['date','Issue date / Year'],['credential','Credential ID / URL'],['details','Skills / details','textarea']]);
   if(!go||!st||!sel) return;
 
   const val=id=>{const e=document.getElementById(id);return e?(e.value||'').trim():'';};
@@ -4481,29 +4803,114 @@ function initResumeMaker(){
   // Premium original layouts inspired by modern resume-builder design conventions.
   const gallery=document.getElementById('resumeTemplateGallery');
   const premium=[
+    ['premiumDetailed','Premium Detailed — Photo + Education + Internship','linear-gradient(90deg,#1f3046 0 28%,#fff 28% 100%)'],
     ['nova','Nova Inspired','linear-gradient(135deg,#22304e 0 38%,#1fb4a6 38% 42%,#fff 42%)'],
     ['executive','Executive Premium','linear-gradient(135deg,#1e3a5f 0 18%,#fff 18% 100%)'],
     ['creative','Creative Portfolio','linear-gradient(90deg,#116f7d 0 34%,#fff 34% 100%)'],
     ['canvaModern','Canva Modern — Photo Header','linear-gradient(135deg,#172554 0 30%,#e0e7ff 30% 100%)'],
-    ['canvaSidebar','Canva Pro — Photo Sidebar','linear-gradient(90deg,#0f766e 0 36%,#fff 36% 100%)']
+    ['canvaSidebar','Canva Pro — Photo Sidebar','linear-gradient(90deg,#0f766e 0 36%,#fff 36% 100%)'],
+    ['classicGold','Classic Gold Executive','linear-gradient(90deg,#24334e 0 34%,#f1f2f4 34% 100%)'],
+    ['geometricBlue','Geometric Blue Professional','linear-gradient(135deg,#fff 0 70%,#243c91 70% 100%)'],
+    ['blackSky','Black & Sky Blue Professional','linear-gradient(90deg,#08090c 0 34%,#08090c 34% 100%)'],
+    ['refNavyGold','Navy & Gold — Classic Sidebar','linear-gradient(90deg,#f0f1f3 0 68%,#26364f 68% 100%)'],
+    ['tealNavySidebar','Navy & Teal — Photo Sidebar','linear-gradient(90deg,#081d41 0 35%,#fff 35% 100%)'],
+    ['emeraldEditorial','Emerald Editorial — Photo + Timeline','linear-gradient(90deg,#125248 0 28%,#fff 28% 100%)'],
+    ['burgundyExecutive','Burgundy Executive — Photo + Sidebar','linear-gradient(180deg,#5b1e30 0 18%,#f9f2ef 18% 100%)']
   ];
   premium.forEach(([id,label,bg])=>{
     if(!sel.querySelector('option[value="'+id+'"]')){const o=document.createElement('option');o.value=id;o.textContent=label;sel.appendChild(o);}
     if(gallery&&!gallery.querySelector('[data-template="'+id+'"]')){
       const card=document.createElement('div');card.className='resume-template-card';card.dataset.template=id;
       card.style.cssText='border:1px solid #d8dce5;border-radius:10px;padding:7px;cursor:pointer;background:#fff';
-      card.innerHTML='<div style="height:120px;border:1px solid #e5e7eb;border-radius:5px;padding:8px;background:'+bg+';font:7px Arial;color:#243047"><div style="font-size:13px;font-weight:800;margin-bottom:8px">YOUR NAME</div><div style="height:3px;background:#1fb4a6;width:60%;margin:5px 0"></div><b>PROFILE</b><div style="height:18px"></div><b>EXPERIENCE</b><div style="height:18px"></div><b>EDUCATION</b></div><div style="font-size:12px;font-weight:700;margin-top:6px">'+label+'</div>';
+      const mini=id==='tealNavySidebar'
+       ? '<div style="display:flex;height:120px;border:1px solid #ddd;background:#fff;font:5px Arial;color:#14213b"><div style="width:35%;background:#081d41;color:#fff;padding:5px;box-sizing:border-box"><div style="width:28px;height:28px;border-radius:50%;border:2px solid #00cdb1;background:#ddd;margin:0 auto 7px"></div><b>CONTACT</b><p>PERSONAL<br>SKILLS<br>SOFTWARE<br>HOBBIES</p></div><div style="flex:1;padding:8px;box-sizing:border-box"><b style="font-size:11px">YOUR NAME</b><div style="color:#00a991;margin:4px 0">PROFESSIONAL TITLE</div><b>ABOUT</b><hr><b>EXPERIENCE</b><p>Company · Role</p><b>EDUCATION</b></div></div>'
+       : id==='premiumDetailed'
+       ? '<div style="display:flex;flex-direction:column;height:120px;border:1px solid #ddd;background:#fff;font:5px Arial;color:#26364f"><div style="height:30px;background:#1f3046;color:#fff;display:flex;align-items:center;padding:5px;gap:8px"><div style="width:22px;height:22px;border:2px solid #be9d5b;border-radius:50%;background:#ddd"></div><div><b style="font-size:9px">YOUR NAME</b><br><span style="color:#e5c98e">PROFESSIONAL TITLE</span></div></div><div style="display:flex;flex:1"><div style="width:27%;background:#1f3046;color:white;padding:5px 3px;box-sizing:border-box"><b>CONTACT</b><p>SKILLS<br>TOOLS<br>LANGUAGES<br>PERSONAL DETAILS</p></div><div style="flex:1;padding:5px 7px;box-sizing:border-box"><b>PROFILE</b><p>Professional summary</p><b>WORK EXPERIENCE</b><p>Company · Role</p><b>INTERNSHIP EXPERIENCE</b><p>Internship · Duration</p><b>EDUCATION HISTORY</b><p>Degree · University</p><b>PROJECTS & CERTIFICATIONS</b></div></div></div>'
+       : id==='emeraldEditorial'
+       ? '<div style="display:flex;flex-direction:column;height:120px;border:1px solid #ddd;background:#fff;font:5px Arial;color:#263b37"><div style="height:30px;background:#125248;color:#fff;display:flex;align-items:center;padding:5px;gap:8px"><div style="width:22px;height:22px;border:2px solid #bedacb;border-radius:50%;background:#dcebe4"></div><div><b style="font-size:9px">YOUR NAME</b><br><span style="color:#bedacb">PROFESSIONAL PROFILE</span></div></div><div style="display:flex;flex:1"><div style="width:28%;background:#125248;color:white;padding:5px 3px;box-sizing:border-box"><b>CONTACT</b><p>SKILLS<br>TOOLS<br>LANGUAGES<br>PERSONAL DETAILS</p></div><div style="flex:1;padding:5px 7px;box-sizing:border-box"><b>PROFILE</b><p>Professional summary</p><b>WORK EXPERIENCE</b><p>Company · Role</p><b>INTERNSHIP</b><p>Internship · Duration</p><b>EDUCATION HISTORY</b><p>Degree · University</p></div></div></div>'
+       : id==='burgundyExecutive'
+       ? '<div style="display:flex;flex-direction:column;height:120px;border:1px solid #ddd;background:#f9f2ef;font:5px Arial;color:#5b1e30"><div style="height:34px;background:#5b1e30;color:#fff;padding:5px 8px;box-sizing:border-box"><b style="font: bold 10px Georgia">YOUR NAME</b><div style="color:#e3b9a0">PROFESSIONAL PROFILE</div></div><div style="display:flex;flex:1"><div style="flex:1;padding:6px 7px;box-sizing:border-box"><b>PROFILE</b><p>Professional summary</p><b>EXPERIENCE & INTERNSHIP</b><p>Company · Role · Duration</p><b>EDUCATION HISTORY</b><p>Degree · University</p></div><div style="width:30%;background:#5b1e30;color:white;padding:7px 4px;box-sizing:border-box"><b>CONTACT</b><p>SKILLS<br>TOOLS<br>LANGUAGES<br>PERSONAL DETAILS</p></div></div></div>'
+       : id==='refNavyGold'
+       ? '<div style="display:flex;height:120px;border:1px solid #ddd;background:#f0f1f3;font:5px Arial;color:#26364f"><div style="flex:1;padding:9px 7px;box-sizing:border-box"><b style="font: bold 12px Georgia">FULL NAME</b><div style="letter-spacing:2px;margin:4px 0;color:#566070">P R O F E S S I O N A L  T I T L E</div><hr style="border:1px solid #be9d5b;width:48%;margin-left:0"><b>PROFILE</b><p>Professional summary</p><b>PROFESSIONAL EXPERIENCE</b><p>Position · Company</p><b>EDUCATION</b></div><div style="width:30%;background:#26364f;border-left:4px solid #be9d5b;color:white;padding:25px 5px 5px;box-sizing:border-box"><div style="border:1px solid white;border-radius:50%;width:24px;height:24px;margin:0 auto 10px;text-align:center;line-height:24px">IN</div><b>CONTACT</b><p>Location<br>Availability</p><b>KEY SKILLS</b><p>━━━━<br>━━━━</p><b>TOOLS</b><p>Office Suite</p><b>LANGUAGES</b></div></div>'
+       : id==='blackSky'
+       ? '<div style="display:flex;height:120px;border:5px solid #7dc7e2;background:#fff;font:5px Arial;color:#111"><div style="width:34%;background:#090a0c;color:#fff;padding:7px 4px;box-sizing:border-box"><div style="width:27px;height:27px;border-radius:50%;background:#ddd;margin:0 auto 7px"></div><b>CONTACT</b><hr><b>SKILLS</b><p>••••••</p><b>LANGUAGES</b></div><div style="flex:1;padding:9px 7px;box-sizing:border-box"><b style="font-size:11px">YOUR NAME</b><div style="color:#4099bd;margin:5px 0">PROFESSIONAL TITLE</div><b>ABOUT ME</b><hr><b>EXPERIENCE</b><p>Company · Role</p><b>EDUCATION</b></div></div>'
+       : id==='classicGold'
+       ? '<div style="display:flex;height:120px;border:1px solid #ddd;background:#f4f5f7;font:5px Arial;color:#243047"><div style="width:35%;background:#1e2b43;color:#fff;padding:7px 4px;box-sizing:border-box"><div style="width:27px;height:27px;border-radius:50%;border:2px solid #be9b5b;background:#ddd;margin:0 auto 7px"></div><b style="color:#d4b56d">CONTACT</b><hr style="border-color:#be9b5b"><b>SKILLS</b><p>••••••</p><b>REFERENCES</b></div><div style="flex:1;padding:9px 7px;box-sizing:border-box"><b style="font-size:11px">YOUR NAME</b><div style="height:2px;background:#be9b5b;margin:5px 0;width:70%"></div><b>PROFILE</b><p>Professional summary</p><b>EXPERIENCE</b><p>Company · Role</p><b>EDUCATION</b></div></div>'
+       : '<div style="display:flex;height:120px;border:1px solid #ddd;background:#f4f7ff;font:5px Arial;color:#243369"><div style="width:35%;background:#2a4db2;color:#fff;padding:7px 4px;box-sizing:border-box"><div style="width:27px;height:27px;border-radius:50%;background:#ddd;margin:0 auto 7px"></div><b>CONTACT</b><hr><b>SKILLS</b><p>••••••</p><b>LANGUAGES</b></div><div style="flex:1;padding:9px 7px;box-sizing:border-box"><b style="font-size:11px">YOUR NAME</b><div style="color:#3f5ec5;margin:5px 0">PROFESSIONAL TITLE</div><b>ABOUT ME</b><hr><b>EXPERIENCE</b><p>Company · Role</p><b>EDUCATION</b></div></div>';
+      card.innerHTML=mini+'<div style="font-size:12px;font-weight:700;margin-top:6px">'+label+'</div>';
       gallery.appendChild(card);
     }
   });
   sel.onchange=()=>{window.selectedResumeTemplate=sel.value;syncTemplateUI();};
 
+
+
+  // Build every gallery thumbnail from the real PDF renderer used by the full template preview.
+  const renderAllActualResumeThumbnails=async()=>{
+    if(!gallery||!window.jspdf?.jsPDF||!window.pdfjsLib)return;
+    const sample={name:'ALEX MORGAN',title:'SENIOR PROFESSIONAL',mobile:'+91 98765 43210',email:'alex.morgan@example.com',website:'linkedin.com/in/alexmorgan',address:'New Delhi, India',availability:'Available on request',summary:'Results-driven professional with strong communication, planning and problem-solving skills.',objective:'Seeking a role where I can contribute practical expertise and continue to grow.',education:[{start:'2018',end:'2021',degree:'Bachelor of Business Administration',institution:'University Example',location:'New Delhi',subject:'Management',score:'First Division'}],experience:[{position:'Senior Executive',company:'Example Company',location:'New Delhi',start:'2022',end:'Present',details:'Managed daily operations, coordinated stakeholders and improved reporting workflows.'}],internships:[{position:'Business Intern',company:'Sample Industries',location:'New Delhi',start:'2021',end:'2021',duration:'3 months',details:'Supported research and prepared weekly reports.'}],projects:[{name:'Market Research Dashboard',role:'Project Lead',start:'2021',details:'Built a dashboard to present market trends.'}],certifications:[{name:'Advanced Excel Certification',issuer:'Example Institute',date:'2022'}],dob:'12/04/1998',gender:'Not specified',nationality:'Indian',marital:'Not specified',father:'Robert Morgan',profSkills:[{name:'Communication',level:'90'},{name:'Leadership',level:'85'},{name:'Project Management',level:'80'}],techSkills:[{name:'Microsoft Office',level:'90'},{name:'Data Analysis',level:'75'}],tools:[{name:'Excel'},{name:'PowerPoint'}],languages:[{name:'English',level:'Fluent'},{name:'Hindi',level:'Native'}],references:[],hobbies:'Reading, travelling',declaration:'I hereby declare that the information provided is true and correct.',additional:'Certified in project coordination and business operations.'};
+    const referenceIds=new Set(['tealNavySidebar','refBlackSplit','refBlueDiagonal','refNavyGold','premiumDetailed','emeraldEditorial','burgundyExecutive']);
+    const aliases={classicGold:'refNavyGold',geometricBlue:'refBlueDiagonal',blackSky:'refBlackSplit'};
+    const cards=[...gallery.querySelectorAll('.resume-template-card')];
+    for(const card of cards){
+      const id=card.dataset.template,renderId=aliases[id]||id;
+      let holder=card.querySelector('.resume-live-pdf-preview');
+      if(!holder){const oldMock=card.firstElementChild;holder=document.createElement('div');holder.className='resume-live-pdf-preview';holder.style.cssText='height:150px;overflow:hidden;border:1px solid #d9dce3;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center';if(oldMock)card.insertBefore(holder,oldMock);else card.appendChild(holder);if(oldMock)oldMock.remove();}
+      try{
+        const result=referenceIds.has(renderId)?await makeReferenceResumePdf(sample,renderId):await makePremiumResumePdf(sample,id);
+        const bytes=await result.blob.arrayBuffer(),doc=await pdfjsLib.getDocument({data:bytes}).promise,page=await doc.getPage(1),viewport=page.getViewport({scale:0.48});
+        const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+        holder.replaceChildren(canvas);canvas.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#fff';canvas.setAttribute('aria-label',id+' actual PDF template thumbnail');
+        if(doc.destroy)await doc.destroy();
+      }catch(err){console.warn('Actual resume thumbnail render failed:',id,err);}
+    }
+  };
+  renderAllActualResumeThumbnails();
+  // Clicking a template opens a large preview first, so users can inspect the actual rendered design.
+  const openResumeTemplatePreview=(card)=>{
+    const templateId=card.dataset.template;
+    const title=sel.querySelector('option[value="'+templateId+'"]')?.textContent?.trim() || card.getAttribute('aria-label') || 'Resume template';
+    let modal=document.getElementById('resumeTemplatePreviewModal');
+    if(!modal){
+      modal=document.createElement('div');modal.id='resumeTemplatePreviewModal';
+      modal.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(8,13,24,.82);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box';
+      modal.innerHTML='<div role="dialog" aria-modal="true" aria-label="Resume template preview" style="width:min(96vw,760px);max-height:94vh;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 70px #0008"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #e5e7eb"><strong id="resumeTemplatePreviewTitle" style="font-size:15px;color:#172033">Template preview</strong><button type="button" id="resumeTemplatePreviewClose" aria-label="Close preview" style="border:0;background:#eef0f4;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer">×</button></div><div id="resumeTemplatePreviewBody" style="padding:14px;background:#eef0f3;overflow:auto;display:flex;justify-content:center;align-items:flex-start;min-height:240px"></div><div style="padding:12px 16px;border-top:1px solid #e5e7eb;display:flex;justify-content:flex-end;gap:10px"><button type="button" id="resumeTemplatePreviewUse" style="border:0;border-radius:8px;background:#26364f;color:#fff;padding:11px 18px;font-weight:700;cursor:pointer">Use this template</button></div></div>';
+      document.body.appendChild(modal);
+      modal.querySelector('#resumeTemplatePreviewClose').onclick=()=>{if(modal.dataset.previewUrl)URL.revokeObjectURL(modal.dataset.previewUrl);modal.remove();};
+      modal.addEventListener('click',e=>{if(e.target===modal){if(modal.dataset.previewUrl)URL.revokeObjectURL(modal.dataset.previewUrl);modal.remove();}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('resumeTemplatePreviewModal'))document.getElementById('resumeTemplatePreviewModal').remove();});
+    }
+    modal.querySelector('#resumeTemplatePreviewTitle').textContent=title;
+    const body=modal.querySelector('#resumeTemplatePreviewBody');body.replaceChildren();
+    body.style.cssText='padding:10px;background:#dfe3e9;overflow:hidden;display:flex;justify-content:center;align-items:stretch;min-height:65vh;height:72vh';
+    const loading=document.createElement('div');loading.textContent='Loading full template preview…';loading.style.cssText='font:14px Arial;color:#26364f;align-self:center';body.appendChild(loading);
+    const sample={name:'ALEX MORGAN',title:'SENIOR PROFESSIONAL',mobile:'+91 98765 43210',email:'alex.morgan@example.com',website:'linkedin.com/in/alexmorgan',address:'New Delhi, India',availability:'Available on request',summary:'Results-driven professional with strong communication, planning and problem-solving skills. Experienced in delivering projects and working with cross-functional teams.',objective:'Seeking a role where I can contribute practical expertise and continue to grow.',education:[{start:'2018',end:'2021',degree:'Bachelor of Business Administration',institution:'University Example',location:'New Delhi',subject:'Management',score:'First Division'}],experience:[{position:'Senior Executive',company:'Example Company',location:'New Delhi',start:'2022',end:'Present',details:'Managed daily operations, coordinated stakeholders and improved reporting workflows to support team performance.'},{position:'Operations Associate',company:'Sample Services',location:'New Delhi',start:'2020',end:'2022',details:'Prepared reports, supported customers and coordinated daily team activities.'}],internships:[{position:'Business Intern',company:'Sample Industries',location:'New Delhi',start:'2021',end:'2021',duration:'3 months',details:'Supported research, prepared weekly reports and assisted the project team.'}],projects:[{name:'Market Research Dashboard',role:'Project Lead',start:'2021',details:'Built a dashboard to present market trends and summarized findings for the team.'}],certifications:[{name:'Advanced Excel Certification',issuer:'Example Institute',date:'2022'}],dob:'12/04/1998',gender:'Not specified',nationality:'Indian',marital:'Not specified',profSkills:[{name:'Communication',level:'90'},{name:'Leadership',level:'85'},{name:'Project Management',level:'80'}],techSkills:[{name:'Microsoft Office',level:'90'},{name:'Data Analysis',level:'75'}],tools:[{name:'Excel'},{name:'PowerPoint'}],languages:[{name:'English',level:'Fluent'},{name:'Hindi',level:'Native'}],references:[],additional:'Certified in project coordination and business operations.'};
+    const sampleText=[`Name: ${sample.name}`,`Title: ${sample.title}`,`Mobile: ${sample.mobile}`,`Email: ${sample.email}`,`Website: ${sample.website}`,`Address: ${sample.address}`,`Summary: ${sample.summary}`,`Objective: ${sample.objective}`,`Education: ${sample.education.map(e=>Object.values(e).filter(Boolean).join(' | ')).join(' ; ')}`,`Experience: ${sample.experience.map(e=>Object.values(e).filter(Boolean).join(' | ')).join(' ; ')}`,`Professional Skills: ${sample.profSkills.map(e=>e.name+' '+e.level+'%').join(', ')}`,`Technical Skills: ${sample.techSkills.map(e=>e.name+' '+e.level+'%').join(', ')}`,`Tools: ${sample.tools.map(e=>e.name).join(', ')}`,`Languages: ${sample.languages.map(e=>e.name+' '+e.level).join(', ')}`,`References: On request`,sample.additional].join('\n');
+    const previewRenderId=templateId==='classicGold'?'refNavyGold':templateId==='geometricBlue'?'refBlueDiagonal':templateId==='blackSky'?'refBlackSplit':templateId;
+    (async()=>{
+      try{
+        // Preview must use the same full structured-data renderer as PDF download.
+        // Legacy templates previously fell back to the old text-only parser here,
+        // which produced the broken one-page preview seen in the screenshots.
+        const result=['tealNavySidebar','refBlackSplit','refBlueDiagonal','refNavyGold','premiumDetailed','emeraldEditorial','burgundyExecutive'].includes(previewRenderId)
+          ? await makeReferenceResumePdf(sample,previewRenderId)
+          : makePremiumResumePdf(sample,templateId);
+        const pdfUrl=URL.createObjectURL(result.blob);
+        const frame=document.createElement('iframe');frame.title=title+' full resume preview';frame.src=pdfUrl;
+        frame.style.cssText='display:block;width:min(100%,680px);height:100%;min-height:60vh;border:0;background:#fff;box-shadow:0 3px 18px #0003';
+        body.replaceChildren(frame);
+        modal.dataset.previewUrl=pdfUrl;
+      }catch(err){
+        body.replaceChildren();const error=document.createElement('p');error.textContent='Full preview could not be generated: '+(err.message||'Please reload and try again.');error.style.cssText='font:13px Arial;color:#9b1c1c;text-align:center;align-self:center';body.appendChild(error);
+      }
+    })();
+    modal.querySelector('#resumeTemplatePreviewUse').onclick=()=>{sel.value=templateId;window.selectedResumeTemplate=templateId;syncTemplateUI();if(modal.dataset.previewUrl)URL.revokeObjectURL(modal.dataset.previewUrl);modal.remove();document.getElementById('resumeTemplateGallery')?.scrollIntoView({behavior:'smooth',block:'center'});};
+  };
   document.querySelectorAll('.resume-template-card').forEach(card=>{
-    card.onclick=()=>{
-      sel.value=card.dataset.template;
-      window.selectedResumeTemplate=sel.value;
-      syncTemplateUI();
-    };
+    card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Preview '+card.textContent.trim());
+    card.onclick=()=>openResumeTemplatePreview(card);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openResumeTemplatePreview(card);}};
   });
   syncTemplateUI();
 
@@ -4518,29 +4925,18 @@ function initResumeMaker(){
   go.onclick=async()=>{
     try{
       const advanced=prompt?prompt.value.trim():'';
-      const fields=[
-        ['Name',val('resumeName')],
-        ['Mobile',val('resumeMobile')],
-        ['Email',val('resumeEmail')],
-        ['Father Name',val('resumeFather')],
-        ['Address',val('resumeAddress')],
-        ['DOB',val('resumeDob')],
-        ['Qualification',val('resumeQualification')],
-        ['Skills',val('resumeSkills')],
-        ['Experience',val('resumeExperience')],
-        ['Objective',val('resumeObjective')]
-      ].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
-      const education=val('resumeEducation');
-      if(education) fields.push(education);
-      let q=fields.join('\n');
-      if(advanced) q=q? (q+'\n'+advanced):advanced;
-      if(!q) throw Error('Resume details bhariye.');
-      const template=sel.value||'professional';
-      window.selectedResumeTemplate=template;
-      st.textContent='Resume ban raha hai…';
+      const name=val('resumeName');if(!name)throw Error('Full Name zaroor bhariye.');
+      const cc=val('resumeCountry')||'+91', mobile=val('resumeMobile');
+      const data={name,title:val('resumeTitle'),mobile:mobile?(cc+' '+mobile):'',email:val('resumeEmail'),website:val('resumeWebsite'),address:val('resumeAddress'),father:val('resumeFather'),availability:val('resumeAvailability'),dob:val('resumeDob'),gender:val('resumeGender'),nationality:val('resumeNationality'),marital:val('resumeMarital'),summary:val('resumeSummary'),objective:val('resumeObjective'),education:resumeCollectRows('resumeEducationRows'),experience:resumeCollectRows('resumeExperienceRows'),internships:resumeCollectRows('resumeInternshipRows'),projects:resumeCollectRows('resumeProjectRows'),certifications:resumeCollectRows('resumeCertificationRows'),profSkills:resumeCollectRows('resumeProfessionalSkillRows'),techSkills:resumeCollectRows('resumeTechnicalSkillRows'),tools:resumeCollectRows('resumeToolRows'),languages:resumeCollectRows('resumeLanguageRows'),references:resumeCollectRows('resumeReferenceRows'),hobbies:val('resumeHobbies'),declaration:val('resumeDeclaration'),additional:val('resumeAdditional')};
+      data.experience.forEach(e=>{if(!e.duration&&e.start){const parse=d=>{if(!d)return null;let m=String(d).match(/(\d{4})[-/](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,1);m=String(d).match(/(\d{1,2})[-/](\d{4})/);if(m)return new Date(+m[2],+m[1]-1,1);m=String(d).match(/\b(19|20)\d{2}\b/);return m?new Date(+m[0],0,1):null;};const a=parse(e.start),b=/present|current|now/i.test(e.end||'')?new Date():parse(e.end);if(a&&b&&b>=a){let months=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()+1;e.duration=Math.floor(months/12)+' yr '+(months%12)+' mo';}}});
+      if(advanced)data.additional=[data.additional,advanced].filter(Boolean).join('\n');
+      if(![data.name,data.title,data.summary,data.objective,data.education.length,data.experience.length,(data.internships||[]).length,(data.projects||[]).length,(data.certifications||[]).length,data.profSkills.length,data.techSkills.length,data.tools.length,data.languages.length,data.references.length,data.hobbies,data.declaration,data.additional].some(Boolean))throw Error('Resume details bhariye.');
+      const template=sel.value||'professional';window.selectedResumeTemplate=template;st.textContent='Resume ban raha hai…';
       let r;
-      try{r=await makeResumePdf(q,template);}
-      catch(e){console.warn('Resume PDF failed; using local fallback',e);r=resumePdfFallback(q);}
+      // Route the two gallery names to their matching full structured PDF layouts.
+      const renderTemplate=template==='blackSky'?'refBlackSplit':template==='geometricBlue'?'refBlueDiagonal':template;
+      if(['tealNavySidebar','refBlackSplit','refBlueDiagonal','refNavyGold','premiumDetailed','emeraldEditorial','burgundyExecutive'].includes(renderTemplate))r=await makeReferenceResumePdf(data,renderTemplate);
+      else{r=makePremiumResumePdf(data,template);}
       dl(r.blob,r.name);
       st.textContent='Done ✓ '+template+' template ka Resume PDF ready hai.';
     }catch(e){
@@ -5102,4 +5498,30 @@ async function execute(tool, command, files){
 </style>
 
 <section style="max-width:1180px;margin:24px auto;padding:18px;border:1px solid #dbe2ea;border-radius:12px"><h2>New Image Tool</h2><p><a href="/jpg-text-editor/">JPG Text Editor – detect, cover and add text to images</a></p></section>
+
+<style id="resume-assistant-overlap-fix">
+/* Keep the floating AI command bar from covering Resume Maker controls and errors. */
+body.resume-maker-page #tsAssistantBar{display:none!important}
+body.resume-workspace-open #tsAssistantBar{display:none!important}
+</style>
+<script id="resume-assistant-overlap-controller">
+(function(){
+  var isResumePage=/\/resume-maker(?:\/|$)/i.test(location.pathname);
+  if(isResumePage) document.body.classList.add('resume-maker-page');
+  function syncResumeAssistant(){
+    var ws=document.getElementById('workspace');
+    var resumeOpen=!!(ws && ws.classList.contains('show') && (ws.querySelector('#resumeGo') || ws.querySelector('#resumeName')));
+    document.body.classList.toggle('resume-workspace-open',resumeOpen);
+  }
+  syncResumeAssistant();
+  var ws=document.getElementById('workspace');
+  if(ws && window.MutationObserver){new MutationObserver(syncResumeAssistant).observe(ws,{attributes:true,attributeFilter:['class']});}
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t && (t.id==='resumeGo' || (t.closest && t.closest('#resumeGo')))){
+      document.body.classList.add('resume-workspace-open');
+    }
+  },true);
+})();
+</script>
 </body></html>

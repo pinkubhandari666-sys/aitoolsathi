@@ -100,10 +100,9 @@ exports.handler = async (event) => {
     ].join('\n');
   }
 
-  // Use the same model fallback chain for every Gemini-powered tool.
-  // A temporary overload or rate limit on one model should not stop the
-  // user's request when another supported model is available.
-  const models = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+  // Keep Gemini 3.8 Flash reserved for AI Document Maker. Other AI tools use
+  // the supported fallback models below.
+  const models = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 
   let lastStatus = 502;
   let lastMessage = 'Gemini could not generate a response. Please try again.';

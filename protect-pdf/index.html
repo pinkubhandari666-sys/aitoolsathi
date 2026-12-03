@@ -1503,18 +1503,25 @@ function initPassportPhotoTool(){
    return modelPromise;
  }
  process.addEventListener('click',async()=>{
-   if(!source){say('Please upload a photo first.');return}
-   process.disabled=true;download.disabled=true;sheet.disabled=true;
+   if(ppIsProcessing)return;
+   if(!source||ppActive<0){say('Please upload a photo first.');return}
+   // Lock the active record while MediaPipe is processing. Its result must never
+   // be applied to a different thumbnail if the user taps another photo.
+   ppIsProcessing=true;
+   const processingIndex=ppActive;
+   const processingSource=source;
+   process.disabled=true;download.disabled=true;sheet.disabled=true;file.disabled=true;
+   if(ppGallery)ppGallery.style.pointerEvents='none';
    try{
      say('Loading background-removal engine…');const seg=await loadModel();
      say('Detecting the person and changing the background…');
      const result=await new Promise(async(resolve,reject)=>{
        const timeout=setTimeout(()=>{pendingResult=null;reject(new Error('Background removal timed out. Please retry with a smaller photo.'))},45000);
        pendingResult={resolve:v=>{clearTimeout(timeout);resolve(v)}};
-       try{await seg.send({image:source})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
+       try{await seg.send({image:processingSource})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
      });
      if(!result||!result.segmentationMask)throw new Error('The person could not be detected in this photo. Try a clear, front-facing portrait.');
-     const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
+     const w=processingSource.naturalWidth||processingSource.width,h=processingSource.naturalHeight||processingSource.height;
      const cut=document.createElement('canvas');cut.width=w;cut.height=h;const cx=cut.getContext('2d');cx.drawImage(source,0,0,w,h);cx.globalCompositeOperation='destination-in';cx.drawImage(result.segmentationMask,0,0,w,h);cx.globalCompositeOperation='source-over';
      const out=document.createElement('canvas');out.width=w;out.height=h;const ox=out.getContext('2d');ox.fillStyle=bgColor();ox.fillRect(0,0,w,h);ox.drawImage(cut,0,0);processed=out;renderPreview();say('Background changed successfully. Download the passport photo or A4 sheet.');
    }catch(e){console.error('Passport photo background removal:',e);say('Background change could not complete: '+(e&&e.message?e.message:'Unknown error')+'. Check your internet connection and try again. The cropped original photo is still available to download.');renderPreview();}

@@ -1,0 +1,21 @@
+NAVY & TEAL PHOTO SIDEBAR TEMPLATE — UPDATE
+
+Updated in both:
+- Homepage Resume Maker
+- Dedicated /resume-maker/ page
+
+The template now has its own Navy & Teal PDF layout path rather than reusing the Emerald header/sidebar composition.
+- Navy left sidebar with circular profile photo and teal accent divider
+- White right content area with name/title header
+- Teal section headings and dotted divider styling
+- Two-column work experience and education records
+- Sidebar contact, personal details, skills, software, languages and hobbies
+- Skill/software level bars when levels are supplied
+- Existing resume fields remain available, including internship, projects, certifications, references, declaration and additional details
+
+Validation performed:
+- ZIP integrity checked
+- Inline JavaScript syntax checked (JSON-LD script blocks excluded)
+- Confirmed template option, gallery preview card, and PDF generator routing on both pages
+
+Note: A full browser visual/PDF inspection could not be completed in this environment. Please test the generated PDF on the deployed site before public release, especially with unusually long text or many entries.

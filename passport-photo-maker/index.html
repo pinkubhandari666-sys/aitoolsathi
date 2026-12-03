@@ -981,9 +981,9 @@ const templates={
   <div class="color-actions"><button class="btn" id="editReset" type="button">Reset</button><button class="btn" id="editApply" type="button" disabled>⬇️ Download</button></div><div id="editStatus" class="status">Choose an image to start.</div>
 </div>`,
 'Passport Photo Maker':`<div class="passport-app">
-  <div class="drop"><b>Upload passport photo</b><div class="mini">Clear front-facing portrait with good lighting works best. Photo processing happens in your browser.</div><input id="ppFile" type="file" accept="image/*"></div>
+  <div class="drop"><b>Upload passport photo</b><div class="mini">Clear front-facing portrait with good lighting works best. Photo processing happens in your browser.</div><input id="ppFile" type="file" accept="image/*" multiple><div class="mini">You can select multiple photos at once. Tap any thumbnail below to edit that person individually.</div><div id="ppGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:12px"></div></div>
   <div class="row"><div class="field"><label>Background colour</label><select id="ppBg"><option value="#ffffff">White</option><option value="#add8e6">Light Blue</option><option value="#0000ff">Blue</option><option value="#dce6f1">Off White</option><option value="#d3d3d3">Grey</option><option value="#ff0000">Red</option><option value="custom">Custom colour</option></select></div><div class="field"><label>Custom colour</label><input id="ppCustom" type="color" value="#ffffff"></div><div class="field"><label>Photo size</label><select id="ppSize"><option value="35x45">35 × 45 mm (Passport)</option><option value="2x2">2 × 2 inch</option><option value="25x35">25 × 35 mm</option></select></div></div>
-  <div class="row"><div class="field"><label>Resolution mode</label><select id="ppResolutionMode"><option value="dpi" selected>DPI (recommended)</option><option value="pixel">Custom pixels</option></select></div><div class="field" id="ppDpiField"><label>Resolution (DPI)</label><select id="ppDpi"><option value="72">72 DPI</option><option value="150">150 DPI</option><option value="200" selected>200 DPI (Default)</option><option value="300">300 DPI</option><option value="600">600 DPI</option><option value="custom">Custom DPI</option></select></div><div class="field" id="ppCustomDpiField" style="display:none"><label>Custom DPI</label><input id="ppCustomDpi" type="number" min="30" max="1200" value="200"></div></div><div class="row" id="ppPixelFields" style="display:none"><div class="field"><label>Width (pixels)</label><input id="ppPixelWidth" type="number" min="1" max="10000" value="276"></div><div class="field"><label>Height (pixels)</label><input id="ppPixelHeight" type="number" min="1" max="10000" value="354"></div></div><div class="mini" id="ppResolutionHelp">Default output: 200 DPI. Pixel dimensions update automatically when photo size or DPI changes.</div>\n  <div class="row"><div class="field"><label>Copies on A4 sheet</label><select id="ppCopies"><option>8</option><option selected>12</option><option>16</option><option>20</option><option>24</option></select></div><div class="field"><label>Output format</label><select id="ppFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
+  <div class="row"><div class="field"><label>Resolution mode</label><select id="ppResolutionMode"><option value="dpi" selected>DPI (recommended)</option><option value="pixel">Custom pixels</option></select></div><div class="field" id="ppDpiField"><label>Resolution (DPI)</label><select id="ppDpi"><option value="72">72 DPI</option><option value="150">150 DPI</option><option value="200" selected>200 DPI (Default)</option><option value="300">300 DPI</option><option value="600">600 DPI</option><option value="custom">Custom DPI</option></select></div><div class="field" id="ppCustomDpiField" style="display:none"><label>Custom DPI</label><input id="ppCustomDpi" type="number" min="30" max="1200" value="200"></div></div><div class="row" id="ppPixelFields" style="display:none"><div class="field"><label>Width (pixels)</label><input id="ppPixelWidth" type="number" min="1" max="10000" value="276"></div><div class="field"><label>Height (pixels)</label><input id="ppPixelHeight" type="number" min="1" max="10000" value="354"></div></div><div class="mini" id="ppResolutionHelp">Default output: 200 DPI. Pixel dimensions update automatically when photo size or DPI changes.</div>\n  <div class="row"><div class="field"><label>Copies of selected photo</label><select id="ppCopies"><option selected>1</option><option>2</option><option>4</option><option>8</option><option>12</option></select></div><div class="field"><label>Output format</label><select id="ppFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
   <div style="border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fafaff">
     <b>✨ Photo Enhancement & Framing</b>
     <div class="row">
@@ -1486,7 +1486,7 @@ function initPassportPhotoTool(){
  function bgColor(){return bg.value==='custom'?custom.value:bg.value}
  function renderPreview(){if(!source)return;const [w,h]=dimensions();const base=cropCanvas(processed||source,w,h);preview.width=w;preview.height=h;const ctx=preview.getContext('2d');ctx.clearRect(0,0,w,h);const warm=Number(controls.warm.value)||0;ctx.filter=`brightness(${controls.bright.value}%) contrast(${controls.contrast.value}%) saturate(${controls.saturate.value}%)`;ctx.drawImage(base,0,0);ctx.filter='none';if(warm){ctx.fillStyle=warm>0?`rgba(255,170,80,${Math.abs(warm)/500})`:`rgba(80,150,255,${Math.abs(warm)/500})`;ctx.fillRect(0,0,w,h)}download.disabled=false;sheet.disabled=false}
  function updateControlLabels(){[['bright','ppBrightVal','%'],['contrast','ppContrastVal','%'],['saturate','ppSaturateVal','%'],['warm','ppWarmVal',''],['zoom','ppZoomVal','%'],['position','ppPositionVal','%']].forEach(([k,id,suffix])=>{document.getElementById(id).textContent=controls[k].value+suffix})}
- Object.values(controls).forEach(el=>el.addEventListener('input',()=>{updateControlLabels();renderPreview()}));
+ Object.values(controls).forEach(el=>el.addEventListener('input',()=>{updateControlLabels();renderPreview();saveActivePhoto()}));
  document.getElementById('ppAuto').addEventListener('click',()=>{controls.bright.value=105;controls.contrast.value=108;controls.saturate.value=106;controls.warm.value=3;updateControlLabels();renderPreview();say('Auto enhancement applied. Adjust the sliders for a natural result.')});
  document.getElementById('ppReset').addEventListener('click',()=>{Object.entries({bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50}).forEach(([k,v])=>controls[k].value=v);updateControlLabels();renderPreview();say('Photo adjustments reset.')});
  updateControlLabels();
@@ -1495,7 +1495,43 @@ function initPassportPhotoTool(){
  [resolutionMode,dpiSelect,customDpi,pixelWidth,pixelHeight].filter(Boolean).forEach(el=>el.addEventListener('input',()=>{if(el===dpiSelect||el===customDpi)updatePixelDefaults();syncResolutionControls();if(source)renderPreview()}));
  [resolutionMode,dpiSelect].filter(Boolean).forEach(el=>el.addEventListener('change',()=>{if(el===dpiSelect||el===resolutionMode)syncResolutionControls();if(source)renderPreview()}));
  size.addEventListener('change',()=>{updatePixelDefaults();syncResolutionControls();if(source)renderPreview()});
- file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\//.test(f.type)){say('Please select a JPG, PNG or other image file.');return}if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(f);const img=new Image();img.onload=()=>{source=img;processed=null;personCutout=null;original.src=currentObjectUrl;process.disabled=false;renderPreview();say('Photo loaded. Choose a background colour, then tap “Remove background & apply colour” once. You can change the colour later without downloading or uploading again.');};img.onerror=()=>say('Could not open this image. Please try another photo.');img.src=currentObjectUrl;});
+ const ppGallery=document.getElementById('ppGallery');
+ const ppItems=[];let ppActive=-1,ppIsProcessing=false;
+ function saveActivePhoto(){
+   if(ppActive<0)return;const it=ppItems[ppActive];
+   Object.assign(it,{source,processed,personCutout,controls:Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]))});
+ }
+ function drawPhotoGallery(){
+   if(!ppGallery)return;
+   ppGallery.innerHTML=ppItems.map((it,i)=>`<button type="button" data-pp-index="${i}" style="border:${i===ppActive?'3px solid #5b4bdb':'1px solid #d7dbe5'};border-radius:10px;padding:5px;background:${i===ppActive?'#f1efff':'#fff'};min-width:0;cursor:pointer"><img src="${it.url}" alt="Photo ${i+1}" style="width:100%;height:82px;object-fit:cover;border-radius:6px"><span style="display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i+1}. ${it.file.name.replace(/[&<>"]/g,'')}</span><span style="font-size:10px;color:#6554c0">${it.processed?'Edited':'Tap to edit'}</span></button>`).join('');
+ }
+ async function activatePhoto(index){
+   if(ppIsProcessing&&index!==ppActive){say('Please wait until background removal finishes before switching photos.');return}
+   if(index<0||index>=ppItems.length)return;
+   saveActivePhoto();ppActive=index;const it=ppItems[index];
+   source=it.source||null;processed=it.processed||null;personCutout=it.personCutout||null;currentObjectUrl=it.url;
+   if(!source){source=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=it.url});it.source=source;}
+   const savedControls=it.controls||{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50};Object.entries(savedControls).forEach(([k,v])=>{if(controls[k])controls[k].value=v});
+   original.src=it.url;process.disabled=false;download.disabled=false;sheet.disabled=false;
+   updateControlLabels();renderPreview();drawPhotoGallery();
+   say(`Photo ${index+1} selected: ${it.file.name}. Edit this photo; other uploaded photos remain unchanged.`);
+ }
+ file.addEventListener('change',async()=>{
+   if(ppIsProcessing){file.value='';say('Please wait until background removal finishes before adding more photos.');return}
+   const chosen=Array.from(file.files||[]).filter(f=>/^image\//.test(f.type));
+   if(!chosen.length){say('Please select JPG, PNG or other image files.');return}
+   const start=ppItems.length;
+   chosen.forEach(f=>ppItems.push({file:f,url:URL.createObjectURL(f),source:null,processed:null,personCutout:null,controls:{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50}}));
+   // Decode every selected file up front so the A4 sheet can render all people, not only the active editor photo.
+   await Promise.all(ppItems.slice(start).map(it=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{it.source=im;resolve()};im.onerror=()=>reject(new Error('Could not read '+it.file.name));im.src=it.url})));
+   drawPhotoGallery();await activatePhoto(start);
+   // Each uploaded person gets their own A4 placement, linked to their own edited preview.
+   for(let i=start;i<ppItems.length;i++){if(!ppPlacements.some(p=>p.photoIndex===i))ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:i});}
+   ppAutoArrange();
+   if(chosen.length>1)say(`${chosen.length} photos uploaded. Tap any thumbnail to edit that person separately.`);
+ });
+ ppGallery.addEventListener('click',e=>{const b=e.target.closest('[data-pp-index]');if(b&&!ppIsProcessing)activatePhoto(Number(b.dataset.ppIndex)).catch(err=>say('Could not open photo: '+err.message));});
+
  [bg,custom].forEach(el=>el.addEventListener('change',()=>{if(!source)return;if(personCutout){applySelectedBackground();say('Background colour updated. No need to download or upload the photo again.');}else{renderPreview();say('Background colour selected. Tap “Remove background & apply colour” once to remove the original background.');}}));
  size.addEventListener('change',()=>{if(source){renderPreview();say(personCutout?'Photo size updated. Background is preserved.':'Photo size updated.');}});
  function applySelectedBackground(){
@@ -1503,7 +1539,7 @@ function initPassportPhotoTool(){
    const w=personCutout.width,h=personCutout.height;
    const out=document.createElement('canvas');out.width=w;out.height=h;
    const ox=out.getContext('2d');ox.fillStyle=bgColor();ox.fillRect(0,0,w,h);ox.drawImage(personCutout,0,0);
-   processed=out;renderPreview();
+   processed=out;renderPreview();saveActivePhoto();
  }
  async function loadModel(){
    if(modelPromise)return modelPromise;
@@ -1519,18 +1555,25 @@ function initPassportPhotoTool(){
    return modelPromise;
  }
  process.addEventListener('click',async()=>{
-   if(!source){say('Please upload a photo first.');return}
-   process.disabled=true;download.disabled=true;sheet.disabled=true;
+   if(ppIsProcessing)return;
+   if(!source||ppActive<0){say('Please upload a photo first.');return}
+   // Lock the active record while MediaPipe is processing. Its result must never
+   // be applied to a different thumbnail if the user taps another photo.
+   ppIsProcessing=true;
+   const processingIndex=ppActive;
+   const processingSource=source;
+   process.disabled=true;download.disabled=true;sheet.disabled=true;file.disabled=true;
+   if(ppGallery)ppGallery.style.pointerEvents='none';
    try{
      say('Loading background-removal engine…');const seg=await loadModel();
      say('Detecting the person and changing the background…');
      const result=await new Promise(async(resolve,reject)=>{
        const timeout=setTimeout(()=>{pendingResult=null;reject(new Error('Background removal timed out. Please retry with a smaller photo.'))},45000);
        pendingResult={resolve:v=>{clearTimeout(timeout);resolve(v)}};
-       try{await seg.send({image:source})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
+       try{await seg.send({image:processingSource})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
      });
      if(!result||!result.segmentationMask)throw new Error('The person could not be detected in this photo. Try a clear, front-facing portrait.');
-     const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
+     const w=processingSource.naturalWidth||processingSource.width,h=processingSource.naturalHeight||processingSource.height;
      // Refine the segmentation edge locally without changing the original face/clothing pixels.
      // A very light mask blur reduces jagged edges; low-alpha cleanup limits faint halos.
      const mask=document.createElement('canvas');mask.width=w;mask.height=h;
@@ -1540,11 +1583,22 @@ function initPassportPhotoTool(){
      for(let i=3;i<ma.length;i+=4){if(ma[i]<8)ma[i]=0;else if(ma[i]>248)ma[i]=255;}
      mx.putImageData(md,0,0);
      const cut=document.createElement('canvas');cut.width=w;cut.height=h;
-     const cx=cut.getContext('2d');cx.drawImage(source,0,0,w,h);
+     const cx=cut.getContext('2d');cx.drawImage(processingSource,0,0,w,h);
      cx.globalCompositeOperation='destination-in';cx.drawImage(mask,0,0,w,h);cx.globalCompositeOperation='source-over';
-     personCutout=cut;applySelectedBackground();say('Background changed successfully with refined edges. You can now change the colour any time without re-uploading. Download the passport photo or A4 sheet when ready.');
+     // Store the cutout on the exact photo record that started this operation.
+     const targetItem=ppItems[processingIndex];
+     if(!targetItem)throw new Error('The selected photo is no longer available.');
+     targetItem.personCutout=cut;
+     personCutout=cut;
+     applySelectedBackground();
+     saveActivePhoto();drawPhotoGallery();say('Background changed successfully for photo '+(processingIndex+1)+'. You can now change its colour any time without re-uploading.');
    }catch(e){console.error('Passport photo background removal:',e);say('Background change could not complete: '+(e&&e.message?e.message:'Unknown error')+'. Check your internet connection and try again. The cropped original photo is still available to download.');renderPreview();}
-   finally{process.disabled=false;download.disabled=!source;sheet.disabled=!source;}
+   finally{
+     ppIsProcessing=false;file.disabled=false;
+     if(ppGallery)ppGallery.style.pointerEvents='';
+     process.disabled=!source;download.disabled=!source;sheet.disabled=!source;
+     saveActivePhoto();drawPhotoGallery();
+   }
  });
  function crc32Bytes(bytes){let crc=-1;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return (crc^(-1))>>>0}
  function withDpiMetadata(blob,dpi){return blob.arrayBuffer().then(buf=>{const a=new Uint8Array(buf);if(blob.type==='image/jpeg'&&a[0]===255&&a[1]===216){const x=Math.max(1,Math.min(65535,Math.round(dpi)));if(a[2]===255&&a[3]===224&&a[6]===74&&a[7]===70&&a[8]===73&&a[9]===70){a[13]=1;a[14]=(x>>8)&255;a[15]=x&255;a[16]=(x>>8)&255;a[17]=x&255;return new Blob([a],{type:blob.type})}const app=new Uint8Array([255,224,0,16,74,70,73,70,0,1,1,1,1,(x>>8)&255,x&255,(x>>8)&255,x&255,0,0]);const out=new Uint8Array(a.length+app.length);out.set(a.slice(0,2));out.set(app,2);out.set(a.slice(2),2+app.length);return new Blob([out],{type:blob.type})}if(blob.type==='image/png'&&a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71){const ppm=Math.round(dpi/0.0254),data=new Uint8Array(9);const dv=new DataView(data.buffer);dv.setUint32(0,ppm);dv.setUint32(4,ppm);data[8]=1;const type=new TextEncoder().encode('pHYs'),crcInput=new Uint8Array(13);crcInput.set(type);crcInput.set(data,4);const chunk=new Uint8Array(4+4+9+4);new DataView(chunk.buffer).setUint32(0,9);chunk.set(type,4);chunk.set(data,8);new DataView(chunk.buffer).setUint32(17,crc32Bytes(crcInput));const out=new Uint8Array(a.length+chunk.length);out.set(a.slice(0,33));out.set(chunk,33);out.set(a.slice(33),33+chunk.length);return new Blob([out],{type:blob.type})}return blob})}
@@ -1555,6 +1609,22 @@ function initPassportPhotoTool(){
    try{exportBlob(makeA4Canvas(),'passport-photo-A4-sheet.'+(format.value==='image/png'?'png':'jpg'))}
    catch(e){say(e.message||'Could not create A4 sheet.')}
  });
+ function photoCanvasForIndex(index){
+   const it=ppItems[Number.isInteger(index)?index:ppActive];
+   if(!it)return preview;
+   if(index===undefined||index===ppActive)return preview;
+   if(!it.source)return null;
+   const vals=Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
+   try{
+     const savedControls=it.controls||{bright:100,contrast:100,saturate:100,warm:0,zoom:100,position:50};Object.entries(savedControls).forEach(([k,v])=>{if(controls[k])controls[k].value=v});
+     const [w,h]=dimensions(),base=cropCanvas(it.processed||it.source,w,h),out=document.createElement('canvas');
+     out.width=w;out.height=h;const ctx=out.getContext('2d');
+     ctx.filter=`brightness(${controls.bright.value}%) contrast(${controls.contrast.value}%) saturate(${controls.saturate.value}%)`;
+     ctx.drawImage(base,0,0);ctx.filter='none';const warm=Number(controls.warm.value)||0;
+     if(warm){ctx.fillStyle=warm>0?`rgba(255,170,80,${Math.abs(warm)/500})`:`rgba(80,150,255,${Math.abs(warm)/500})`;ctx.fillRect(0,0,w,h)}
+     return out;
+   }finally{Object.entries(vals).forEach(([k,v])=>{if(controls[k])controls[k].value=v});}
+ }
  function makeA4Canvas(){
    const a4=document.createElement('canvas');a4.width=2480;a4.height=3508;
    const c=a4.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,a4.width,a4.height);
@@ -1562,7 +1632,8 @@ function initPassportPhotoTool(){
    const sx=a4.width/620,sy=a4.height/877;
    ppPlacements.forEach(p=>{
      if(p.x+p.w>620||p.y+p.h>877||p.x<0||p.y<0)throw new Error('A photo is outside the A4 page. Move it inside the page.');
-     c.drawImage(preview,p.x*sx,p.y*sy,p.w*sx,p.h*sy);
+     const photoCanvas=photoCanvasForIndex(p.photoIndex);
+     if(photoCanvas&&photoCanvas.width)c.drawImage(photoCanvas,p.x*sx,p.y*sy,p.w*sx,p.h*sy);
      c.strokeStyle='#d0d0d0';c.lineWidth=2;c.strokeRect(p.x*sx,p.y*sy,p.w*sx,p.h*sy);
    });
    return a4;
@@ -1621,7 +1692,8 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
    const ctx=layoutCtx;ctx.clearRect(0,0,620,877);ctx.fillStyle='#fff';ctx.fillRect(0,0,620,877);
    ctx.strokeStyle='#d9dde7';ctx.lineWidth=1;ctx.strokeRect(.5,.5,619,876);
    ppPlacements.forEach((p,i)=>{
-     if(preview.width&&p.w>0&&p.h>0)ctx.drawImage(preview,p.x,p.y,p.w,p.h);
+     const itemCanvas=photoCanvasForIndex(p.photoIndex);
+     if(itemCanvas&&itemCanvas.width&&p.w>0&&p.h>0)ctx.drawImage(itemCanvas,p.x,p.y,p.w,p.h);
      const rowSelected=ppRowMove&&ppSelected>=0&&Math.abs(p.y-ppPlacements[ppSelected].y)<4;
      ctx.strokeStyle=(i===ppSelected||rowSelected)?'#5b4bdb':'#aeb5c3';ctx.lineWidth=(i===ppSelected||rowSelected)?3:1.2;ctx.strokeRect(p.x,p.y,p.w,p.h);
      if(i===ppSelected){ctx.fillStyle='#5b4bdb';ctx.fillRect(p.x,p.y,Math.min(30,p.w),18);ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.fillText(String(i+1),p.x+5,p.y+13);}
@@ -1653,7 +1725,7 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
        if(y+box.h>877){layoutStatus.textContent='Page is full. Remove a photo or reduce photo size/gap.';return;}
      }
    }
-   ppPlacements.push({x,y,w:box.w,h:box.h});ppSelected=ppPlacements.length-1;ppDrawLayout();
+   ppPlacements.push({x,y,w:box.w,h:box.h,photoIndex:duplicate&&ppSelected>=0?ppPlacements[ppSelected].photoIndex:Math.max(0,ppActive)});ppSelected=ppPlacements.length-1;ppDrawLayout();
  }
  document.getElementById('ppAddOne').addEventListener('click',()=>ppAddPhoto(false));
  document.getElementById('ppDuplicateOne').addEventListener('click',()=>ppAddPhoto(true));
@@ -1686,16 +1758,18 @@ document.getElementById('ppPrintPhoto').addEventListener('click',()=>{if(!source
  });
  const ppStopDrag=()=>{ppDrag=null};layoutCanvas.addEventListener('pointerup',ppStopDrag);layoutCanvas.addEventListener('pointercancel',ppStopDrag);
  copies.addEventListener('change',()=>{
-   if(!preview.width)return;const n=Math.max(1,Math.min(24,Number(copies.value)||12));
-   while(ppPlacements.length<n)ppAddPhoto(false);
-   while(ppPlacements.length>n)ppPlacements.pop();
+   if(!preview.width||ppActive<0)return;
+   const n=Math.max(1,Math.min(24,Number(copies.value)||1));
+   const own=ppPlacements.map((p,i)=>p.photoIndex===ppActive?i:-1).filter(i=>i>=0);
+   while(own.length<n){ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:ppActive});own.push(ppPlacements.length-1);}
+   while(own.length>n){const idx=own.pop();ppPlacements.splice(idx,1);}
    ppSelected=ppPlacements.length?Math.min(ppSelected,ppPlacements.length-1):-1;ppAutoArrange();
  });
  const ppBaseRenderPreview=renderPreview;
  renderPreview=function(){
    ppBaseRenderPreview();
    if(preview.width){
-     if(!ppPlacements.length){const n=Math.max(1,Math.min(24,Number(copies.value)||12));for(let i=0;i<n;i++)ppPlacements.push({x:0,y:0,w:0,h:0});ppAutoArrange();}
+     if(!ppPlacements.length){const n=Math.max(1,ppItems.length);for(let i=0;i<n;i++)ppPlacements.push({x:0,y:0,w:0,h:0,photoIndex:i});ppAutoArrange();}
      else {const box=ppPhotoBox();if(Math.abs(ppPlacements[0].w-box.w)>1||Math.abs(ppPlacements[0].h-box.h)>1)ppAutoArrange();else ppDrawLayout();}
    }else ppDrawLayout();
  };
@@ -3738,7 +3812,7 @@ body{padding-bottom:92px}
       const hasPdf=files.some(f=>f.type==='application/pdf'||/\\.pdf$/i.test(f.name||''));
       const hasToPdf=steps.some(s=>s.tool==='JPG to PDF'||s.tool==='Image to PDF');
       if(hasToPdf && !hasPdf){
-        const imgs=files.filter(f=>/^image\\//i.test(f.type||'')||/\\.(jpg|jpeg|png|webp)$/i.test(f.name||''));
+        const imgs=files.filter(f=>/^image\//i.test(f.type||'')||/\\.(jpg|jpeg|png|webp)$/i.test(f.name||''));
         if(!imgs.length) throw new Error('JPG to PDF needs an image file.');
         if(progress) progress('Creating PDF',1,steps.length);
         if(!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF engine load nahi hua. Internet on karke page reload karein.');

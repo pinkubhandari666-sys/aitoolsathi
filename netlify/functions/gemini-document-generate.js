@@ -1,4 +1,5 @@
 // Dedicated Gemini endpoint for AI Document Maker.
+const recentRequests = new Map();
 // Uses the same Interactions API flow as gemini-generate.js so both AI tools
 // share one compatible request/response format while keeping their prompts separate.
 
@@ -45,6 +46,20 @@ exports.handler = async (event) => {
 
   if (!prompt) return { statusCode: 400, headers, body: JSON.stringify({ error: 'Please enter your instruction.' }) };
   if (prompt.length > 5000) return { statusCode: 413, headers, body: JSON.stringify({ error: 'Instruction is too long. Maximum 5,000 characters.' }) };
+
+  // Lightweight per-instance abuse throttle, matching the general AI endpoint.
+  const ip = event.headers?.['x-nf-client-connection-ip'] || event.headers?.['x-forwarded-for']?.split(',')[0] || 'unknown';
+  const now = Date.now();
+  const prior = recentRequests.get(ip) || [];
+  const recent = prior.filter(ts => now - ts < 60 * 60 * 1000);
+  if (recent.length >= 15) return { statusCode: 429, headers, body: JSON.stringify({ error: 'Hourly AI Document Maker limit reached for this connection. Please try again later.' }) };
+  recent.push(now);
+  recentRequests.set(ip, recent);
+  if (recentRequests.size > 5000) {
+    for (const [key, timestamps] of recentRequests) {
+      if (!timestamps.some(ts => now - ts < 60 * 60 * 1000)) recentRequests.delete(key);
+    }
+  }
 
   const instruction = [
     'You are the document-writing engine for AI Tool Sathi.',

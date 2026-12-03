@@ -2,7 +2,7 @@ AIToolSathi AI Document Maker Gemini fix
 
 Updated:
 - netlify/functions/gemini-document-generate.js now uses the same Gemini Interactions API request/response flow as the site's existing gemini-generate.js function.
-- Keeps the existing Gemini model fallback order: gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite.
+- Keeps Gemini 3.8 Flash exclusive to AI Document Maker, with gemini-3.6-flash and gemini-3.5-flash-lite as fallbacks. Other AI tools do not call the 3.8 Flash model.
 - Adds clearer server-side logs for upstream HTTP errors and request exceptions (API keys and user prompts are not logged).
 - Returns more useful error messages for missing API key, invalid/unauthorized key, quota/rate limits, missing model and empty model output.
 - Adds more explicit Resume/CV section guidance while requiring placeholders instead of invented personal details.

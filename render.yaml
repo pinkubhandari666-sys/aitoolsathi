@@ -9,4 +9,4 @@ services:
       - key: ALLOWED_ORIGINS
         value: https://aitoolsathi.in,https://www.aitoolsathi.in
       - key: MAX_UPLOAD_MB
-        value: "30"
+        value: "250"
