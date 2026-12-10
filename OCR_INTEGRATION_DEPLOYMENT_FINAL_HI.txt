@@ -1,0 +1,26 @@
+AIToolSathi OCR Integration — Final Deployment Notes
+
+OCR API base URL configured:
+https://aitoolsathi-ocr-demo.onrender.com
+
+Integrated endpoints:
+- POST /ocr-pdf/extract (multipart: file, language, dpi)
+- POST /ocr-pdf/searchable (multipart: file, language, dpi)
+- GET /health (service verification)
+
+Safety / scope:
+- The integration changes only pdf-ocr/index.html in the existing website package.
+- Existing homepage, SEO pages, PDF backend URL, compressors, PDF editor, Resume Maker and all other tool files are preserved from the supplied DOC-20261205-WA0023.zip.
+- Existing browser-based Editable OCR, Direct Text Edit and Full Editable Mode remain in place.
+- OCR runs through the separate Render service; the existing PDF backend is not replaced.
+- The OCR demo currently advertises 15 MB / 10 pages / 300 DPI. This is independent of the PDF Compressor upload limit.
+
+Before production use:
+1. Open https://aitoolsathi-ocr-demo.onrender.com/health and verify status=ok, languages.eng=true, languages.hin=true, searchable_pdf_backend=true.
+2. Deploy this full website ZIP to Netlify.
+3. Test the dedicated /pdf-ocr/ page with Hindi, English and mixed-language PDFs.
+4. Test both Server OCR: Extract Text and Create Searchable PDF.
+5. Confirm the searchable PDF opens and text can be selected/searched.
+6. Regression-test existing PDF Compressor, PDF Editor, JPEG Compressor, JPG to PDF and Resume Maker.
+
+Note: The Render health endpoint could not be independently reached from the build environment. URL has been configured in the website; live API health and browser CORS must still be confirmed after deployment.

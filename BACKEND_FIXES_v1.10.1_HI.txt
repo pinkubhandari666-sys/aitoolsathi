@@ -1,0 +1,9 @@
+v1.10.1 Audit Fixes
+
+- Fixed actual Split PDF output: one PDF per selected page, bundled in ZIP.
+- Fixed mixed PDF Editor export: raster page edits and text edits are combined into one PDF download.
+- Routed AI command workflow for Split/Extract/Delete/Rotate to backend.
+- Updated Split workspace action label.
+- Backend health/root version bumped to 1.10.1.
+
+Local automated checks: Python compile/import, PDF split ZIP output, Extract/Delete/Rotate page-count and text checks, inline JavaScript syntax, sitemap URL resolution. Live Render/Netlify deployment has not been tested.

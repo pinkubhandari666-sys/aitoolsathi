@@ -1,19 +1,23 @@
 import asyncio
 import io
+import json
 import os
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageOps
+import fitz
+from pypdf import PdfReader, PdfWriter
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from starlette.background import BackgroundTask
 
-app = FastAPI(title="AIToolSathi PDF Compression API", version="1.7.0")
+app = FastAPI(title="AIToolSathi PDF Processing API", version="1.10.1")
 origins = [
     x.strip()
     for x in os.getenv(
@@ -37,6 +41,8 @@ app.add_middleware(
         "X-JPEG-Quality",
         "X-Output-Format",
         "X-Image-Quality",
+        "X-Page-Count",
+        "X-Render-DPI",
     ],
 )
 
@@ -215,13 +221,390 @@ async def compress_image(
 
 
 
+
+
+def _check_pdf_bytes(data: bytes, label: str = "PDF"):
+    if not data or not data.startswith(b"%PDF-"):
+        raise HTTPException(400, f"Invalid {label} file.")
+    if len(data) > MAX_BYTES:
+        raise HTTPException(413, f"{label} must be no larger than {MAX_BYTES // (1024 * 1024)} MB.")
+    return data
+
+
+@app.post("/merge-pdf")
+async def merge_pdf(files: list[UploadFile] = File(...)):
+    if len(files) < 2:
+        raise HTTPException(400, "Please upload at least two PDF files.")
+    writer = PdfWriter()
+    total = 0
+    try:
+        for upload in files:
+            data = _check_pdf_bytes(await upload.read(MAX_BYTES + 1), upload.filename or "PDF")
+            total += len(data)
+            if total > MAX_BYTES:
+                raise HTTPException(413, f"Combined PDF uploads must not exceed {MAX_BYTES // (1024 * 1024)} MB.")
+            try:
+                reader = PdfReader(io.BytesIO(data), strict=False)
+                if reader.is_encrypted:
+                    raise HTTPException(400, f"{upload.filename or 'A PDF'} is password protected.")
+                for page in reader.pages:
+                    writer.add_page(page)
+            except HTTPException:
+                raise
+            except Exception as exc:
+                raise HTTPException(422, f"Could not read {upload.filename or 'a PDF'}.") from exc
+        output = io.BytesIO()
+        writer.write(output)
+        result = output.getvalue()
+        if not result:
+            raise HTTPException(422, "Merge produced an empty PDF.")
+        return Response(result, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="merged.pdf"'})
+    finally:
+        for upload in files:
+            await upload.close()
+
+
+@app.post("/jpg-to-pdf")
+async def jpg_to_pdf(
+    files: list[UploadFile] = File(...),
+    page_size: str = Form("A4"),
+    orientation: str = Form("Auto"),
+    dpi: int = Form(300),
+):
+    if not files:
+        raise HTTPException(400, "Please upload at least one image.")
+    if page_size not in {"A4", "Letter", "Fit image"}:
+        raise HTTPException(400, "Unsupported page size.")
+    if orientation not in {"Auto", "Portrait", "Landscape"}:
+        raise HTTPException(400, "Unsupported orientation.")
+    if dpi < 72 or dpi > 600:
+        raise HTTPException(400, "DPI must be between 72 and 600.")
+    doc = fitz.open()
+    total = 0
+    try:
+        for upload in files:
+            raw = await upload.read(IMAGE_MAX_BYTES + 1)
+            total += len(raw)
+            if not raw or len(raw) > IMAGE_MAX_BYTES or total > MAX_BYTES:
+                raise HTTPException(413, "Each image must be under 20 MB and combined uploads under the PDF upload limit.")
+            try:
+                image = Image.open(io.BytesIO(raw))
+                image.load()
+                if image.format not in IMAGE_FORMATS:
+                    raise ValueError("unsupported format")
+                image = ImageOps.exif_transpose(image)
+                if image.mode in ("RGBA", "LA", "P"):
+                    rgba = image.convert("RGBA")
+                    bg = Image.new("RGB", rgba.size, "white")
+                    bg.paste(rgba, mask=rgba.getchannel("A"))
+                    image = bg
+                else:
+                    image = image.convert("RGB")
+                image_io = io.BytesIO()
+                image.save(image_io, format="PNG", optimize=True)
+                img_data = image_io.getvalue()
+            except Exception as exc:
+                raise HTTPException(400, f"Unsupported or invalid image: {upload.filename or 'upload'}.") from exc
+            iw, ih = image.size
+            if page_size == "Fit image":
+                pw, ph = iw * 72 / dpi, ih * 72 / dpi
+            elif page_size == "Letter":
+                pw, ph = 612, 792
+            else:
+                pw, ph = 595.276, 841.89
+            landscape = orientation == "Landscape" or (orientation == "Auto" and iw > ih)
+            if landscape and ph > pw:
+                pw, ph = ph, pw
+            elif orientation == "Portrait" and pw > ph:
+                pw, ph = ph, pw
+            page = doc.new_page(width=pw, height=ph)
+            scale = min(pw / iw, ph / ih)
+            w, h = iw * scale, ih * scale
+            rect = fitz.Rect((pw-w)/2, (ph-h)/2, (pw+w)/2, (ph+h)/2)
+            page.insert_image(rect, stream=img_data, keep_proportion=True)
+        result = doc.tobytes(garbage=4, deflate=True)
+        return Response(result, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="images.pdf"', "X-Page-Count": str(len(files))})
+    finally:
+        doc.close()
+        for upload in files:
+            await upload.close()
+
+
+@app.post("/pdf-to-jpg")
+async def pdf_to_jpg(
+    file: UploadFile = File(...),
+    dpi: int = Form(200),
+    quality: int = Form(95),
+):
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(400, "Please upload a PDF file.")
+    if dpi < 72 or dpi > 600:
+        raise HTTPException(400, "DPI must be between 72 and 600.")
+    if quality < 50 or quality > 100:
+        raise HTTPException(400, "JPEG quality must be between 50 and 100.")
+    raw = await file.read(MAX_BYTES + 1)
+    await file.close()
+    _check_pdf_bytes(raw)
+    try:
+        pdf = fitz.open(stream=raw, filetype="pdf")
+        if pdf.needs_pass:
+            pdf.close()
+            raise HTTPException(400, "This PDF is password protected.")
+        if pdf.page_count > 500:
+            pdf.close()
+            raise HTTPException(413, "PDF has too many pages (maximum 500).")
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            scale = dpi / 72.0
+            for index, page in enumerate(pdf, start=1):
+                pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
+                jpg = pix.tobytes("jpeg", jpg_quality=quality)
+                archive.writestr(f"page-{index}.jpg", jpg)
+        page_count = pdf.page_count
+        pdf.close()
+        return Response(output.getvalue(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="pdf-pages.zip"', "X-Page-Count": str(page_count), "X-Render-DPI": str(dpi)})
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(422, "Could not convert this PDF to JPG.") from exc
+
+
+
+
+@app.post("/rearrange-pdf")
+async def rearrange_pdf(
+    files: list[UploadFile] = File(...),
+    order: str = Form(...),
+):
+    """Reorder/rotate selected source pages without rasterizing their contents."""
+    try:
+        try:
+            sequence = json.loads(order)
+        except Exception as exc:
+            raise HTTPException(400, "Invalid page order data.") from exc
+        if not isinstance(sequence, list) or not sequence:
+            raise HTTPException(400, "Please provide at least one page.")
+        if len(sequence) > 1000:
+            raise HTTPException(413, "A maximum of 1000 output pages is supported.")
+
+        source_docs = []
+        total = 0
+        try:
+            for upload in files:
+                raw = await upload.read(MAX_BYTES + 1)
+                total += len(raw)
+                _check_pdf_bytes(raw, upload.filename or "PDF")
+                if total > MAX_BYTES:
+                    raise HTTPException(413, f"Combined PDF uploads must not exceed {MAX_BYTES // (1024 * 1024)} MB.")
+                try:
+                    doc = fitz.open(stream=raw, filetype="pdf")
+                    if doc.needs_pass:
+                        doc.close()
+                        raise HTTPException(400, f"{upload.filename or 'A PDF'} is password protected.")
+                    source_docs.append(doc)
+                except HTTPException:
+                    raise
+                except Exception as exc:
+                    raise HTTPException(422, f"Could not read {upload.filename or 'a PDF'}.") from exc
+
+            output = fitz.open()
+            try:
+                for entry in sequence:
+                    if not isinstance(entry, dict):
+                        raise HTTPException(400, "Invalid page entry.")
+                    file_index = entry.get("file_index")
+                    page_number = entry.get("page")
+                    rotation = entry.get("rotation", 0)
+                    if (not isinstance(file_index, int) or isinstance(file_index, bool)
+                        or file_index < 0 or file_index >= len(source_docs)):
+                        raise HTTPException(400, "Invalid source PDF reference.")
+                    if (not isinstance(page_number, int) or isinstance(page_number, bool)
+                        or page_number < 1 or page_number > source_docs[file_index].page_count):
+                        raise HTTPException(400, "Invalid source page number.")
+                    if not isinstance(rotation, int) or rotation not in (0, 90, 180, 270):
+                        raise HTTPException(400, "Page rotation must be 0, 90, 180 or 270 degrees.")
+                    source = source_docs[file_index]
+                    output.insert_pdf(source, from_page=page_number - 1, to_page=page_number - 1)
+                    new_page = output[-1]
+                    if rotation:
+                        new_page.set_rotation((new_page.rotation + rotation) % 360)
+                if output.page_count == 0:
+                    raise HTTPException(422, "No pages were selected.")
+                result = output.tobytes(garbage=3, deflate=True)
+                return Response(
+                    result,
+                    media_type="application/pdf",
+                    headers={
+                        "Content-Disposition": 'attachment; filename="rearranged.pdf"',
+                        "X-Page-Count": str(output.page_count),
+                    },
+                )
+            finally:
+                output.close()
+        finally:
+            for doc in source_docs:
+                doc.close()
+    finally:
+        for upload in files:
+            await upload.close()
+
+
+@app.post("/pdf-pages")
+async def pdf_pages(
+    file: UploadFile = File(...),
+    operation: str = Form(...),
+    pages: str = Form("[]"),
+    rotation: int = Form(90),
+):
+    """Extract, delete or rotate PDF pages without rasterizing page content.
+
+    Page numbers in `pages` are 1-based. An empty list means all pages for
+    rotation; extract/delete require an explicit non-empty selection.
+    """
+    raw = await file.read(MAX_BYTES + 1)
+    await file.close()
+    _check_pdf_bytes(raw, file.filename or "PDF")
+    operation = (operation or "").strip().lower()
+    if operation not in {"extract", "split", "delete", "rotate"}:
+        raise HTTPException(400, "Unsupported PDF page operation.")
+    try:
+        try:
+            selected = json.loads(pages or "[]")
+        except Exception as exc:
+            raise HTTPException(400, "Invalid page selection.") from exc
+        if not isinstance(selected, list) or any(
+            not isinstance(n, int) or isinstance(n, bool) for n in selected
+        ):
+            raise HTTPException(400, "Page selection must be a list of page numbers.")
+        doc = fitz.open(stream=raw, filetype="pdf")
+        try:
+            if doc.needs_pass:
+                raise HTTPException(400, "This PDF is password protected.")
+            count = doc.page_count
+            if count < 1:
+                raise HTTPException(422, "The PDF has no pages.")
+            if operation == "rotate":
+                if rotation not in (90, 180, 270, -90, -180, -270):
+                    raise HTTPException(400, "Rotation must be 90, 180 or 270 degrees.")
+                targets = selected or list(range(1, count + 1))
+                if not targets or len(set(targets)) != len(targets) or any(n < 1 or n > count for n in targets):
+                    raise HTTPException(400, "One or more selected page numbers are invalid.")
+                for number in targets:
+                    page = doc[number - 1]
+                    page.set_rotation((page.rotation + rotation) % 360)
+                filename = "rotated.pdf"
+            else:
+                if not selected:
+                    if operation == "split":
+                        selected = list(range(1, count + 1))
+                    else:
+                        raise HTTPException(400, "Select at least one page.")
+                if len(set(selected)) != len(selected) or any(n < 1 or n > count for n in selected):
+                    raise HTTPException(400, "One or more selected page numbers are invalid.")
+                selected = sorted(selected)
+                if operation == "delete":
+                    if len(selected) >= count:
+                        raise HTTPException(400, "At least one page must remain in the PDF.")
+                    for number in reversed(selected):
+                        doc.delete_page(number - 1)
+                    filename = "pages-deleted.pdf"
+                elif operation == "split":
+                    archive_buffer = io.BytesIO()
+                    try:
+                        with zipfile.ZipFile(archive_buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                            for number in selected:
+                                one_page = fitz.open()
+                                try:
+                                    one_page.insert_pdf(doc, from_page=number - 1, to_page=number - 1)
+                                    page_bytes = one_page.tobytes(garbage=3, deflate=True)
+                                finally:
+                                    one_page.close()
+                                archive.writestr(f"page-{number:03d}.pdf", page_bytes)
+                    except Exception as exc:
+                        raise HTTPException(422, "Could not split this PDF into individual pages.") from exc
+                    return Response(
+                        archive_buffer.getvalue(),
+                        media_type="application/zip",
+                        headers={
+                            "Content-Disposition": 'attachment; filename="split-pdf-pages.zip"',
+                            "X-Page-Count": str(len(selected)),
+                        },
+                    )
+                else:
+                    output = fitz.open()
+                    try:
+                        for number in selected:
+                            output.insert_pdf(doc, from_page=number - 1, to_page=number - 1)
+                        result = output.tobytes(garbage=3, deflate=True)
+                    finally:
+                        output.close()
+                    return Response(
+                        result,
+                        media_type="application/pdf",
+                        headers={
+                            "Content-Disposition": 'attachment; filename="extracted-pages.pdf"',
+                            "X-Page-Count": str(len(selected)),
+                        },
+                    )
+            result = doc.tobytes(garbage=3, deflate=True)
+            return Response(
+                result,
+                media_type="application/pdf",
+                headers={
+                    "Content-Disposition": f'attachment; filename="{filename}"',
+                    "X-Page-Count": str(doc.page_count),
+                },
+            )
+        finally:
+            doc.close()
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(422, "Could not process this PDF. Please check that the file is valid and not damaged.") from exc
+
+
+@app.post("/pdf-editor-export")
+async def pdf_editor_export(file: UploadFile = File(...)):
+    """Validate and finalize a PDF exported by the browser PDF editor.
+
+    The endpoint preserves the supplied page content; it does not rasterize
+    or otherwise recreate pages.
+    """
+    raw = await file.read(MAX_BYTES + 1)
+    await file.close()
+    _check_pdf_bytes(raw, file.filename or "Edited PDF")
+    try:
+        doc = fitz.open(stream=raw, filetype="pdf")
+        try:
+            if doc.needs_pass:
+                raise HTTPException(400, "The edited PDF is password protected and cannot be finalized.")
+            if doc.page_count < 1:
+                raise HTTPException(422, "The edited PDF has no pages.")
+            result = doc.tobytes(garbage=3, deflate=True)
+            return Response(
+                result,
+                media_type="application/pdf",
+                headers={
+                    "Content-Disposition": 'attachment; filename="edited-pdf.pdf"',
+                    "X-Page-Count": str(doc.page_count),
+                },
+            )
+        finally:
+            doc.close()
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(422, "Could not finalize the edited PDF.") from exc
+
+
+
 @app.get("/")
 def root():
     return {
-        "service": "AIToolSathi PDF Compression API",
+        "service": "AIToolSathi PDF Processing API",
         "status": "ok",
-        "engine": "Ghostscript + Pillow",
-        "version": "1.7.0",
+        "engine": "Ghostscript + Pillow + PyMuPDF + pypdf",
+        "version": "1.10.1",
         "note": "Quality-first compression; selectable text and vector content are retained where possible.",
     }
 
@@ -230,10 +613,12 @@ def root():
 def health():
     return {
         "ok": True,
-        "engine": "Ghostscript + Pillow",
-        "version": "1.7.0",
+        "engine": "Ghostscript + Pillow + PyMuPDF + pypdf",
+        "version": "1.10.1",
         "ghostscript": shutil.which(GS) is not None,
         "pillow": True,
+        "pymupdf": True,
+        "pypdf": True,
     }
 
 

@@ -1,0 +1,29 @@
+AIToolSathi PDF Editor Backend Integration
+============================================
+
+What changed
+- The PDF Editor page now sends ONLY its own export/delete/extract requests to:
+  https://aitoolsathi-pdf-editor-demo.onrender.com
+- The dedicated backend source is in /pdf-editor-backend.
+- The existing shared ATS_PROCESSING_API and its tools were not changed.
+- The existing root Render service (aitoolsathi-pdf-api, rootDir=ghostscript-backend,
+  MAX_UPLOAD_MB=250) is preserved. A separate Render service entry was added for
+  the PDF Editor backend (50 MB demo limit).
+
+Deploy
+1. Push this project folder/repository to GitHub.
+2. In Render, create/update a Blueprint from the repository using the root render.yaml.
+3. Confirm the new service named aitoolsathi-pdf-editor-demo is deployed.
+4. Open https://aitoolsathi-pdf-editor-demo.onrender.com/health.
+   It should return status=ok and list /pdf-editor-export and /pdf-pages.
+5. If Render assigns a different public URL, update ATS_PDF_EDITOR_API near the top
+   of the PDF Editor script in pdf-editor/index.html to that exact URL and redeploy.
+
+Important scope
+- This backend implements PDF validation/final export, page extraction, deletion and
+  rotation. Existing visual text/image/crop adjustments remain client-side in the
+  PDF Editor page and are sent to /pdf-editor-export for final validation/download.
+- This demo backend has a 50 MB upload limit (MAX_UPLOAD_MB). This does not change
+  the existing 250 MB limit configured for the main PDF processing backend.
+- No OCR backend, PDF Compressor backend, Resume Maker, AI Document Maker, or other
+  tool endpoint has been redirected to this service.

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free PDF Highlighter Online – Highlight PDF Text & Scanned PDFs | AI Tool Saathi</title>
+<meta name="description" content="Highlight individual words in PDF files online. Select words in normal PDFs or run OCR on scanned PDFs, choose highlight colours and download your highlighted PDF."/>
+<meta name="keywords" content="PDF highlighter, highlight PDF online, highlight text in PDF, scanned PDF highlighter, OCR PDF highlighter, free PDF highlighter"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://aitoolsathi.in/pdf-highlighter/"/>
+<meta property="og:title" content="Free PDF Highlighter Online | AI Tool Saathi"/>
+<meta property="og:description" content="Select individual words, highlight scanned PDFs with OCR and download your PDF."/>
+<meta property="og:url" content="https://aitoolsathi.in/pdf-highlighter/"/>
+<meta property="og:type" content="website"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{font-family:Arial,sans-serif;color:#1f2937;background:#f3f5f8}
+*{box-sizing:border-box}body{margin:0}.top{background:#172554;color:#fff;padding:16px 20px}
+.top h1{font-size:20px;margin:0 0 5px}.top p{margin:0;color:#dbeafe;font-size:13px}
+main{max-width:1100px;margin:18px auto;padding:0 12px}
+.toolbar,.panel{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px #0f172a0a}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row+ .row{margin-top:10px}
+button,.filebtn{border:0;border-radius:8px;padding:10px 13px;background:#1d4ed8;color:white;font-weight:600;cursor:pointer}
+button.secondary{background:#e8edf5;color:#172554}button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{min-width:190px;flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+input[type=file]{max-width:100%}.swatch{width:28px;height:28px;border:2px solid #64748b;border-radius:50%;padding:0}
+.swatch[aria-pressed=true]{outline:3px solid #1d4ed8;outline-offset:2px}
+.status{font-size:13px;color:#475569;min-height:18px}.pages{display:flex;flex-direction:column;gap:18px;align-items:center}
+.pagewrap{background:#fff;position:relative;box-shadow:0 3px 14px #0f172a20;width:100%;max-width:100%;overflow:hidden}
+.pagewrap canvas{display:block;max-width:100%;height:auto}
+.textlayer{position:absolute;inset:0;overflow:hidden;line-height:1;opacity:1;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}
+.textlayer span{position:absolute;color:transparent;white-space:pre;transform-origin:0 0;cursor:crosshair;pointer-events:none;line-height:1}
+.textlayer ::selection{background:#2563eb55}
+.mark{position:absolute;pointer-events:none;mix-blend-mode:multiply;opacity:.48;border-radius:2px}
+.note{font-size:12px;color:#64748b;line-height:1.5}
+@media(max-width:600px){.top{padding:14px 12px}.top h1{font-size:18px}.toolbar{padding:10px}button,.filebtn{padding:10px 11px;min-height:42px}.row{gap:7px}.row>*{max-width:100%}input[type=text]{min-width:0;width:100%;flex-basis:100%}.pagewrap{box-shadow:0 2px 9px #0f172a18}.pages{gap:12px}main{padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>PDF Highlighter</h1><p>Highlight individual words in normal and scanned PDFs · <a href="/" style="color:#fff;text-decoration:underline">AI Tool Saathi Home</a></p></header>
+<main>
+<section class="toolbar">
+ <div class="row"><input id="file" type="file" accept="application/pdf"><button id="download" disabled>Download highlighted PDF</button><button id="ocr" class="secondary" disabled>Run OCR on scanned PDF</button></div>
+ <div class="row">
+  <input id="search" type="text" placeholder="Search word or phrase in PDF">
+  <button id="find" class="secondary" disabled>Highlight all matches</button>
+  <button id="clearSearch" class="secondary" disabled>Clear search</button>
+ </div>
+ <div class="row">
+  <span><b>Colour:</b></span>
+  <button class="swatch" data-color="#ffeb3b" style="background:#ffeb3b" aria-label="Yellow" aria-pressed="true"></button>
+  <button class="swatch" data-color="#69db7c" style="background:#69db7c" aria-label="Green" aria-pressed="false"></button>
+  <button class="swatch" data-color="#ff8fab" style="background:#ff8fab" aria-label="Pink" aria-pressed="false"></button>
+  <button class="swatch" data-color="#74c0fc" style="background:#74c0fc" aria-label="Blue" aria-pressed="false"></button>
+  <button id="undo" class="secondary" disabled>Undo last</button>
+  <button id="clear" class="secondary" disabled>Remove all</button>
+ </div>
+ <div class="progress" id="progress" style="display:none;height:6px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:8px"><i id="bar" style="display:block;height:100%;width:0;background:#2563eb"></i></div><div id="status" class="status">Upload a PDF. For scanned/image-only PDFs, run OCR before selecting or searching words.</div>
+ <div class="note">Tip: Drag across only the word(s) you want to highlight. Normal PDFs use word-level text boxes; scanned PDFs use OCR word boxes. OCR currently supports English and needs an internet connection to load its language data. Export keeps original PDF pages and adds vector highlights.</div>
+</section>
+<div id="pages" class="pages"></div>
+</main>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let pdfDoc=null, originalBytes=null, selectedColor='#ffeb3b', highlights=[], pageData=[], ocrDone=false;
+const setStatus=t=>$('status').textContent=t;
+const rgbHex=h=>({r:parseInt(h.slice(1,3),16)/255,g:parseInt(h.slice(3,5),16)/255,b:parseInt(h.slice(5,7),16)/255});
+function controls(){const has=!!pdfDoc;['download','ocr','find','clearSearch','undo','clear'].forEach(id=>$(id).disabled=!has||(id==='undo'&&highlights.length===0)||(id==='clear'&&highlights.length===0));}
+function paintMarks(){document.querySelectorAll('.mark').forEach(e=>e.remove());highlights.forEach(h=>{const p=pageData[h.page-1];if(!p)return;const d=document.createElement('div');d.className='mark';d.style.left=h.left+'px';d.style.top=h.top+'px';d.style.width=h.width+'px';d.style.height=h.height+'px';d.style.background=h.color;p.layer.appendChild(d);});controls();}
+function addRect(page,rect,color=selectedColor){
+ const p=pageData[page-1];if(!p)return;
+ const b=p.layer.getBoundingClientRect();
+ const left=rect.left-b.left,top=rect.top-b.top;
+ if(rect.width<1||rect.height<1)return;
+ highlights.push({page,left,top,width:rect.width,height:rect.height,color});
+}
+let drag=null,dragBox=null;
+function layerPoint(ev,layer){const r=layer.getBoundingClientRect();return {x:Math.max(0,Math.min(r.width,ev.clientX-r.left)),y:Math.max(0,Math.min(r.height,ev.clientY-r.top)),r};}
+function attachWordSelection(layer){
+ layer.addEventListener('pointerdown',ev=>{
+  if(ev.button!==undefined&&ev.button!==0)return;
+  ev.preventDefault();try{layer.setPointerCapture(ev.pointerId)}catch(_){}
+  drag=layerPoint(ev,layer);dragBox=document.createElement('div');
+  Object.assign(dragBox.style,{position:'absolute',border:'1px dashed #2563eb',background:'#2563eb22',pointerEvents:'none',zIndex:10});
+  layer.appendChild(dragBox);
+ });
+ layer.addEventListener('pointermove',ev=>{
+  if(!drag||!dragBox)return;const p=layerPoint(ev,layer),x=Math.min(drag.x,p.x),y=Math.min(drag.y,p.y);
+  Object.assign(dragBox.style,{left:x+'px',top:y+'px',width:Math.abs(p.x-drag.x)+'px',height:Math.abs(p.y-drag.y)+'px'});
+ });
+ layer.addEventListener('pointerup',ev=>{
+  if(!drag)return;const a=drag;drag=null;if(dragBox){dragBox.remove();dragBox=null}
+  const b=layerPoint(ev,layer),x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x),y1=Math.min(a.y,b.y),y2=Math.max(a.y,b.y);
+  if(Math.hypot(x2-x1,y2-y1)<4)return;
+  let n=0;for(const sp of layer.querySelectorAll('span')){const r=sp.getBoundingClientRect(),l=r.left-b.r.left,t=r.top-b.r.top,rr=l+r.width,bb=t+r.height;
+   if(rr>x1&&l<x2&&bb>y1&&t<y2){addRect(Number(layer.dataset.page),r);n++}
+  }
+  if(n){paintMarks();setStatus(`Highlighted ${n} selected word(s).`)}
+ });
+ layer.addEventListener('pointercancel',()=>{drag=null;if(dragBox){dragBox.remove();dragBox=null}});
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ setStatus('Loading PDF…');originalBytes=await f.arrayBuffer();pdfDoc=await pdfjsLib.getDocument({data:originalBytes.slice(0)}).promise;
+ $('pages').innerHTML='';highlights=[];pageData=[];
+ for(let n=1;n<=pdfDoc.numPages;n++){
+  const pg=await pdfDoc.getPage(n),baseVp=pg.getViewport({scale:1}),availableWidth=Math.max(260,Math.min(window.innerWidth-28,1000)),scale=Math.min(1.45,availableWidth/baseVp.width),vp=pg.getViewport({scale});
+  const wrap=document.createElement('div');wrap.className='pagewrap';wrap.style.width=vp.width+'px';wrap.style.height=vp.height+'px';
+  const canvas=document.createElement('canvas');canvas.width=vp.width*devicePixelRatio;canvas.height=vp.height*devicePixelRatio;canvas.style.width=vp.width+'px';canvas.style.height=vp.height+'px';
+  const ctx=canvas.getContext('2d');ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const layer=document.createElement('div');layer.className='textlayer';layer.dataset.page=n;layer.style.width=vp.width+'px';layer.style.height=vp.height+'px';
+  wrap.append(canvas,layer);attachWordSelection(layer);$('pages').append(wrap);await pg.render({canvasContext:ctx,viewport:vp}).promise;
+  const tc=await pg.getTextContent();
+  for(const item of tc.items){if(!item.str)continue;
+  const tx=pdfjsLib.Util.transform(vp.transform,item.transform),angle=Math.atan2(tx[1],tx[0]),fontHeight=Math.hypot(tx[2],tx[3]);
+  const raw=item.str, tokens=[...raw.matchAll(/\S+/g)]; if(!tokens.length)continue;
+  const measure=document.createElement('canvas').getContext('2d');measure.font=`${fontHeight}px Arial`;
+  // Use measured prefix positions, including spaces, then scale the full text run
+  // to PDF.js's actual item width. This prevents words drifting when spacing differs.
+  const measuredFull=Math.max(1,measure.measureText(raw).width), target=Math.max(1,item.width*scale);
+  tokens.forEach(t=>{
+   const start=measure.measureText(raw.slice(0,t.index)).width;
+   const end=start+Math.max(1,measure.measureText(t[0]).width);
+   const left=tx[4]+(start/measuredFull)*target, w=Math.max(1,((end-start)/measuredFull)*target);
+   const span=document.createElement('span');span.textContent=t[0];span.style.left=left+'px';span.style.top=(tx[5]-fontHeight)+'px';span.style.fontSize=fontHeight+'px';span.style.fontFamily='Arial,sans-serif';span.style.transform=`rotate(${angle}rad)`;span.style.height=fontHeight+'px';span.style.width=w+'px';span.dataset.word='1';layer.appendChild(span);
+  });
+ }
+  pageData.push({layer,viewport:vp,canvas,wrap});
+ }
+ controls();setStatus(`Loaded ${pdfDoc.numPages} page(s). If the PDF has no selectable text, run OCR.`);
+ }catch(err){console.error(err);setStatus('Could not open this PDF. Try another valid, unencrypted PDF.');}
+});
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{selectedColor=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+$('ocr').addEventListener('click',async()=>{
+ if(!pdfDoc)return;
+ try{
+  $('progress').style.display='block';$('bar').style.width='0%';$('ocr').disabled=true;
+  setStatus('Starting English OCR…');
+  const worker=await Tesseract.createWorker('eng',1,{logger:m=>{
+   if(m.status==='recognizing text'){const pct=Math.round((m.progress||0)*100);$('bar').style.width=pct+'%';setStatus(`OCR page processing: ${pct}%`)}
+  }});
+  for(let i=0;i<pageData.length;i++){
+   const p=pageData[i],result=await worker.recognize(p.canvas),words=result.data.words||[];
+   const sx=parseFloat(p.canvas.style.width)/p.canvas.width;
+   const sy=parseFloat(p.canvas.style.height)/p.canvas.height;
+   for(const word of words){
+    if(!word.text||!word.text.trim()||!word.bbox)continue;
+    const {x0,y0,x1,y1}=word.bbox;
+    const span=document.createElement('span');span.textContent=word.text.trim();
+    span.style.left=(x0*sx)+'px';span.style.top=(y0*sy)+'px';
+    span.style.width=Math.max(2,(x1-x0)*sx)+'px';span.style.height=Math.max(2,(y1-y0)*sy)+'px';
+    span.style.fontSize=Math.max(7,(y1-y0)*sy*.85)+'px';span.dataset.word='1';span.dataset.ocr='1';
+    p.layer.appendChild(span);
+   }
+  }
+  await worker.terminate();ocrDone=true;$('progress').style.display='none';controls();
+  setStatus('OCR complete. Drag over individual recognized words or search for a word.');
+ }catch(err){console.error(err);$('progress').style.display='none';controls();setStatus('OCR failed. Check internet connection and try a clearer or smaller PDF.')}
+});
+$('find').addEventListener('click',()=>{
+ const q=$('search').value.trim();if(!q||!pdfDoc)return;let count=0;
+ document.querySelectorAll('.textlayer').forEach(layer=>{
+  const spans=[...layer.querySelectorAll('span')];
+  // Each text-layer span is one word; highlight only matching words.
+  const terms=q.toLocaleLowerCase().split(/\s+/).filter(Boolean);spans.forEach(s=>{if(terms.includes(s.textContent.toLocaleLowerCase())){const r=s.getBoundingClientRect();addRect(Number(layer.dataset.page),r);count++;}});
+ });
+ paintMarks();setStatus(count?`Highlighted ${count} matching text run(s).`:'No matching text found. Try a shorter word or phrase.');
+});
+$('clearSearch').addEventListener('click',()=>{$('search').value='';setStatus('Search cleared. Existing highlights are unchanged.');});
+$('undo').addEventListener('click',()=>{highlights.pop();paintMarks();setStatus('Last highlight removed.');});
+$('clear').addEventListener('click',()=>{highlights=[];paintMarks();setStatus('All highlights removed.');});
+$('download').addEventListener('click',async()=>{
+ if(!originalBytes||!highlights.length){setStatus('Add at least one highlight before downloading.');return;}
+ try{
+ setStatus('Creating highlighted PDF…');const {PDFDocument,rgb}=PDFLib;const out=await PDFDocument.load(originalBytes);const grouped={};
+ highlights.forEach(h=>(grouped[h.page]??=[]).push(h));
+ Object.entries(grouped).forEach(([pageNo,arr])=>{
+  const page=out.getPage(Number(pageNo)-1),p=pageData[Number(pageNo)-1],sx=page.getWidth()/p.viewport.width,sy=page.getHeight()/p.viewport.height;
+  arr.forEach(h=>{const c=rgbHex(h.color);page.drawRectangle({x:h.left*sx,y:page.getHeight()-(h.top+h.height)*sy,width:h.width*sx,height:h.height*sy,color:rgb(c.r,c.g,c.b),opacity:.35,borderWidth:0});});
+ });
+ const bytes=await out.save(),blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='highlighted.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+ // Keep the object URL alive briefly: some mobile browsers start the download asynchronously.
+ window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+ setStatus('Download started: highlighted.pdf. Highlights are embedded in the exported PDF.');
+ }catch(err){console.error(err);setStatus('Export failed. The PDF may be encrypted or unsupported.');}
+});
+</script>
+</body></html>

@@ -1533,7 +1533,7 @@ const templates={
 <style>
 .ptm-app{display:grid;gap:12px}.ptm-stage{width:100%;height:68vh;max-height:68vh;min-height:280px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#eef1f5;border:1px solid #dfe3ea;border-radius:12px;padding:8px;text-align:left}.ptm-stage canvas{display:block;max-width:none;height:auto;margin:0;touch-action:none;background:#fff;box-shadow:0 2px 10px #0002}.ptm-app .row{align-items:end}.ptm-app .field{flex:1;min-width:130px}.ptm-zoom{display:flex;align-items:end;gap:8px}.ptm-zoom .field{flex:1;min-width:100px}.ptm-zoom button{min-width:42px;padding:9px 12px}.ptm-format-row{align-items:end}.ptm-format-row .field{min-width:120px}.ptm-format-buttons{display:flex;gap:7px;align-items:center}.ptm-format-buttons button{min-width:42px}.ptm-format-buttons button[aria-pressed="true"]{background:#e9e6ff;border-color:#6554d9;color:#4338a8}.ptm-format-buttons input{width:42px;height:38px;padding:3px;border:1px solid #d8dbe5;border-radius:9px;background:#fff}.ptm-stage canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>`,
-'PDF OCR':fileBox('.pdf')+`<div class="field"><label>OCR language</label><select id="ocrLang"><option value="eng">English</option><option value="eng+hin" selected>English + Hindi</option></select></div><button class="btn" id="go">Extract Text / Run OCR</button><div id="st" class="status">Upload a scanned PDF. OCR will recognize text and open both editing modes below.</div><div class="field"><label>Extracted text</label><textarea id="txt" rows="10" placeholder="Extracted text will appear here…"></textarea></div><button class="btn secondary" id="downloadTxt" type="button">Download TXT</button><div id="ocrEditWorkspace" style="display:none;margin-top:18px;border:1px solid #ddd9ff;border-radius:14px;padding:14px;background:#fafaff"><h3 style="margin:0 0 8px">Edit scanned PDF</h3><p class="mini">Choose a mode. Direct mode lets you correct OCR words over the original page image. Full mode lets you edit all recognized text and create a new text-based PDF.</p><div class="row"><button class="btn" id="ocrDirectTab" type="button">Direct Text Edit</button><button class="btn secondary" id="ocrFullTab" type="button">Full Editable Mode</button></div><div id="ocrDirectPanel"><div id="ocrWordPages"></div><button class="btn" id="ocrDirectDownload" type="button">Download Edited PDF</button></div><div id="ocrFullPanel" style="display:none"><div class="field"><label>Edit complete recognized text</label><textarea id="ocrFullText" rows="16"></textarea></div><button class="btn" id="ocrFullDownload" type="button">Download Editable PDF</button></div><div id="ocrEditStatus" class="status">OCR editor ready.</div></div>`,
+'PDF OCR':fileBox('.pdf')+`<div class="field"><label>OCR language</label><select id="ocrLang"><option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin" selected>English + Hindi</option></select></div><button class="btn" id="go">Extract Text / Run OCR (Editable)</button><div class="row" style="margin-top:10px"><button class="btn secondary" id="ocrServerExtract" type="button">Server OCR: Extract Text</button><button class="btn secondary" id="ocrSearchablePdf" type="button">Create Searchable PDF</button></div><div class="mini">Server OCR uses the separately tested Hindi/English OCR service. Searchable PDF keeps the original page artwork and adds a searchable text layer. Editable word-by-word correction remains available through the existing Editable OCR option above.</div><div id="st" class="status">Upload a scanned PDF. Choose Editable OCR, Server OCR, or Searchable PDF.</div><div class="field"><label>Extracted text</label><textarea id="txt" rows="10" placeholder="Extracted text will appear here…"></textarea></div><button class="btn secondary" id="downloadTxt" type="button">Download TXT</button><div id="ocrEditWorkspace" style="display:none;margin-top:18px;border:1px solid #ddd9ff;border-radius:14px;padding:14px;background:#fafaff"><h3 style="margin:0 0 8px">Edit scanned PDF</h3><p class="mini">Choose a mode. Direct mode lets you correct OCR words over the original page image. Full mode lets you edit all recognized text and create a new text-based PDF.</p><div class="row"><button class="btn" id="ocrDirectTab" type="button">Direct Text Edit</button><button class="btn secondary" id="ocrFullTab" type="button">Full Editable Mode</button></div><div id="ocrDirectPanel"><div class="restore-box"><div class="restore-title">Text appearance for edited words</div><p class="mini">Auto size and Normal/Bold/Italic style are estimated separately for each original word using adaptive pixel analysis. Scanned PDFs contain no embedded font metadata, so exact font-family detection is not possible; Auto chooses a close visual substitute.</p><div class="row"><div class="field"><label for="ocrFontFamily">Font family</label><select id="ocrFontFamily"><option value="auto">Auto (closest visual match)</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select></div><div class="field"><label for="ocrFontStyle">Font style</label><select id="ocrFontStyle"><option value="auto" selected>Auto detect original style</option><option value="normal">Normal</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="bolditalic">Bold Italic</option></select></div><div class="field"><label for="ocrFontSizeMode">Font size</label><select id="ocrFontSizeMode"><option value="auto">Auto (match word height)</option><option value="custom">Custom size</option></select></div><div class="field"><label for="ocrCustomFontSize">Custom size (px)</label><input id="ocrCustomFontSize" type="number" min="6" max="60" value="14"></div><div class="field"><label for="ocrFontColorMode">Text colour</label><select id="ocrFontColorMode"><option value="auto">Auto (sample original)</option><option value="custom">Custom colour</option></select></div><div class="field"><label for="ocrFontColor">Custom colour</label><input id="ocrFontColor" type="color" value="#111111"></div></div></div><div id="ocrWordPages"></div><button class="btn" id="ocrDirectDownload" type="button">Download Edited PDF</button></div><div id="ocrFullPanel" style="display:none"><div class="field"><label>Edit complete recognized text</label><textarea id="ocrFullText" rows="16"></textarea></div><button class="btn" id="ocrFullDownload" type="button">Download Editable PDF</button></div><div id="ocrEditStatus" class="status">OCR editor ready.</div></div>`,
 'PDF Editor':`<div class="pdf-image-editor">
   <div class="drop"><b>Choose PDF</b><div class="mini">PDF ke page ko image editor ki tarah rotate, crop, brightness, contrast, saturation aur text/ink dark-light kar sakte hain.</div><input id="pdfEditFile" type="file" accept=".pdf,application/pdf"></div>
   <div class="pdf-edit-preview"><div class="pdf-edit-preview-title">PDF Pages</div><div id="pdfEditThumbs" class="pdf-edit-thumbs"><div class="mini">Choose a PDF to see page previews.</div></div></div>
@@ -1657,10 +1657,31 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 window.dl=dl;
 function parsePages(s,max){const out=new Set();(s||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.includes('-')){let[a,b]=x.split('-').map(Number);if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)if(i>=1&&i<=max)out.add(i-1)}else{let n=Number(x);if(n>=1&&n<=max)out.add(n-1)}});return [...out].sort((a,b)=>a-b)}
 async function loadPDF(file){return PDFDocument.load(await file.arrayBuffer())}
-async function jpgPdf(fs){const {jsPDF}=window.jspdf;let pdf;for(let i=0;i<fs.length;i++){const u=URL.createObjectURL(fs[i]);const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=u});const ori=$('#ori')?.value||'Auto';let pw=210,ph=297;if($('#size')?.value==='Letter'){pw=216;ph=279}if($('#size')?.value==='Fit image'){pw=im.width/3.7795;ph=im.height/3.7795}if(ori==='Landscape'||(ori==='Auto'&&im.width>im.height)){[pw,ph]=[ph,pw]}if(!pdf)pdf=new jsPDF({unit:'mm',format:[pw,ph]});else pdf.addPage([pw,ph]);let r=Math.min(pw/(im.width/3.7795),ph/(im.height/3.7795));let w=im.width/3.7795*r,h=im.height/3.7795*r;pdf.addImage(im,fs[i].type==='image/png'?'PNG':'JPEG',(pw-w)/2,(ph-h)/2,w,h);URL.revokeObjectURL(u)}return pdf.output('blob')}
-async function merge(){let out=await PDFDocument.create();for(const f of files()){let d=await loadPDF(f);let ps=await out.copyPages(d,d.getPageIndices());ps.forEach(p=>out.addPage(p))}return new Blob([await out.save()],{type:'application/pdf'})}
+const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-api.onrender.com';
+// Set this to the exact public URL shown for the separately deployed OCR Render service.
+// Keep this service separate from the existing PDF processing backend.
+const ATS_OCR_API = 'https://aitoolsathi-ocr-demo.onrender.com';
+function atsOcrApiConfigured(){return /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.onrender\.com$/i.test(ATS_OCR_API) && !ATS_OCR_API.includes('YOUR-OCR-RENDER-SERVICE');}
+async function atsOcrRequest(path, file, language){
+  if(!atsOcrApiConfigured()) throw new Error('OCR Render URL configure nahi hua. PDF OCR page mein ATS_OCR_API ko apne OCR Render service URL se replace karein.');
+  if(!file) throw new Error('Please choose a PDF file first.');
+  if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name||'')) throw new Error('Please upload a PDF file.');
+  const form=new FormData();form.append('file',file,file.name||'document.pdf');form.append('language',language||'eng+hin');form.append('dpi','300');
+  const response=await fetch(ATS_OCR_API+path,{method:'POST',body:form});
+  if(!response.ok){let message=`OCR request failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
+  return response;
+}
+async function atsServerOcrExtract(file,language){const response=await atsOcrRequest('/ocr-pdf/extract',file,language);const data=await response.json();if(!data||data.success!==true||typeof data.text!=='string')throw new Error('OCR service returned an unexpected text response.');return data;}
+async function atsCreateSearchablePdf(file,language){const response=await atsOcrRequest('/ocr-pdf/searchable',file,language);return {blob:await response.blob(),pages:response.headers.get('X-OCR-Pages')||'',dpi:response.headers.get('X-OCR-DPI')||'300'};}
+async function atsBackendBlob(path, formData){
+  const response = await fetch(`${ATS_PROCESSING_API}${path}`, {method:'POST', body:formData});
+  if(!response.ok){let message=`Processing failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
+  return await response.blob();
+}
+async function jpgPdf(fs){if(!fs||!fs.length)throw new Error('Choose at least one image');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));fd.append('page_size',$('#size')?.value||'A4');fd.append('orientation',$('#ori')?.value||'Auto');fd.append('dpi','300');return await atsBackendBlob('/jpg-to-pdf',fd)}
+async function merge(){const fs=files();if(fs.length<2)throw new Error('Choose at least two PDF files');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));return await atsBackendBlob('/merge-pdf',fd)}
 async function modifyPdf(mode){let fs=files();if(!fs[0])throw Error('Choose a PDF');let d=await loadPDF(fs[0]),n=d.getPageCount();if(mode==='rotate'){let deg=Number($('#deg').value);d.getPages().forEach(p=>p.setRotation(degrees(p.getRotation().angle+deg)))}else{let sel=parsePages($('#pages').value,n);if(mode==='delete'){for(let i=n-1;i>=0;i--)if(sel.includes(i))d.removePage(i)}else{let out=await PDFDocument.create();(await out.copyPages(d,sel)).forEach(p=>out.addPage(p));return new Blob([await out.save()],{type:'application/pdf'})}}return new Blob([await d.save()],{type:'application/pdf'})}
-async function pdfToJpg(f){const data=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise,zip=new JSZip();for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v=p.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));zip.file(`page-${i}.jpg`,b)}return zip.generateAsync({type:'blob'})}
+async function pdfToJpg(f){if(!f)throw new Error('Choose a PDF');const fd=new FormData();fd.append('file',f,f.name);fd.append('dpi','200');fd.append('quality','95');return await atsBackendBlob('/pdf-to-jpg',fd)}
 async function compressPdfTarget(f){
   const unit=$('#pdfTargetUnit')?.value||'quality';
   const val=Math.max(1,Number($('#pdfTargetValue')?.value)||1);
@@ -2561,6 +2582,59 @@ async function ocrImage(f,lang='eng+hin'){
   const result=await worker.recognize(c);return result.data.text||'';
  }finally{await worker.terminate()}
 }
+
+// Estimate each scanned word's appearance from its original pixels. A scan has no
+// embedded font metadata, so size/weight/slant are visual estimates, not exact font recovery.
+function estimateOcrWordAppearance(canvas,box,recognizedText=''){
+ // Estimate appearance from the original word pixels. This is a visual estimate:
+ // scanned pages do not contain font metadata, so exact font-family recovery is impossible.
+ const x0=Math.max(0,Math.floor(box.x0)),y0=Math.max(0,Math.floor(box.y0));
+ const x1=Math.min(canvas.width,Math.ceil(box.x1)),y1=Math.min(canvas.height,Math.ceil(box.y1));
+ const width=Math.max(1,x1-x0),height=Math.max(1,y1-y0);
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const pixels=ctx.getImageData(x0,y0,width,height).data;
+ const hist=new Uint32Array(256);let total=0;
+ for(let i=0;i<pixels.length;i+=4){const lum=Math.max(0,Math.min(255,Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2])));hist[lum]++;total++;}
+ // Otsu threshold adapts to light/dark scans instead of using one fixed cutoff.
+ let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+ let sumB=0,wB=0,best=-1,threshold=150;
+ for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=total-wB;if(!wF)break;sumB+=t*hist[t];const mB=sumB/wB,mF=(sum-sumB)/wF;const between=wB*wF*(mB-mF)*(mB-mF);if(between>best){best=between;threshold=t;}}
+ threshold=Math.max(75,Math.min(205,threshold));
+ const mask=new Uint8Array(width*height);let ink=0,minX=width,minY=height,maxX=-1,maxY=-1;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const k=(y*width+x)*4,lum=.299*pixels[k]+.587*pixels[k+1]+.114*pixels[k+2];
+  if(lum<threshold){mask[y*width+x]=1;ink++;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+ }
+ if(!ink||maxX<minX||maxY<minY)return {fontSize:Math.max(6,Math.min(60,height*.9)),fontStyle:'normal',fontFamily:'Arial',confidence:35,density:0,slant:0};
+ const tightW=maxX-minX+1,tightH=maxY-minY+1,density=ink/Math.max(1,tightW*tightH);
+ // Median horizontal/vertical stroke-run widths provide a second boldness signal.
+ const runs=[];
+ for(let y=minY;y<=maxY;y++){let run=0;for(let x=minX;x<=maxX+1;x++){if(x<=maxX&&mask[y*width+x])run++;else if(run>=2){runs.push(run);run=0;}else run=0;}}
+ for(let x=minX;x<=maxX;x++){let run=0;for(let y=minY;y<=maxY+1;y++){if(y<=maxY&&mask[y*width+x])run++;else if(run>=2){runs.push(run);run=0;}else run=0;}}
+ runs.sort((a,b)=>a-b);const strokeRun=runs.length? runs[Math.floor((runs.length-1)*.35)] : 1;const strokeRatio=strokeRun/Math.max(1,tightH);
+ const bold=density>.285||(density>.245&&strokeRatio>.12);
+ // Detect a consistent right/left lean by testing small horizontal shears.
+ // A genuine italic/slanted glyph becomes more vertically aligned after the matching shear.
+ const scoreForSlope=(slope)=>{
+  const pad=Math.ceil(tightH*.38)+2,bins=new Uint16Array(tightW+pad*2+2);
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++)if(mask[y*width+x]){
+   const col=Math.round((x-minX)-slope*(y-(minY+maxY)/2))+pad;
+   if(col>=0&&col<bins.length&&bins[col]<65535)bins[col]++;
+  }
+  let score=0;for(let i=0;i<bins.length;i++)score+=bins[i]*bins[i];return score;
+ };
+ const uprightScore=scoreForSlope(0);let bestSlope=0,bestScore=uprightScore;
+ for(let step=-14;step<=14;step++){if(!step)continue;const slope=step*.025,score=scoreForSlope(slope);if(score>bestScore){bestScore=score;bestSlope=slope;}}
+ const shearGain=uprightScore?bestScore/uprightScore:1;
+ const italic=Math.abs(bestSlope)>=.15&&shearGain>=1.035;
+ const fontStyle=bold?(italic?'bolditalic':'bold'):(italic?'italic':'normal');
+ const boldConfidence=Math.max(45,Math.min(94,Math.round(50+(density-.18)*180+(strokeRatio-.08)*90)));
+ const italicConfidence=Math.max(45,Math.min(94,Math.round(50+(shearGain-1)*650+Math.abs(bestSlope)*45)));
+ const confidence=italic?italicConfidence:(bold?boldConfidence:Math.max(55,Math.min(88,Math.round(72+(tightH/Math.max(1,height)-.7)*25))));
+ const scriptFactor=/[\u0900-\u097F]/.test(String(recognizedText))?1.18:(/[A-Za-z]/.test(String(recognizedText))?1.34:1.25);
+ return {fontSize:Math.max(6,Math.min(60,tightH*scriptFactor)),fontStyle,fontFamily:'Arial',confidence,density,strokeRatio,slant:bestSlope,shearGain};
+}
+
 // Scanned-PDF OCR editor: keeps page images for direct corrections and also offers a clean text-first PDF.
 let AITSOCRPages=[];
 async function runPdfOcrEditor(file,lang,onProgress){
@@ -2575,7 +2649,7 @@ async function runPdfOcrEditor(file,lang,onProgress){
    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
    await page.render({canvasContext:ctx,viewport:vp}).promise;
    onProgress(`Recognizing text on page ${p} of ${doc.numPages}…`);
-   const result=await worker.recognize(canvas);const words=(result.data.words||[]).map(w=>({text:w.text||'',x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1,confidence:w.confidence||0})).filter(w=>w.text.trim());
+   const result=await worker.recognize(canvas);const words=(result.data.words||[]).map(w=>{const box={x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1};const appearance=estimateOcrWordAppearance(canvas,box,w.text||'');return {text:w.text||'',...box,confidence:w.confidence||0,detectedFontSize:appearance.fontSize,detectedFontStyle:appearance.fontStyle,detectedFontFamily:appearance.fontFamily,detectedFontConfidence:appearance.confidence};}).filter(w=>w.text.trim());
    AITSOCRPages.push({canvas,words,extra:''});all.push(`--- Page ${p} ---\n`+(result.data.text||'').trim());
   }
  }finally{await worker.terminate();}
@@ -2587,9 +2661,9 @@ function renderOcrWordEditor(){
  AITSOCRPages.forEach((pg,pi)=>{
   const section=document.createElement('section');section.style.cssText='padding:12px 0;border-top:1px solid #e5e7eb';
   const title=document.createElement('h4');title.textContent=`Page ${pi+1} — correct recognized words`;section.appendChild(title);
-  const note=document.createElement('p');note.className='mini';note.textContent='Edit a word to replace it, or clear the field to remove it from the page.';section.appendChild(note);
+  const note=document.createElement('p');note.className='mini';note.textContent='Only words you change (or clear) will be redrawn. All untouched words keep their original appearance and spacing.';section.appendChild(note);
   const list=document.createElement('div');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px';
-  pg.words.forEach((w,wi)=>{const input=document.createElement('input');input.value=w.text;input.dataset.page=pi;input.dataset.word=wi;input.setAttribute('aria-label',`Page ${pi+1} word ${wi+1}`);input.style.cssText='min-width:0;width:100%;padding:8px;border:1px solid #d8dbea;border-radius:7px';list.appendChild(input)});
+  pg.words.forEach((w,wi)=>{const wrap=document.createElement('div');wrap.style.cssText='min-width:0;display:flex;flex-direction:column;gap:3px';const input=document.createElement('input');input.value=w.text;input.dataset.page=pi;input.dataset.word=wi;input.setAttribute('aria-label',`Page ${pi+1} word ${wi+1}`);input.style.cssText='min-width:0;width:100%;padding:8px;border:1px solid #d8dbea;border-radius:7px';const meta=document.createElement('small');meta.textContent=`Auto detected: ${w.detectedFontSize.toFixed(1)} px · ${w.detectedFontStyle} · approx. ${w.detectedFontConfidence||60}% confidence`; meta.style.cssText='font-size:10px;color:#667085';wrap.append(input,meta);list.appendChild(wrap)});
   section.appendChild(list);const extra=document.createElement('textarea');extra.rows=2;extra.placeholder='Optional additional text for this page';extra.value=pg.extra;extra.dataset.extra=pi;extra.style.cssText='width:100%;margin-top:10px;padding:9px;border:1px solid #d8dbea;border-radius:8px';section.appendChild(extra);root.appendChild(section);
  });
 }
@@ -2597,9 +2671,9 @@ function bindOcrEditor(){
  const direct=document.getElementById('ocrDirectTab'),full=document.getElementById('ocrFullTab'),dp=document.getElementById('ocrDirectPanel'),fp=document.getElementById('ocrFullPanel');
  if(direct)direct.onclick=()=>{dp.style.display='block';fp.style.display='none'};if(full)full.onclick=()=>{dp.style.display='none';fp.style.display='block'};
  const status=document.getElementById('ocrEditStatus');
- const readEdits=()=>AITSOCRPages.map((p,i)=>({canvas:p.canvas,words:p.words.map((w,j)=>{const el=document.querySelector(`[data-page="${i}"][data-word="${j}"]`);return {...w,text:el?el.value:w.text}}),extra:document.querySelector(`[data-extra="${i}"]`)?.value||''}));
+ const readEdits=()=>AITSOCRPages.map((p,i)=>({canvas:p.canvas,words:p.words.map((w,j)=>{const el=document.querySelector(`[data-page="${i}"][data-word="${j}"]`);const text=el?el.value:w.text;return {...w,text,edited:text!==w.text}}),extra:document.querySelector(`[data-extra="${i}"]`)?.value||''}));
  document.getElementById('ocrDirectDownload').onclick=async()=>{try{const pages=readEdits();status.textContent='Building corrected PDF…';const {jsPDF}=window.jspdf;const first=pages[0];const pdf=new jsPDF({orientation:first.canvas.width>first.canvas.height?'landscape':'portrait',unit:'px',format:[first.canvas.width,first.canvas.height],compress:true});
-  pages.forEach((p,i)=>{const c=document.createElement('canvas');c.width=p.canvas.width;c.height=p.canvas.height;const x=c.getContext('2d');x.drawImage(p.canvas,0,0);x.textBaseline='top';p.words.forEach(w=>{x.fillStyle='#fff';const pad=2;x.fillRect(Math.max(0,w.x0-pad),Math.max(0,w.y0-pad),Math.max(2,w.x1-w.x0+pad*2),Math.max(2,w.y1-w.y0+pad*2));if(w.text.trim()){const h=Math.max(10,w.y1-w.y0);x.fillStyle='#111';x.font=`${Math.max(9,Math.min(40,h*.88))}px Arial`;x.fillText(w.text,w.x0,w.y0,Math.max(5,w.x1-w.x0+30));}});if(p.extra.trim()){x.fillStyle='#fff';x.fillRect(0,c.height-65,c.width,65);x.fillStyle='#111';x.font='18px Arial';x.fillText(p.extra,20,c.height-55,c.width-40)}const img=c.toDataURL('image/jpeg',.94);if(i)pdf.addPage([c.width,c.height],c.width>c.height?'landscape':'portrait');pdf.addImage(img,'JPEG',0,0,c.width,c.height);});pdf.save('aitoolsathi-direct-edited.pdf');status.textContent='Edited PDF downloaded. The original page image is preserved; edited words are placed over the recognized areas.';
+  pages.forEach((p,i)=>{const c=document.createElement('canvas');c.width=p.canvas.width;c.height=p.canvas.height;const x=c.getContext('2d');x.drawImage(p.canvas,0,0);x.textBaseline='top';p.words.forEach(w=>{if(!w.edited)return;x.fillStyle='#fff';const pad=2;x.fillRect(Math.max(0,w.x0-pad),Math.max(0,w.y0-pad),Math.max(2,w.x1-w.x0+pad*2),Math.max(2,w.y1-w.y0+pad*2));if(w.text.trim()){const h=Math.max(10,w.y1-w.y0);const family=document.getElementById('ocrFontFamily')?.value||'auto';const style=document.getElementById('ocrFontStyle')?.value||'auto';const sizeMode=document.getElementById('ocrFontSizeMode')?.value||'auto';const customSize=Math.max(6,Math.min(60,Number(document.getElementById('ocrCustomFontSize')?.value)||14));const colorMode=document.getElementById('ocrFontColorMode')?.value||'auto';let ink='#111111';if(colorMode==='custom'){ink=document.getElementById('ocrFontColor')?.value||'#111111';}else{let rr=0,gg=0,bb=0,count=0;const sx=Math.max(0,Math.floor(w.x0)),sy=Math.max(0,Math.floor(w.y0)),ex=Math.min(p.canvas.width,Math.ceil(w.x1)),ey=Math.min(p.canvas.height,Math.ceil(w.y1));const sample=p.canvas.getContext('2d').getImageData(sx,sy,Math.max(1,ex-sx),Math.max(1,ey-sy)).data;for(let k=0;k<sample.length;k+=4){const lum=.299*sample[k]+.587*sample[k+1]+.114*sample[k+2];if(lum<155){rr+=sample[k];gg+=sample[k+1];bb+=sample[k+2];count++;}}if(count){ink=`rgb(${Math.round(rr/count)},${Math.round(gg/count)},${Math.round(bb/count)})`;}}const face=family==='Times New Roman'?'Times':family==='Courier New'?'Courier':'Arial';const fontSize=sizeMode==='custom'?customSize:Math.max(6,Math.min(60,w.detectedFontSize||h*.9));const resolvedStyle=style==='auto'?(w.detectedFontStyle||'normal'):style;const bold=resolvedStyle==='bold'||resolvedStyle==='bolditalic',italic=resolvedStyle==='italic'||resolvedStyle==='bolditalic';x.fillStyle=ink;x.font=`${italic?'italic ':''}${bold?'bold ':''}${fontSize}px ${face}`;x.fillText(w.text,w.x0,w.y0,Math.max(5,w.x1-w.x0+30));}});if(p.extra.trim()){x.fillStyle='#fff';x.fillRect(0,c.height-65,c.width,65);x.fillStyle='#111';x.font='18px Arial';x.fillText(p.extra,20,c.height-55,c.width-40)}const img=c.toDataURL('image/jpeg',.94);if(i)pdf.addPage([c.width,c.height],c.width>c.height?'landscape':'portrait');pdf.addImage(img,'JPEG',0,0,c.width,c.height);});pdf.save('aitoolsathi-direct-edited.pdf');status.textContent='Edited PDF downloaded. The original page image is preserved; edited words are placed over the recognized areas.';
  }catch(e){status.textContent='Could not create PDF: '+e.message;}};
  document.getElementById('ocrFullDownload').onclick=()=>{try{const text=document.getElementById('ocrFullText').value||'';if(!text.trim())throw Error('Please enter or extract some text first.');const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});const margin=42,lineH=15,maxW=pdf.internal.pageSize.getWidth()-margin*2;let y=margin;pdf.setFont('helvetica','normal');pdf.setFontSize(11);text.split(/\r?\n/).forEach(line=>{const wrapped=pdf.splitTextToSize(line||' ',maxW);wrapped.forEach(t=>{if(y>pdf.internal.pageSize.getHeight()-margin){pdf.addPage();y=margin}pdf.text(t,margin,y);y+=lineH;});});pdf.save('aitoolsathi-full-editable.pdf');status.textContent='Editable text PDF downloaded. Its layout is text-first and may differ from the scanned original.';}catch(e){status.textContent='Could not create PDF: '+e.message;}};
 }
@@ -2628,7 +2702,7 @@ async function pdfOcr(f,lang,onProgress){
 const PDFWS={items:[],selected:0,seq:0,tool:''};
 function renderPdfWorkspace(tool){
  PDFWS.items=[];PDFWS.selected=0;PDFWS.seq=0;PDFWS.tool=tool;
- B.innerHTML=`<div class="pdfws"><div class="pdfwsbar"><button class="pdfwsadd" id="padd">＋ Add PDF</button><button id="pclear">Clear</button><button class="pdfwsrun" id="prun">${tool==='merge'?'Merge':tool==='delete'?'Delete Pages':tool==='extract'||tool==='split'?'Extract Pages':tool==='organize'?'Organize PDF':'Rotate'} & Download</button><input id="pinput" class="pdfwsinput" type="file" accept="application/pdf" multiple></div><div class="pdfwsgrid ${tool==='organize'?'organize':''}"><div class="pdfwspages" id="ppages"><div class="mini" style="padding:20px;text-align:center">Add PDF files to start.</div></div><div class="pdfwspreview" id="ppreview"><div class="mini">Select a page to preview.</div></div></div><div class="pdfwsstatus" id="pstatus">0 pages</div></div>`;
+ B.innerHTML=`<div class="pdfws"><div class="pdfwsbar"><button class="pdfwsadd" id="padd">＋ Add PDF</button><button id="pclear">Clear</button><button class="pdfwsrun" id="prun">${tool==='merge'?'Merge':tool==='delete'?'Delete Pages':tool==='split'?'Split into PDFs':tool==='extract'?'Extract Pages':tool==='organize'?'Organize PDF':'Rotate'} & Download</button><input id="pinput" class="pdfwsinput" type="file" accept="application/pdf" multiple></div><div class="pdfwsgrid ${tool==='organize'?'organize':''}"><div class="pdfwspages" id="ppages"><div class="mini" style="padding:20px;text-align:center">Add PDF files to start.</div></div><div class="pdfwspreview" id="ppreview"><div class="mini">Select a page to preview.</div></div></div><div class="pdfwsstatus" id="pstatus">0 pages</div></div>`;
  $('#padd').onclick=()=>$('#pinput').click(); $('#pinput').onchange=e=>addPdfFiles(e.target.files); $('#pclear').onclick=()=>{PDFWS.items=[];PDFWS.selected=0;drawPdfPages()}; $('#prun').onclick=processPdfWorkspace; drawPdfPages();
 }
 function renderRearrangePdfWorkspace(){
@@ -3393,9 +3467,18 @@ function initPdfEditorPreview(){
     const out=await PDFDocument.create();
     for(let i=0;i<src.getPageCount();i++){
       const [page]=await out.copyPages(src,[i]);out.addPage(page);
+      const pdfPage=out.getPage(i);
+      const pageEdits=state.pages[i]&&state.pages[i].edits;
+      if(pageEdits&&pageEdits.raster){
+        // Apply the page's existing crop/adjust raster result onto its original page box.
+        // Text edits are drawn afterwards so mixed editing modes are included together.
+        const rasterBytes=await fetch(pageEdits.raster).then(r=>r.arrayBuffer());
+        const rasterImage=await out.embedJpg(new Uint8Array(rasterBytes));
+        pdfPage.drawImage(rasterImage,{x:0,y:0,width:pdfPage.getWidth(),height:pdfPage.getHeight()});
+      }
       const edits=state.textEdits[i]||[];
       if(!edits.length)continue;
-      const pdfPage=out.getPage(i);const ph=pdfPage.getHeight();
+      const ph=pdfPage.getHeight();
       for(const e of edits){
         if(document.fonts&&document.fonts.load){
           const fontSpec=`${e.italic?'italic ':''}${e.bold?'600 ':''}12px "${String(e.fontFamily||'Arial').replace(/["\\\\]/g,'')}"`;
@@ -3479,16 +3562,25 @@ function initPdfEditorPreview(){
   async function downloadEdited(){
     if(!state.pdf)return setStatus('Choose a PDF first.');
     try{
-      if(state.textEdits.some(a=>a&&a.length)){
-        setStatus('Creating PDF with selectable text edits…');
-        const blob=await createTextEditedPdf();
-        if(blob)dl(blob,'edited-pdf-text.pdf');
-        if(state.pages.some(p=>p.edits.raster||p.edits.dirty)){
-          setStatus('Text edits downloaded. Image/page edits are downloaded separately because this PDF contains both editing modes.');
-        }else setStatus('Done — edited-pdf-text.pdf downloaded with selectable text changes.');
+      const hasTextEdits=state.textEdits.some(a=>a&&a.length);
+      const hasRasterEdits=state.pages.some(p=>p.edits.raster||p.edits.dirty);
+      if(hasTextEdits||hasRasterEdits){
+        setStatus(hasTextEdits?'Combining text and page edits…':'Preparing edited pages…');
+        const clientBlob=await createTextEditedPdf();
+        if(!clientBlob) throw new Error('Could not create the edited PDF.');
+        const fd=new FormData();fd.append('file',clientBlob,'edited-pdf.pdf');
+        setStatus('Finalizing edited PDF on backend…');
+        const finalBlob=await atsBackendBlob('/pdf-editor-export',fd);
+        dl(finalBlob,'edited-pdf.pdf');
+        setStatus('Done — text, crop and image adjustments are included in one PDF.');
         return;
       }
-      setStatus('Creating edited PDF…');
+      setStatus('Validating original PDF on backend…');
+      const originalFd=new FormData();originalFd.append('file',state.file,state.file.name||'original.pdf');
+      const originalBlob=await atsBackendBlob('/pdf-editor-export',originalFd);
+      dl(originalBlob,'edited-pdf.pdf');
+      setStatus('Done — original PDF validated and downloaded without rasterizing its pages.');
+      return;
 
       // Do not reload the original with pdf-lib here. Some PDFs are encrypted/
       // permission-protected, and PDF.js can already render them successfully.
@@ -3759,7 +3851,10 @@ function atsBindGeminiExports(toolName) {
 
 function bind(name){
  const go=$('#go'),st=$('#st');
- if(name==='PDF OCR' && $('#downloadTxt')) $('#downloadTxt').onclick=()=>{const value=$('#txt').value;if(!value.trim()){st.textContent='Run text extraction first.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));a.download='extracted-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}; if(name==='PDF Editor'){ initPdfEditorPreview(); } if(name==='PDF Text Mover'){ initPdfTextMover(); } if($('#targetUnit'))setupCompressionTarget();
+ if(name==='PDF OCR' && $('#downloadTxt')) $('#downloadTxt').onclick=()=>{const value=$('#txt').value;if(!value.trim()){st.textContent='Run text extraction first.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));a.download='extracted-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ if(name==='PDF OCR' && $('#ocrServerExtract')) $('#ocrServerExtract').onclick=async()=>{const btn=$('#ocrServerExtract'),file=files()[0];try{btn.disabled=true;st.textContent='Connecting to OCR service…';const data=await atsServerOcrExtract(file,$('#ocrLang')?.value||'eng+hin');$('#txt').value=data.text;st.textContent=`Server OCR complete: ${data.page_count||data.pages?.length||0} page(s), ${data.text.length} characters. Review the text and use Download TXT if needed.`;}catch(e){console.error('Server OCR extract:',e);st.textContent='Server OCR failed: '+(e.message||'Please try again.');}finally{btn.disabled=false;}};
+ if(name==='PDF OCR' && $('#ocrSearchablePdf')) $('#ocrSearchablePdf').onclick=async()=>{const btn=$('#ocrSearchablePdf'),file=files()[0];try{btn.disabled=true;st.textContent='Creating searchable PDF on OCR service… This may take some time.';const result=await atsCreateSearchablePdf(file,$('#ocrLang')?.value||'eng+hin');if(!result.blob||result.blob.type!=='application/pdf')throw new Error('OCR service did not return a valid PDF.');dl(result.blob,'aitoolsathi-searchable-ocr.pdf');st.textContent=`Searchable PDF ready${result.pages?`: ${result.pages} page(s)`:''}. Original page artwork is retained; the OCR text layer has been added.`;}catch(e){console.error('Searchable PDF:',e);st.textContent='Searchable PDF failed: '+(e.message||'Please try again.');}finally{btn.disabled=false;}};
+ if(name==='PDF Editor'){ initPdfEditorPreview(); } if(name==='PDF Text Mover'){ initPdfTextMover(); } if($('#targetUnit'))setupCompressionTarget();
   if($('#pdfTargetUnit')){
     const u=$('#pdfTargetUnit'),v=$('#pdfTargetValue'),l=$('#pdfTargetLabel'),h=$('#pdfTargetHelp');
     const updatePdf=()=>{const m={quality:['Quality','Lower quality = smaller PDF.','65'],kb:['Target size (KB)','PDF will always be downloaded below this target.','50'],mb:['Target size (MB)','PDF will always be downloaded below this target.','1']};const x=m[u.value];l.textContent=x[0];h.textContent=x[1];if(!v.value)v.value=x[2];};
@@ -3865,6 +3960,18 @@ function bind(name){
  dl(blob,nameOut);st.textContent=`Done — ${nameOut} downloaded.`; }catch(e){console.error(e);st.textContent='Error: '+(e.message||e)}};
 }
 document.querySelectorAll('.tool').forEach(x=>x.addEventListener('click',()=>openTool(x.dataset.name)));
+// Homepage deep link: open the existing PDF OCR workspace as soon as the page is ready.
+// DOMContentLoaded avoids waiting for images and also handles scripts that run after page load.
+if(new URLSearchParams(window.location.search).get('launch')==='ocr'){
+  const atsLaunchPdfOcr=()=>{
+    if(typeof window.openTool==='function') window.openTool('PDF OCR');
+  };
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',atsLaunchPdfOcr,{once:true});
+  }else{
+    atsLaunchPdfOcr();
+  }
+}
 window.openTool = openTool;
 
   /* ===== Multi-tool workflow engine ===== */
@@ -3990,6 +4097,11 @@ window.openTool = openTool;
     return pdfToJpg(blob);
   }
 
+  async function getPdfPageCount(blob){
+    if(window.pdfjsLib){const doc=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;const count=doc.numPages;try{await doc.destroy()}catch(_){}return count;}
+    const doc=await PDFDocument.load(await blob.arrayBuffer());return doc.getPageCount();
+  }
+
   async function runWorkflow(steps, inputFiles, progress){
     if(!inputFiles || !inputFiles.length) throw new Error('Please upload the file first.');
 
@@ -4066,25 +4178,24 @@ window.openTool = openTool;
         const pw=s.password||''; if(!pw) throw new Error('Unlock PDF needs a password.');
         const sec=await window.TSPdfSecurityPromise; if(!sec) throw new Error('PDF security engine load nahi hua.');
         items=[new Blob([await sec.unlock(items[0],{password:pw})],{type:'application/pdf'})]; lastName='unlocked.pdf';
-      }else if(s.tool==='Rotate PDF'){
-        if(kind!=='pdf') throw new Error('Rotate PDF needs a PDF.');
-        const d=await PDFDocument.load(await items[0].arrayBuffer());
-        const deg=Number(s.deg)||90; d.getPages().forEach(p=>p.setRotation(degrees(p.getRotation().angle+deg)));
-        items=[new Blob([await d.save()],{type:'application/pdf'})]; lastName='rotated.pdf';
-      }else if(s.tool==='Delete PDF Pages'||s.tool==='Extract PDF Pages'){
+      }else if(s.tool==='Rotate PDF'||s.tool==='Delete PDF Pages'||s.tool==='Extract PDF Pages'||s.tool==='Split PDF'){
         if(kind!=='pdf') throw new Error('This PDF page operation needs a PDF.');
-        const d=await PDFDocument.load(await items[0].arrayBuffer());
-        const selected=parsePages(s.pages||'',d.getPageCount());
-        if(!selected.length) throw new Error('Page number dijiye, example: delete page 2 ya extract pages 1-3.');
-        if(s.tool==='Delete PDF Pages'){
-          if(selected.length>=d.getPageCount()) throw new Error('At least one PDF page must remain.');
-          for(let i=selected.length-1;i>=0;i--) d.removePage(selected[i]);
-          items=[new Blob([await d.save()],{type:'application/pdf'})]; lastName='pages-deleted.pdf';
-        }else{
-          const out=await PDFDocument.create();
-          (await out.copyPages(d,selected)).forEach(pg=>out.addPage(pg));
-          items=[new Blob([await out.save()],{type:'application/pdf'})]; lastName='extracted-pages.pdf';
+        const fd=new FormData();
+        fd.append('file',items[0],items[0].name||'document.pdf');
+        const operation=s.tool==='Rotate PDF'?'rotate':s.tool==='Delete PDF Pages'?'delete':s.tool==='Extract PDF Pages'?'extract':'split';
+        fd.append('operation',operation);
+        let pageSelection=[];
+        if(operation==='rotate' && !String(s.pages||'').trim()) pageSelection=[];
+        else {
+          const pageCount=await getPdfPageCount(items[0]);
+          pageSelection=parsePages(s.pages||'',pageCount);
+          if(operation!=='rotate'&&operation!=='split'&&!pageSelection.length) throw new Error('Page number dijiye, example: delete page 2 ya extract pages 1-3.');
         }
+        fd.append('pages',JSON.stringify(pageSelection.map(n=>n+1))); // UI parser is zero-based; backend page numbers are one-based.
+        if(operation==='rotate') fd.append('rotation',String(Number(s.deg)||90));
+        const result=await atsBackendBlob('/pdf-pages',fd);
+        items=[result]; kind=operation==='split'?'zip':'pdf';
+        lastName=operation==='rotate'?'rotated.pdf':operation==='delete'?'pages-deleted.pdf':operation==='extract'?'extracted-pages.pdf':'split-pdf-pages.zip';
       }else{
         throw new Error('Workflow step not supported: '+s.tool);
       }

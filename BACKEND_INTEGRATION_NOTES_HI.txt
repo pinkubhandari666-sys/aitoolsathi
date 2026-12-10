@@ -1,0 +1,35 @@
+AIToolSathi backend integration update
+Version: 1.8.0
+
+Is update mein existing Render backend ko upgrade kiya gaya hai. Naya backend service banane ki zaroorat nahi hai.
+
+Backend requirements:
+- Existing: Ghostscript + Pillow
+- Added: PyMuPDF 1.25.5 + pypdf 5.4.0
+
+New API endpoints:
+1. POST /merge-pdf
+   - Multiple PDFs ko page objects ke saath merge karta hai.
+   - Source pages ko screenshot/JPEG mein convert nahi karta.
+2. POST /jpg-to-pdf
+   - JPG/JPEG/PNG/WebP images ko PDF mein convert karta hai.
+   - Default 300 DPI, A4, Auto orientation.
+3. POST /pdf-to-jpg
+   - PDF pages ko JPG ZIP mein convert karta hai.
+   - Frontend default 200 DPI / 95 JPEG quality bhejta hai.
+   - API 72-600 DPI aur 50-100 quality support karta hai.
+
+Frontend:
+- Homepage aur 39 tool-page copies mein shared Merge PDF, JPG to PDF aur PDF to JPG functions ko existing Render API se connect kiya gaya hai.
+- Existing compression API calls, 250 MB PDF upload configuration, SEO content, page design aur tool controls ko nahi hataya gaya.
+
+PDF Editor caution:
+- PDF Editor ka existing export flow is update mein jaan-boojhkar nahi badla gaya. Text-edit export original PDF pages ko base banata hai, lekin crop/adjust/raster page edits ke kuch cases poore page ko image ke roop mein export karte hain. Isko backend par migrate karne ke liye editor ke page-edit data format aur UI state ka alag, targeted integration/test chahiye. Blind replacement se crop, text, image overlays ya undo workflow toot sakta tha.
+
+Deployment:
+- Render par existing service ko isi folder (ghostscript-backend) se redeploy karein.
+- Docker build requirements.txt se PyMuPDF aur pypdf install karega.
+- Deploy ke baad /health par pymupdf aur pypdf true hone chahiye.
+- Frontend files ko Netlify par deploy karein.
+
+Local smoke tests passed for /merge-pdf, /jpg-to-pdf and /pdf-to-jpg.

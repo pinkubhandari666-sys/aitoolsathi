@@ -1,0 +1,22 @@
+AIToolSathi Backend Integration v1.9
+=====================================
+
+Added:
+- Rearrange PDF dedicated page sends original source PDFs and selected page order to /rearrange-pdf.
+- The backend uses PyMuPDF page insertion and rotation without rasterizing page content.
+- Supports multiple source PDFs, drag/drop ordering, up/down controls, page rotation, and page removal.
+- Backend validates source references, page numbers, rotations, PDF validity, and combined upload size.
+
+Audit correction in package v1.9.1:
+- The homepage also uses the same backend-powered rearrange flow; the earlier v1.9 package had retained the old raster-based homepage handler.
+- Homepage and dedicated page now both send original source PDFs and the page order to /rearrange-pdf.
+
+Unchanged:
+- Existing website designs and SEO content.
+- Existing Merge PDF, JPG to PDF, PDF to JPG, PDF compression, and image compression features.
+- PDF Editor export has not been changed and remains a separate pending integration.
+
+Deployment:
+- Redeploy the ghostscript-backend folder to the existing Render service.
+- Deploy the complete website ZIP to Netlify/GitHub.
+- Verify /health reports backend version 1.9.0 after Render deployment.

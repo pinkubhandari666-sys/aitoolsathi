@@ -31,3 +31,5 @@ Important:
 - Do not deploy until you have backed up the current v1.6 backend.
 
 Website integration: this backend replaces the previous ghostscript-backend folder in the website package. The existing frontend API URL and /compress, /compress-jpeg, /compress-image endpoint paths are retained.
+
+Version 1.9.0: Rearrange PDF endpoint added. It reorders and rotates original PDF pages with PyMuPDF without converting pages into JPEG images. Frontend sends original source PDFs and the selected page sequence to /rearrange-pdf.

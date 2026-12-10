@@ -1656,10 +1656,16 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 window.dl=dl;
 function parsePages(s,max){const out=new Set();(s||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.includes('-')){let[a,b]=x.split('-').map(Number);if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)if(i>=1&&i<=max)out.add(i-1)}else{let n=Number(x);if(n>=1&&n<=max)out.add(n-1)}});return [...out].sort((a,b)=>a-b)}
 async function loadPDF(file){return PDFDocument.load(await file.arrayBuffer())}
-async function jpgPdf(fs){const {jsPDF}=window.jspdf;let pdf;for(let i=0;i<fs.length;i++){const u=URL.createObjectURL(fs[i]);const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=u});const ori=$('#ori')?.value||'Auto';let pw=210,ph=297;if($('#size')?.value==='Letter'){pw=216;ph=279}if($('#size')?.value==='Fit image'){pw=im.width/3.7795;ph=im.height/3.7795}if(ori==='Landscape'||(ori==='Auto'&&im.width>im.height)){[pw,ph]=[ph,pw]}if(!pdf)pdf=new jsPDF({unit:'mm',format:[pw,ph]});else pdf.addPage([pw,ph]);let r=Math.min(pw/(im.width/3.7795),ph/(im.height/3.7795));let w=im.width/3.7795*r,h=im.height/3.7795*r;pdf.addImage(im,fs[i].type==='image/png'?'PNG':'JPEG',(pw-w)/2,(ph-h)/2,w,h);URL.revokeObjectURL(u)}return pdf.output('blob')}
-async function merge(){let out=await PDFDocument.create();for(const f of files()){let d=await loadPDF(f);let ps=await out.copyPages(d,d.getPageIndices());ps.forEach(p=>out.addPage(p))}return new Blob([await out.save()],{type:'application/pdf'})}
+const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-api.onrender.com';
+async function atsBackendBlob(path, formData){
+  const response = await fetch(`${ATS_PROCESSING_API}${path}`, {method:'POST', body:formData});
+  if(!response.ok){let message=`Processing failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
+  return await response.blob();
+}
+async function jpgPdf(fs){if(!fs||!fs.length)throw new Error('Choose at least one image');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));fd.append('page_size',$('#size')?.value||'A4');fd.append('orientation',$('#ori')?.value||'Auto');fd.append('dpi','300');return await atsBackendBlob('/jpg-to-pdf',fd)}
+async function merge(){const fs=files();if(fs.length<2)throw new Error('Choose at least two PDF files');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));return await atsBackendBlob('/merge-pdf',fd)}
 async function modifyPdf(mode){let fs=files();if(!fs[0])throw Error('Choose a PDF');let d=await loadPDF(fs[0]),n=d.getPageCount();if(mode==='rotate'){let deg=Number($('#deg').value);d.getPages().forEach(p=>p.setRotation(degrees(p.getRotation().angle+deg)))}else{let sel=parsePages($('#pages').value,n);if(mode==='delete'){for(let i=n-1;i>=0;i--)if(sel.includes(i))d.removePage(i)}else{let out=await PDFDocument.create();(await out.copyPages(d,sel)).forEach(p=>out.addPage(p));return new Blob([await out.save()],{type:'application/pdf'})}}return new Blob([await d.save()],{type:'application/pdf'})}
-async function pdfToJpg(f){const data=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise,zip=new JSZip();for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v=p.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));zip.file(`page-${i}.jpg`,b)}return zip.generateAsync({type:'blob'})}
+async function pdfToJpg(f){if(!f)throw new Error('Choose a PDF');const fd=new FormData();fd.append('file',f,f.name);fd.append('dpi','200');fd.append('quality','95');return await atsBackendBlob('/pdf-to-jpg',fd)}
 async function compressPdfTarget(f){
   const unit=$('#pdfTargetUnit')?.value||'quality';
   const val=Math.max(1,Number($('#pdfTargetValue')?.value)||1);
@@ -2710,7 +2716,7 @@ async function pdfOcr(f,lang,onProgress){
 const PDFWS={items:[],selected:0,seq:0,tool:''};
 function renderPdfWorkspace(tool){
  PDFWS.items=[];PDFWS.selected=0;PDFWS.seq=0;PDFWS.tool=tool;
- B.innerHTML=`<div class="pdfws"><div class="pdfwsbar"><button class="pdfwsadd" id="padd">＋ Add PDF</button><button id="pclear">Clear</button><button class="pdfwsrun" id="prun">${tool==='merge'?'Merge':tool==='delete'?'Delete Pages':tool==='extract'||tool==='split'?'Extract Pages':tool==='organize'?'Organize PDF':'Rotate'} & Download</button><input id="pinput" class="pdfwsinput" type="file" accept="application/pdf" multiple></div><div class="pdfwsgrid ${tool==='organize'?'organize':''}"><div class="pdfwspages" id="ppages"><div class="mini" style="padding:20px;text-align:center">Add PDF files to start.</div></div><div class="pdfwspreview" id="ppreview"><div class="mini">Select a page to preview.</div></div></div><div class="pdfwsstatus" id="pstatus">0 pages</div></div>`;
+ B.innerHTML=`<div class="pdfws"><div class="pdfwsbar"><button class="pdfwsadd" id="padd">＋ Add PDF</button><button id="pclear">Clear</button><button class="pdfwsrun" id="prun">${tool==='merge'?'Merge':tool==='delete'?'Delete Pages':tool==='split'?'Split into PDFs':tool==='extract'?'Extract Pages':tool==='organize'?'Organize PDF':'Rotate'} & Download</button><input id="pinput" class="pdfwsinput" type="file" accept="application/pdf" multiple></div><div class="pdfwsgrid ${tool==='organize'?'organize':''}"><div class="pdfwspages" id="ppages"><div class="mini" style="padding:20px;text-align:center">Add PDF files to start.</div></div><div class="pdfwspreview" id="ppreview"><div class="mini">Select a page to preview.</div></div></div><div class="pdfwsstatus" id="pstatus">0 pages</div></div>`;
  $('#padd').onclick=()=>$('#pinput').click(); $('#pinput').onchange=e=>addPdfFiles(e.target.files); $('#pclear').onclick=()=>{PDFWS.items=[];PDFWS.selected=0;drawPdfPages()}; $('#prun').onclick=processPdfWorkspace; drawPdfPages();
 }
 function renderRearrangePdfWorkspace(){
@@ -3475,9 +3481,18 @@ function initPdfEditorPreview(){
     const out=await PDFDocument.create();
     for(let i=0;i<src.getPageCount();i++){
       const [page]=await out.copyPages(src,[i]);out.addPage(page);
+      const pdfPage=out.getPage(i);
+      const pageEdits=state.pages[i]&&state.pages[i].edits;
+      if(pageEdits&&pageEdits.raster){
+        // Apply the page's existing crop/adjust raster result onto its original page box.
+        // Text edits are drawn afterwards so mixed editing modes are included together.
+        const rasterBytes=await fetch(pageEdits.raster).then(r=>r.arrayBuffer());
+        const rasterImage=await out.embedJpg(new Uint8Array(rasterBytes));
+        pdfPage.drawImage(rasterImage,{x:0,y:0,width:pdfPage.getWidth(),height:pdfPage.getHeight()});
+      }
       const edits=state.textEdits[i]||[];
       if(!edits.length)continue;
-      const pdfPage=out.getPage(i);const ph=pdfPage.getHeight();
+      const ph=pdfPage.getHeight();
       for(const e of edits){
         if(document.fonts&&document.fonts.load){
           const fontSpec=`${e.italic?'italic ':''}${e.bold?'600 ':''}12px "${String(e.fontFamily||'Arial').replace(/["\\\\]/g,'')}"`;
@@ -3561,16 +3576,25 @@ function initPdfEditorPreview(){
   async function downloadEdited(){
     if(!state.pdf)return setStatus('Choose a PDF first.');
     try{
-      if(state.textEdits.some(a=>a&&a.length)){
-        setStatus('Creating PDF with selectable text edits…');
-        const blob=await createTextEditedPdf();
-        if(blob)dl(blob,'edited-pdf-text.pdf');
-        if(state.pages.some(p=>p.edits.raster||p.edits.dirty)){
-          setStatus('Text edits downloaded. Image/page edits are downloaded separately because this PDF contains both editing modes.');
-        }else setStatus('Done — edited-pdf-text.pdf downloaded with selectable text changes.');
+      const hasTextEdits=state.textEdits.some(a=>a&&a.length);
+      const hasRasterEdits=state.pages.some(p=>p.edits.raster||p.edits.dirty);
+      if(hasTextEdits||hasRasterEdits){
+        setStatus(hasTextEdits?'Combining text and page edits…':'Preparing edited pages…');
+        const clientBlob=await createTextEditedPdf();
+        if(!clientBlob) throw new Error('Could not create the edited PDF.');
+        const fd=new FormData();fd.append('file',clientBlob,'edited-pdf.pdf');
+        setStatus('Finalizing edited PDF on backend…');
+        const finalBlob=await atsBackendBlob('/pdf-editor-export',fd);
+        dl(finalBlob,'edited-pdf.pdf');
+        setStatus('Done — text, crop and image adjustments are included in one PDF.');
         return;
       }
-      setStatus('Creating edited PDF…');
+      setStatus('Validating original PDF on backend…');
+      const originalFd=new FormData();originalFd.append('file',state.file,state.file.name||'original.pdf');
+      const originalBlob=await atsBackendBlob('/pdf-editor-export',originalFd);
+      dl(originalBlob,'edited-pdf.pdf');
+      setStatus('Done — original PDF validated and downloaded without rasterizing its pages.');
+      return;
 
       // Do not reload the original with pdf-lib here. Some PDFs are encrypted/
       // permission-protected, and PDF.js can already render them successfully.
@@ -4072,6 +4096,11 @@ window.openTool = openTool;
     return pdfToJpg(blob);
   }
 
+  async function getPdfPageCount(blob){
+    if(window.pdfjsLib){const doc=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;const count=doc.numPages;try{await doc.destroy()}catch(_){}return count;}
+    const doc=await PDFDocument.load(await blob.arrayBuffer());return doc.getPageCount();
+  }
+
   async function runWorkflow(steps, inputFiles, progress){
     if(!inputFiles || !inputFiles.length) throw new Error('Please upload the file first.');
 
@@ -4148,25 +4177,24 @@ window.openTool = openTool;
         const pw=s.password||''; if(!pw) throw new Error('Unlock PDF needs a password.');
         const sec=await window.TSPdfSecurityPromise; if(!sec) throw new Error('PDF security engine load nahi hua.');
         items=[new Blob([await sec.unlock(items[0],{password:pw})],{type:'application/pdf'})]; lastName='unlocked.pdf';
-      }else if(s.tool==='Rotate PDF'){
-        if(kind!=='pdf') throw new Error('Rotate PDF needs a PDF.');
-        const d=await PDFDocument.load(await items[0].arrayBuffer());
-        const deg=Number(s.deg)||90; d.getPages().forEach(p=>p.setRotation(degrees(p.getRotation().angle+deg)));
-        items=[new Blob([await d.save()],{type:'application/pdf'})]; lastName='rotated.pdf';
-      }else if(s.tool==='Delete PDF Pages'||s.tool==='Extract PDF Pages'){
+      }else if(s.tool==='Rotate PDF'||s.tool==='Delete PDF Pages'||s.tool==='Extract PDF Pages'||s.tool==='Split PDF'){
         if(kind!=='pdf') throw new Error('This PDF page operation needs a PDF.');
-        const d=await PDFDocument.load(await items[0].arrayBuffer());
-        const selected=parsePages(s.pages||'',d.getPageCount());
-        if(!selected.length) throw new Error('Page number dijiye, example: delete page 2 ya extract pages 1-3.');
-        if(s.tool==='Delete PDF Pages'){
-          if(selected.length>=d.getPageCount()) throw new Error('At least one PDF page must remain.');
-          for(let i=selected.length-1;i>=0;i--) d.removePage(selected[i]);
-          items=[new Blob([await d.save()],{type:'application/pdf'})]; lastName='pages-deleted.pdf';
-        }else{
-          const out=await PDFDocument.create();
-          (await out.copyPages(d,selected)).forEach(pg=>out.addPage(pg));
-          items=[new Blob([await out.save()],{type:'application/pdf'})]; lastName='extracted-pages.pdf';
+        const fd=new FormData();
+        fd.append('file',items[0],items[0].name||'document.pdf');
+        const operation=s.tool==='Rotate PDF'?'rotate':s.tool==='Delete PDF Pages'?'delete':s.tool==='Extract PDF Pages'?'extract':'split';
+        fd.append('operation',operation);
+        let pageSelection=[];
+        if(operation==='rotate' && !String(s.pages||'').trim()) pageSelection=[];
+        else {
+          const pageCount=await getPdfPageCount(items[0]);
+          pageSelection=parsePages(s.pages||'',pageCount);
+          if(operation!=='rotate'&&operation!=='split'&&!pageSelection.length) throw new Error('Page number dijiye, example: delete page 2 ya extract pages 1-3.');
         }
+        fd.append('pages',JSON.stringify(pageSelection.map(n=>n+1))); // UI parser is zero-based; backend page numbers are one-based.
+        if(operation==='rotate') fd.append('rotation',String(Number(s.deg)||90));
+        const result=await atsBackendBlob('/pdf-pages',fd);
+        items=[result]; kind=operation==='split'?'zip':'pdf';
+        lastName=operation==='rotate'?'rotated.pdf':operation==='delete'?'pages-deleted.pdf':operation==='extract'?'extracted-pages.pdf':'split-pdf-pages.zip';
       }else{
         throw new Error('Workflow step not supported: '+s.tool);
       }

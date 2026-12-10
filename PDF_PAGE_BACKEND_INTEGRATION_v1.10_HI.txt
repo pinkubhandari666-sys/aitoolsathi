@@ -1,0 +1,16 @@
+AIToolSathi PDF Backend Integration — v1.10.1
+
+Is update mein v1.10.0 ke existing features ko preserve karte hue ye fixes kiye gaye hain:
+
+1. Split PDF: backend /pdf-pages operation=split ab selected pages ko alag-alag PDF files mein banakar ZIP return karta hai. Agar page list nahi di gayi ho to sabhi pages split hote hain.
+2. PDF Editor: ek hi export mein page raster edits (crop/adjust) aur text edits dono include hote hain. Original page content vector/text form mein rakha jata hai jahan page par raster edit apply nahi hua.
+3. Extract, Delete aur Rotate: Tool Saathi AI workflow mein in operations ko browser-only PDF-lib processing ke bajay /pdf-pages backend endpoint par bheja jata hai.
+4. Split workspace: selected/reordered pages pehle backend se assemble hote hain, phir backend unhe individual PDFs mein split karke ZIP banata hai.
+
+Important behavior:
+- PDF Editor mein crop/adjust ki hui page rasterized hoti hai; us page ki visual quality source render resolution par depend karegi. Unedited pages vector/text content preserve karte hain.
+- Extract/Delete/Rotate PDF page objects par kaam karte hain, rasterize nahi karte.
+- Split output ek ZIP hai jisme page-001.pdf, page-002.pdf jaise individual PDFs hain.
+- Gemini integration, Resume Maker, SEO pages, sitemap, design aur existing image/PDF tools ko intentionally modify nahi kiya gaya, siwaye common Tool Saathi workflow ke PDF page operations ko backend route karne ke.
+
+Render deployment: root-level render.yaml use karein (rootDir=ghostscript-backend). Deploy ke baad /health par version 1.10.1 check karein.

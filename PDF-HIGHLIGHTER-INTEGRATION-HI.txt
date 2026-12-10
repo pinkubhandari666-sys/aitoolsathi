@@ -1,0 +1,13 @@
+AIToolSathi PDF Highlighter Integration
+
+- Dedicated page: /pdf-highlighter/
+- Homepage card links directly to the dedicated page.
+- Normal PDFs: individual word boxes are selectable; selected word boxes are highlighted.
+- Scanned PDFs: Run OCR creates individual English word boxes for selection/search.
+- Colour selection, undo, remove all, search, and PDF download are retained.
+- Export overlays vector highlights onto the original PDF pages.
+- Responsive page scale fits the available desktop/mobile viewport.
+- SEO: title, description, keywords, canonical, Open Graph and sitemap URL added.
+- Existing tool pages, backend code, Netlify functions, and other integrations were not intentionally edited.
+
+Known limitation: scanned-PDF OCR is English-only and loads Tesseract.js/language data from public CDNs, so an internet connection is required.

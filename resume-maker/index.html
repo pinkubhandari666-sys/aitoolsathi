@@ -1657,10 +1657,16 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 window.dl=dl;
 function parsePages(s,max){const out=new Set();(s||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.includes('-')){let[a,b]=x.split('-').map(Number);if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)if(i>=1&&i<=max)out.add(i-1)}else{let n=Number(x);if(n>=1&&n<=max)out.add(n-1)}});return [...out].sort((a,b)=>a-b)}
 async function loadPDF(file){return PDFDocument.load(await file.arrayBuffer())}
-async function jpgPdf(fs){const {jsPDF}=window.jspdf;let pdf;for(let i=0;i<fs.length;i++){const u=URL.createObjectURL(fs[i]);const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=u});const ori=$('#ori')?.value||'Auto';let pw=210,ph=297;if($('#size')?.value==='Letter'){pw=216;ph=279}if($('#size')?.value==='Fit image'){pw=im.width/3.7795;ph=im.height/3.7795}if(ori==='Landscape'||(ori==='Auto'&&im.width>im.height)){[pw,ph]=[ph,pw]}if(!pdf)pdf=new jsPDF({unit:'mm',format:[pw,ph]});else pdf.addPage([pw,ph]);let r=Math.min(pw/(im.width/3.7795),ph/(im.height/3.7795));let w=im.width/3.7795*r,h=im.height/3.7795*r;pdf.addImage(im,fs[i].type==='image/png'?'PNG':'JPEG',(pw-w)/2,(ph-h)/2,w,h);URL.revokeObjectURL(u)}return pdf.output('blob')}
-async function merge(){let out=await PDFDocument.create();for(const f of files()){let d=await loadPDF(f);let ps=await out.copyPages(d,d.getPageIndices());ps.forEach(p=>out.addPage(p))}return new Blob([await out.save()],{type:'application/pdf'})}
+const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-api.onrender.com';
+async function atsBackendBlob(path, formData){
+  const response = await fetch(`${ATS_PROCESSING_API}${path}`, {method:'POST', body:formData});
+  if(!response.ok){let message=`Processing failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
+  return await response.blob();
+}
+async function jpgPdf(fs){if(!fs||!fs.length)throw new Error('Choose at least one image');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));fd.append('page_size',$('#size')?.value||'A4');fd.append('orientation',$('#ori')?.value||'Auto');fd.append('dpi','300');return await atsBackendBlob('/jpg-to-pdf',fd)}
+async function merge(){const fs=files();if(fs.length<2)throw new Error('Choose at least two PDF files');const fd=new FormData();fs.forEach(f=>fd.append('files',f,f.name));return await atsBackendBlob('/merge-pdf',fd)}
 async function modifyPdf(mode){let fs=files();if(!fs[0])throw Error('Choose a PDF');let d=await loadPDF(fs[0]),n=d.getPageCount();if(mode==='rotate'){let deg=Number($('#deg').value);d.getPages().forEach(p=>p.setRotation(degrees(p.getRotation().angle+deg)))}else{let sel=parsePages($('#pages').value,n);if(mode==='delete'){for(let i=n-1;i>=0;i--)if(sel.includes(i))d.removePage(i)}else{let out=await PDFDocument.create();(await out.copyPages(d,sel)).forEach(p=>out.addPage(p));return new Blob([await out.save()],{type:'application/pdf'})}}return new Blob([await d.save()],{type:'application/pdf'})}
-async function pdfToJpg(f){const data=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise,zip=new JSZip();for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v=p.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));zip.file(`page-${i}.jpg`,b)}return zip.generateAsync({type:'blob'})}
+async function pdfToJpg(f){if(!f)throw new Error('Choose a PDF');const fd=new FormData();fd.append('file',f,f.name);fd.append('dpi','200');fd.append('quality','95');return await atsBackendBlob('/pdf-to-jpg',fd)}
 async function compressPdfTarget(f){
   const unit=$('#pdfTargetUnit')?.value||'quality';
   const val=Math.max(1,Number($('#pdfTargetValue')?.value)||1);

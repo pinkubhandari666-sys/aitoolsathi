@@ -10,3 +10,16 @@ services:
         value: https://aitoolsathi.in,https://www.aitoolsathi.in
       - key: MAX_UPLOAD_MB
         value: "250"
+
+  - type: web
+    name: aitoolsathi-pdf-editor-demo
+    runtime: docker
+    rootDir: pdf-editor-backend
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://aitoolsathi.in,https://www.aitoolsathi.in
+      - key: MAX_UPLOAD_MB
+        value: "50"
