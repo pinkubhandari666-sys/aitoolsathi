@@ -1239,7 +1239,7 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 window.dl=dl;
 function parsePages(s,max){const out=new Set();(s||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.includes('-')){let[a,b]=x.split('-').map(Number);if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)if(i>=1&&i<=max)out.add(i-1)}else{let n=Number(x);if(n>=1&&n<=max)out.add(n-1)}});return [...out].sort((a,b)=>a-b)}
 async function loadPDF(file){return PDFDocument.load(await file.arrayBuffer())}
-const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-api.onrender.com';
+const ATS_PROCESSING_API = 'https://aitoolsathi-backend-test-k8lx.onrender.com';
 async function atsBackendBlob(path, formData){
   const response = await fetch(`${ATS_PROCESSING_API}${path}`, {method:'POST', body:formData});
   if(!response.ok){let message=`Processing failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
@@ -1250,7 +1250,7 @@ async function merge(){const fs=files();if(fs.length<2)throw new Error('Choose a
 async function modifyPdf(mode){const fs=files();if(!fs[0])throw Error('Choose a PDF');const fd=new FormData();fd.append('file',fs[0],fs[0].name);fd.append('operation',mode==='extract'?'extract':mode);const pageCount=await (async()=>{const d=await loadPDF(fs[0]);return d.getPageCount()})();const selected=mode==='rotate'?[]:parsePages($('#pages')?.value,pageCount).map(i=>i+1);if(mode!=='rotate'&&!selected.length)throw Error('Select at least one page.');fd.append('pages',JSON.stringify(selected));if(mode==='rotate')fd.append('rotation',String(Number($('#deg')?.value)||90));return await atsBackendBlob('/pdf-pages',fd)}
 async function pdfToJpg(f){if(!f)throw new Error('Choose a PDF');const fd=new FormData();fd.append('file',f,f.name);fd.append('dpi','200');fd.append('quality','95');return await atsBackendBlob('/pdf-to-jpg',fd)}
 // Ghostscript backend connection. Deploy the Blueprint service before using this tool.
-const ATS_GHOSTSCRIPT_API = 'https://aitoolsathi-pdf-api.onrender.com';
+const ATS_GHOSTSCRIPT_API = 'https://aitoolsathi-backend-test-k8lx.onrender.com';
 async function compressPdfWithBackend(file, mode, targetKb, statusEl){
   if(!file) throw new Error('Choose a PDF file first.');
   if(!ATS_GHOSTSCRIPT_API || ATS_GHOSTSCRIPT_API.includes('YOUR-'))
@@ -2209,7 +2209,7 @@ async function forceImageUnderTarget(blob,targetBytes){
 }
 
 
-const ATS_PILLOW_API = 'https://aitoolsathi-pdf-api.onrender.com';
+const ATS_PILLOW_API = 'https://aitoolsathi-backend-test-k8lx.onrender.com';
 async function atsCompressWithPillow(file, toolName){
   if(!file) throw new Error('Choose an image');
   const im = await loadImageForCompress(file);

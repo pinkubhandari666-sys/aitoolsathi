@@ -1657,7 +1657,7 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 window.dl=dl;
 function parsePages(s,max){const out=new Set();(s||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.includes('-')){let[a,b]=x.split('-').map(Number);if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)if(i>=1&&i<=max)out.add(i-1)}else{let n=Number(x);if(n>=1&&n<=max)out.add(n-1)}});return [...out].sort((a,b)=>a-b)}
 async function loadPDF(file){return PDFDocument.load(await file.arrayBuffer())}
-const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-api.onrender.com';
+const ATS_PROCESSING_API = 'https://aitoolsathi-pdf-editor-demo.onrender.com';
 async function atsBackendBlob(path, formData){
   const response = await fetch(`${ATS_PROCESSING_API}${path}`, {method:'POST', body:formData});
   if(!response.ok){let message=`Processing failed (${response.status}).`;try{const data=await response.json();message=data.detail||data.error||message;}catch(_){}throw new Error(message);}
