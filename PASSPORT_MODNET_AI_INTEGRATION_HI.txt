@@ -1,0 +1,20 @@
+AIToolSathi Passport Photo Maker — MODNet AI integration
+
+इस build में Passport Photo Maker के Background Removal engine को pretrained Xenova/modnet portrait-matting model से बदला गया है।
+
+कैसे चलता है:
+- Transformers.js 3.7.2 को jsDelivr CDN से load करता है।
+- Xenova/modnet के pretrained ONNX weights Hugging Face से पहली बार browser में download होते हैं।
+- Inference visitor के browser में ONNX Runtime WASM पर चलता है; फोटो किसी Render/API server पर upload नहीं होती।
+- मॉडल का matte original photo dimensions पर scale करके alpha channel बनाया जाता है।
+- Background colour बदलने के लिए stored transparent cutout दोबारा उपयोग होता है।
+- A4 sheet, manual placement, photo sizing, DPI/export और बाकी website files untouched रखी गई हैं।
+
+महत्वपूर्ण सीमाएँ:
+- पहली बार model download के लिए internet चाहिए; model files बड़े हो सकते हैं और browser cache में रखे जाते हैं।
+- Low-memory Android phones पर processing धीमी हो सकती है या tab memory limit hit हो सकती है।
+- यह Apache-2.0 model card वाले Xenova/modnet पर आधारित है; model card portrait matting बताता है।
+- किसी भी AI mask की quality हर फोटो पर समान नहीं होती; असली फोटो और मोबाइल Chrome पर परीक्षण जरूरी है।
+- यह free browser inference है; Render Free backend या paid inference API आवश्यक नहीं।
+
+Deployment: ZIP को extract करके पूरी website की जगह deploy करने से पहले staging/preview में test करें।

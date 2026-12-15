@@ -1991,56 +1991,57 @@ function initPassportPhotoTool(){
  async function loadModel(){
    if(modelPromise)return modelPromise;
    modelPromise=(async()=>{
-     if(!window.SelfieSegmentation){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js';sc.async=true;sc.onload=resolve;sc.onerror=()=>reject(new Error('Could not load the background-removal library. Check your internet connection or try again.'));document.head.appendChild(sc)});}
-     if(!window.SelfieSegmentation)throw new Error('Background-removal library did not initialize.');
-     const seg=new window.SelfieSegmentation({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f});
-     seg.setOptions({modelSelection:1});
-     seg.onResults(result=>{if(pendingResult){const done=pendingResult;pendingResult=null;done.resolve(result)}});
-     segmentation=seg;
-     return seg;
+     // MODNet is a pretrained portrait-matting model. It runs locally in the
+     // visitor's browser through ONNX/WASM; no photo is uploaded to an API.
+     if(!window.__aitsModnetPipeline){
+       say('Loading free AI portrait model (first use may download model files)…');
+       const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+       if(mod.env){mod.env.allowLocalModels=false;mod.env.useBrowserCache=true;}
+       window.__aitsModnetPipeline=await mod.pipeline('background-removal','Xenova/modnet',{device:'wasm',dtype:'fp32'});
+     }
+     return window.__aitsModnetPipeline;
    })().catch(err=>{modelPromise=null;throw err});
    return modelPromise;
  }
  process.addEventListener('click',async()=>{
    if(ppIsProcessing)return;
    if(!source||ppActive<0){say('Please upload a photo first.');return}
-   // Lock the active record while MediaPipe is processing. Its result must never
-   // be applied to a different thumbnail if the user taps another photo.
    ppIsProcessing=true;
    const processingIndex=ppActive;
    const processingSource=source;
    process.disabled=true;download.disabled=true;sheet.disabled=true;file.disabled=true;
    if(ppGallery)ppGallery.style.pointerEvents='none';
    try{
-     say('Loading background-removal engine…');const seg=await loadModel();
-     say('Detecting the person and changing the background…');
-     const result=await new Promise(async(resolve,reject)=>{
-       const timeout=setTimeout(()=>{pendingResult=null;reject(new Error('Background removal timed out. Please retry with a smaller photo.'))},45000);
-       pendingResult={resolve:v=>{clearTimeout(timeout);resolve(v)}};
-       try{await seg.send({image:processingSource})}catch(e){clearTimeout(timeout);pendingResult=null;reject(e)}
-     });
-     if(!result||!result.segmentationMask)throw new Error('The person could not be detected in this photo. Try a clear, front-facing portrait.');
+     say('Loading free AI portrait model…');
+     const segmenter=await loadModel();
+     say('AI is detecting the person and refining the portrait mask…');
+     const output=await segmenter(processingSource.src);
+     if(!output||!output.length||!output[0]||typeof output[0].toCanvas!=='function')throw new Error('AI model did not return a usable transparent portrait image.');
      const w=processingSource.naturalWidth||processingSource.width,h=processingSource.naturalHeight||processingSource.height;
-     // Refine the segmentation edge locally without changing the original face/clothing pixels.
-     // A very light mask blur reduces jagged edges; low-alpha cleanup limits faint halos.
-     const mask=document.createElement('canvas');mask.width=w;mask.height=h;
-     const mx=mask.getContext('2d',{willReadFrequently:true});
-     mx.save();mx.filter='blur(0.55px)';mx.drawImage(result.segmentationMask,0,0,w,h);mx.restore();
-     const md=mx.getImageData(0,0,w,h),ma=md.data;
-     for(let i=3;i<ma.length;i+=4){if(ma[i]<8)ma[i]=0;else if(ma[i]>248)ma[i]=255;}
-     mx.putImageData(md,0,0);
+     // Transformers.js background-removal returns an RGBA cutout, not a grayscale mask.
+     // Keep its original RGB and alpha channels intact. Treating its red channel as a mask
+     // destroys the subject's opacity and causes the washed-out/transparent result.
+     const modelCanvas=output[0].toCanvas();
+     if(!modelCanvas||!modelCanvas.width||!modelCanvas.height)throw new Error('AI model returned an empty cutout.');
      const cut=document.createElement('canvas');cut.width=w;cut.height=h;
-     const cx=cut.getContext('2d');cx.drawImage(processingSource,0,0,w,h);
-     cx.globalCompositeOperation='destination-in';cx.drawImage(mask,0,0,w,h);cx.globalCompositeOperation='source-over';
-     // Store the cutout on the exact photo record that started this operation.
+     const cx=cut.getContext('2d',{willReadFrequently:true});
+     cx.clearRect(0,0,w,h);
+     cx.drawImage(modelCanvas,0,0,w,h);
+     const cutPixels=cx.getImageData(0,0,w,h).data;
+     let transparentPixels=0,opaquePixels=0;
+     for(let i=3;i<cutPixels.length;i+=4){if(cutPixels[i]<250)transparentPixels++;if(cutPixels[i]>250)opaquePixels++;}
+     if(!transparentPixels||!opaquePixels)throw new Error('AI output has no usable transparent edge mask. The model output was not changed; please retry after the model loads.');
      const targetItem=ppItems[processingIndex];
      if(!targetItem)throw new Error('The selected photo is no longer available.');
-     targetItem.personCutout=cut;
-     personCutout=cut;
+     targetItem.personCutout=cut;personCutout=cut;
      applySelectedBackground();
-     saveActivePhoto();drawPhotoGallery();say('Background changed successfully for photo '+(processingIndex+1)+'. You can now change its colour any time without re-uploading.');
-   }catch(e){console.error('Passport photo background removal:',e);say('Background change could not complete: '+(e&&e.message?e.message:'Unknown error')+'. Check your internet connection and try again. The cropped original photo is still available to download.');renderPreview();}
-   finally{
+     saveActivePhoto();drawPhotoGallery();
+     say('AI background removed successfully. You can now change the background colour without processing the photo again.');
+   }catch(e){
+     console.error('Passport MODNet background removal:',e);
+     say('AI background removal could not complete: '+(e&&e.message?e.message:'Unknown error')+'. Check internet and device memory, then retry. Your original photo is safe.');
+     renderPreview();
+   }finally{
      ppIsProcessing=false;file.disabled=false;
      if(ppGallery)ppGallery.style.pointerEvents='';
      process.disabled=!source;download.disabled=!source;sheet.disabled=!source;

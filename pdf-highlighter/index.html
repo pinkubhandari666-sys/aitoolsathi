@@ -33,7 +33,7 @@ input[type=file]{max-width:100%}.swatch{width:28px;height:28px;border:2px solid 
 .textlayer{position:absolute;inset:0;overflow:hidden;line-height:1;opacity:1;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}
 .textlayer span{position:absolute;color:transparent;white-space:pre;transform-origin:0 0;cursor:crosshair;pointer-events:none;line-height:1}
 .textlayer ::selection{background:#2563eb55}
-.mark{position:absolute;pointer-events:none;mix-blend-mode:multiply;opacity:.75;border-radius:2px}
+.mark{position:absolute;pointer-events:none;mix-blend-mode:multiply;opacity:.48;border-radius:2px}
 .note{font-size:12px;color:#64748b;line-height:1.5}
 @media(max-width:600px){.top{padding:14px 12px}.top h1{font-size:18px}.toolbar{padding:10px}button,.filebtn{padding:10px 11px;min-height:42px}.row{gap:7px}.row>*{max-width:100%}input[type=text]{min-width:0;width:100%;flex-basis:100%}.pagewrap{box-shadow:0 2px 9px #0f172a18}.pages{gap:12px}main{padding:0 8px}}
 </style>
@@ -58,7 +58,7 @@ input[type=file]{max-width:100%}.swatch{width:28px;height:28px;border:2px solid 
   <button id="clear" class="secondary" disabled>Remove all</button>
  </div>
  <div class="progress" id="progress" style="display:none;height:6px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:8px"><i id="bar" style="display:block;height:100%;width:0;background:#2563eb"></i></div><div id="status" class="status">Upload a PDF. For scanned/image-only PDFs, run OCR before selecting or searching words.</div>
- <div class="note">Tip: Drag across only the word(s) you want to highlight. Normal PDFs use word-level text boxes; scanned PDFs use OCR word boxes. OCR currently supports English and needs an internet connection to load its language data. Export keeps original PDF pages and adds vector highlights. Scanned-page OCR runs from a separate 300 DPI render; the original scanned page is not downsampled.</div>
+ <div class="note">Tip: Drag across only the word(s) you want to highlight. Normal PDFs use word-level text boxes; scanned PDFs use OCR word boxes. OCR currently supports English and needs an internet connection to load its language data. Export keeps original PDF pages and adds vector highlights.</div>
 </section>
 <div id="pages" class="pages"></div>
 </main>
@@ -129,7 +129,7 @@ $('file').addEventListener('change',async e=>{
    const span=document.createElement('span');span.textContent=t[0];span.style.left=left+'px';span.style.top=(tx[5]-fontHeight)+'px';span.style.fontSize=fontHeight+'px';span.style.fontFamily='Arial,sans-serif';span.style.transform=`rotate(${angle}rad)`;span.style.height=fontHeight+'px';span.style.width=w+'px';span.dataset.word='1';layer.appendChild(span);
   });
  }
-  pageData.push({layer,viewport:vp,canvas,wrap,pdfPage:pg});
+  pageData.push({layer,viewport:vp,canvas,wrap});
  }
  controls();setStatus(`Loaded ${pdfDoc.numPages} page(s). If the PDF has no selectable text, run OCR.`);
  }catch(err){console.error(err);setStatus('Could not open this PDF. Try another valid, unencrypted PDF.');}
@@ -144,18 +144,9 @@ $('ocr').addEventListener('click',async()=>{
    if(m.status==='recognizing text'){const pct=Math.round((m.progress||0)*100);$('bar').style.width=pct+'%';setStatus(`OCR page processing: ${pct}%`)}
   }});
   for(let i=0;i<pageData.length;i++){
-   const p=pageData[i];
-   // OCR at true 300 DPI, independent of the smaller on-screen preview canvas.
-   // This improves recognition while leaving the source PDF untouched for export.
-   const ocrViewport=p.pdfPage.getViewport({scale:300/72});
-   const ocrCanvas=document.createElement('canvas');
-   ocrCanvas.width=Math.ceil(ocrViewport.width);ocrCanvas.height=Math.ceil(ocrViewport.height);
-   const ocrContext=ocrCanvas.getContext('2d',{willReadFrequently:true});
-   await p.pdfPage.render({canvasContext:ocrContext,viewport:ocrViewport}).promise;
-   const result=await worker.recognize(ocrCanvas),words=result.data.words||[];
-   // Convert high-resolution OCR pixel coordinates into the displayed page's CSS coordinates.
-   const sx=p.viewport.width/ocrViewport.width;
-   const sy=p.viewport.height/ocrViewport.height;
+   const p=pageData[i],result=await worker.recognize(p.canvas),words=result.data.words||[];
+   const sx=parseFloat(p.canvas.style.width)/p.canvas.width;
+   const sy=parseFloat(p.canvas.style.height)/p.canvas.height;
    for(const word of words){
     if(!word.text||!word.text.trim()||!word.bbox)continue;
     const {x0,y0,x1,y1}=word.bbox;
@@ -165,11 +156,9 @@ $('ocr').addEventListener('click',async()=>{
     span.style.fontSize=Math.max(7,(y1-y0)*sy*.85)+'px';span.dataset.word='1';span.dataset.ocr='1';
     p.layer.appendChild(span);
    }
-   // Release the temporary high-resolution page bitmap before processing the next page.
-   ocrCanvas.width=0;ocrCanvas.height=0;
   }
   await worker.terminate();ocrDone=true;$('progress').style.display='none';controls();
-  setStatus('300 DPI OCR complete. Original PDF quality is preserved; drag over recognized words or search for a word.');
+  setStatus('OCR complete. Drag over individual recognized words or search for a word.');
  }catch(err){console.error(err);$('progress').style.display='none';controls();setStatus('OCR failed. Check internet connection and try a clearer or smaller PDF.')}
 });
 $('find').addEventListener('click',()=>{
@@ -187,11 +176,11 @@ $('clear').addEventListener('click',()=>{highlights=[];paintMarks();setStatus('A
 $('download').addEventListener('click',async()=>{
  if(!originalBytes||!highlights.length){setStatus('Add at least one highlight before downloading.');return;}
  try{
- setStatus('Creating highlighted PDF…');const {PDFDocument,rgb,BlendMode}=PDFLib;const out=await PDFDocument.load(originalBytes);const grouped={};
+ setStatus('Creating highlighted PDF…');const {PDFDocument,rgb}=PDFLib;const out=await PDFDocument.load(originalBytes);const grouped={};
  highlights.forEach(h=>(grouped[h.page]??=[]).push(h));
  Object.entries(grouped).forEach(([pageNo,arr])=>{
   const page=out.getPage(Number(pageNo)-1),p=pageData[Number(pageNo)-1],sx=page.getWidth()/p.viewport.width,sy=page.getHeight()/p.viewport.height;
-  arr.forEach(h=>{const c=rgbHex(h.color);page.drawRectangle({x:h.left*sx,y:page.getHeight()-(h.top+h.height)*sy,width:h.width*sx,height:h.height*sy,color:rgb(c.r,c.g,c.b),opacity:.75,blendMode:BlendMode.Multiply,borderWidth:0});});
+  arr.forEach(h=>{const c=rgbHex(h.color);page.drawRectangle({x:h.left*sx,y:page.getHeight()-(h.top+h.height)*sy,width:h.width*sx,height:h.height*sy,color:rgb(c.r,c.g,c.b),opacity:.35,borderWidth:0});});
  });
  const bytes=await out.save(),blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='highlighted.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();

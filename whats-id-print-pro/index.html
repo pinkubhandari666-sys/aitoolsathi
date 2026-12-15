@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="What's ID Print Pro helps enhance ID card photos and text, reduce glare, improve clarity and prepare front and back cards for printing."><meta name="keywords" content="ID card photo enhancer, ID card text clearer, ID card glare removal, ID card print tool, ID card front back enhancer"><meta name="robots" content="index,follow"><link rel="canonical" href="https://aitoolsathi.in/whats-id-print-pro/">
+<title>What's ID Print Pro – ID Card Photo & Text Enhancer | AI Tool Sathi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px system-ui,Arial;padding:16px}.wrap{max-width:1100px;margin:auto}
+h1{font-size:clamp(22px,4vw,32px);margin:4px 0}.sub,.muted{color:#657087;font-size:13px}
+.panel{background:#fff;border:1px solid #e0e6ef;border-radius:15px;padding:15px;margin:13px 0;box-shadow:0 4px 15px #17203308}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+h2{font-size:19px;margin:0 0 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.upload{background:#2459d3;color:white;border:0;border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer;display:inline-block}
+.secondary{background:#eaf0fb;color:#203653}button:disabled{opacity:.45;cursor:not-allowed}
+input[type=file]{display:none}input[type=number],select,input[type=text]{padding:9px;border:1px solid #ccd5e2;border-radius:8px;max-width:100%}
+input[type=range]{width:100%}label{font-size:13px;color:#526078;display:block;margin:8px 0 4px}
+.stage{background:#202938;border-radius:10px;min-height:180px;display:grid;place-items:center;overflow:hidden;margin-top:10px}
+canvas{display:block;max-width:100%;height:auto;touch-action:none}.stage canvas{cursor:crosshair}
+.placeholder{color:#dce5f6;text-align:center;padding:25px}.preview{width:100%;height:auto;background:#eef2f8;border-radius:9px}
+.tip{padding:10px;background:#fff7e6;border:1px solid #f1dfb6;border-radius:9px;color:#6c541c;font-size:13px}
+.status{font-size:13px;color:#58677f;margin-top:7px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.printpage{display:none}
+@media print{body{padding:0;background:white}.wrap>header,.noprint{display:none!important}.printpage{display:block!important}.panel{display:none!important}}
+</style></head>
+<body><main class="wrap">
+<header><h1>What's ID Print Pro</h1><div class="sub">Enhance ID card photo and text, reduce glare, and prepare front and back sides for clear printing.</div></header>
+<div class="panel noprint tip">हर तरफ के लिए फोटो चुनें। फोटो पर दिख रहे 4 नीले बिंदुओं को कार्ड के पढ़ने की सही दिशा के अनुसार लगाएँ: 1 ऊपर-बायाँ, 2 ऊपर-दायाँ, 3 नीचे-दायाँ, 4 नीचे-बायाँ। Front और Back अलग-अलग ठीक करें। जरूरत पर Rotation बटन से दिशा बदलें। Auto Orientation टेक्स्ट की लाइन-दिशा का अनुमान लगाता है; अंतिम दिशा स्क्रीन पर जाँचें।</div>
+<div class="two noprint">
+<section class="panel" id="frontPanel">
+<h2>1. Front Side</h2><div class="toolbar"><label class="upload" for="frontFile">Front फोटो चुनें</label><input id="frontFile" type="file" accept="image/*"><button class="secondary" id="frontReset" disabled>कोने Reset</button><select id="frontFixOrientation" disabled aria-label="Front card orientation"><option value="0">सीधा: 0°</option><option value="90">घुमाएँ: 90°</option><option value="180">घुमाएँ: 180°</option><option value="270">घुमाएँ: 270°</option></select><button id="frontFix" disabled>Front सीधा करें</button><button class="secondary" id="frontPreRotateLeft" disabled>↶ Crop से पहले 90°</button><button class="secondary" id="frontPreRotateRight" disabled>Crop से पहले 90° ↷</button></div><div class="muted">पहले फोटो की दिशा ठीक करें, फिर कोने सेट करके Crop करें।</div>
+<div class="stage" id="frontStage"><div class="placeholder">Front फोटो यहाँ दिखेगी</div></div>
+<div class="status" id="frontStatus">फोटो अपलोड नहीं हुई।</div>
+<label>Brightness <span id="frontBrightVal">100%</span></label><input id="frontBright" type="range" min="60" max="150" value="100" disabled>
+<label>Contrast <span id="frontContrastVal">100%</span></label><input id="frontContrast" type="range" min="60" max="180" value="100" disabled>
+<label>Sharpness <span id="frontSharpVal">0</span></label><input id="frontSharp" type="range" min="0" max="100" value="0" disabled>
+<label>Text Clarity Mode</label><select id="frontClarity" disabled><option value="natural">Natural — साफ और रंग बरकरार</option><option value="document">Document — टेक्स्ट ज्यादा साफ</option><option value="bw">Black & White — हाई-कॉन्ट्रास्ट टेक्स्ट</option></select>
+<label>Text Threshold <span id="frontThresholdVal">155</span></label><input id="frontThreshold" type="range" min="90" max="220" value="155" disabled>
+<label>Glare Removal <span id="frontGlareVal">40%</span></label><input id="frontGlare" type="range" min="0" max="100" value="40" disabled>
+<div class="muted">सफेद चमक कम करने का स्तर। ज्यादा करने पर रंग/डिटेल बदल सकती है।</div>
+<label>Photo Type / फोटो का प्रकार</label><select id="frontPhotoType" disabled><option value="mobile">मोबाइल से खींची फोटो</option><option value="old">पुराना / फीका कार्ड</option><option value="natural">Natural — बिना ज्यादा बदलाव</option></select>
+<div class="toolbar"><button class="secondary" id="frontAutoEnhance" disabled>Smart Auto Enhance</button><button class="secondary" id="frontApply" disabled>Adjustment लागू</button><button class="secondary" id="frontAdjReset" disabled>Adjustment Reset</button></div>
+<div class="toolbar" style="margin:8px 0"><button class="secondary" id="frontRotateLeft" disabled>↶ 90° बाएँ</button><button class="secondary" id="frontRotateRight" disabled>↷ 90° दाएँ</button><button class="secondary" id="frontRotate180" disabled>180°</button><button class="secondary" id="frontAutoOrient" disabled>Auto Orientation</button><button class="secondary" id="frontRotateReset" disabled>Rotation Reset</button></div>
+<canvas id="frontResult" class="preview" width="1000" height="630"></canvas>
+</section>
+<section class="panel" id="backPanel">
+<h2>2. Back Side</h2><div class="toolbar"><label class="upload" for="backFile">Back फोटो चुनें</label><input id="backFile" type="file" accept="image/*"><button class="secondary" id="backReset" disabled>कोने Reset</button><select id="backFixOrientation" disabled aria-label="Back card orientation"><option value="0">सीधा: 0°</option><option value="90">घुमाएँ: 90°</option><option value="180">घुमाएँ: 180°</option><option value="270">घुमाएँ: 270°</option></select><button id="backFix" disabled>Back सीधा करें</button><button class="secondary" id="backPreRotateLeft" disabled>↶ Crop से पहले 90°</button><button class="secondary" id="backPreRotateRight" disabled>Crop से पहले 90° ↷</button></div><div class="muted">पहले फोटो की दिशा ठीक करें, फिर कोने सेट करके Crop करें।</div>
+<div class="stage" id="backStage"><div class="placeholder">Back फोटो यहाँ दिखेगी</div></div>
+<div class="status" id="backStatus">फोटो अपलोड नहीं हुई।</div>
+<label>Brightness <span id="backBrightVal">100%</span></label><input id="backBright" type="range" min="60" max="150" value="100" disabled>
+<label>Contrast <span id="backContrastVal">100%</span></label><input id="backContrast" type="range" min="60" max="180" value="100" disabled>
+<label>Sharpness <span id="backSharpVal">0</span></label><input id="backSharp" type="range" min="0" max="100" value="0" disabled>
+<label>Text Clarity Mode</label><select id="backClarity" disabled><option value="natural">Natural — साफ और रंग बरकरार</option><option value="document">Document — टेक्स्ट ज्यादा साफ</option><option value="bw">Black & White — हाई-कॉन्ट्रास्ट टेक्स्ट</option></select>
+<label>Text Threshold <span id="backThresholdVal">155</span></label><input id="backThreshold" type="range" min="90" max="220" value="155" disabled>
+<label>Glare Removal <span id="backGlareVal">40%</span></label><input id="backGlare" type="range" min="0" max="100" value="40" disabled>
+<div class="muted">सफेद चमक कम करने का स्तर। ज्यादा करने पर रंग/डिटेल बदल सकती है।</div>
+<label>Photo Type / फोटो का प्रकार</label><select id="backPhotoType" disabled><option value="mobile">मोबाइल से खींची फोटो</option><option value="old">पुराना / फीका कार्ड</option><option value="natural">Natural — बिना ज्यादा बदलाव</option></select>
+<div class="toolbar"><button class="secondary" id="backAutoEnhance" disabled>Smart Auto Enhance</button><button class="secondary" id="backApply" disabled>Adjustment लागू</button><button class="secondary" id="backAdjReset" disabled>Adjustment Reset</button></div>
+<div class="toolbar" style="margin:8px 0"><button class="secondary" id="backRotateLeft" disabled>↶ 90° बाएँ</button><button class="secondary" id="backRotateRight" disabled>↷ 90° दाएँ</button><button class="secondary" id="backRotate180" disabled>180°</button><button class="secondary" id="backAutoOrient" disabled>Auto Orientation</button><button class="secondary" id="backRotateReset" disabled>Rotation Reset</button></div>
+<canvas id="backResult" class="preview" width="1000" height="630"></canvas>
+</section></div>
+<section class="panel noprint">
+<h2>3. Print Settings</h2>
+<div class="settings">
+<div><label>Print mode</label><select id="mode"><option value="both">Front + Back एक ही A4 पेज पर</option><option value="duplex">Duplex: Front और Back अलग-अलग पेज</option><option value="front">केवल Front</option><option value="back">केवल Back</option></select></div>
+<div><label>Card Width (mm)</label><input id="cw" type="number" value="85.6" min="30" max="150" step=".1"></div>
+<div><label>Card Height (mm)</label><input id="ch" type="number" value="54" min="20" max="100" step=".1"></div>
+<div><label>Copies</label><input id="copies" type="number" value="1" min="1" max="20"></div>
+<div><label>Paper Use</label><label style="display:flex;gap:7px;align-items:center;margin-top:8px"><input id="compactFill" type="checkbox" checked style="width:auto"> A4 पर जगह बचाएँ (Auto Arrange; Copies की संख्या के अनुसार)</label></div>
+<div><label>Resolution</label><select id="dpi"><option>150</option><option selected>300</option><option>600</option></select></div>
+<div><label>Front print X – बाएँ से (mm)</label><input id="frontX" type="number" value="10" min="0" max="124" step=".5"></div>
+<div><label>Front print Y – ऊपर से (mm)</label><input id="frontY" type="number" value="10" min="0" max="233" step=".5"></div>
+<div><label>Back print X – बाएँ से (mm)</label><input id="backX" type="number" value="100" min="0" max="124" step=".5"></div>
+<div><label>Back print Y – ऊपर से (mm)</label><input id="backY" type="number" value="10" min="0" max="233" step=".5"></div>
+<div><label>Duplex Back X Adjustment (mm)</label><input id="offsetX" type="number" value="0" min="-20" max="20" step=".5"></div>
+<div><label>Duplex Back Y Adjustment (mm)</label><input id="offsetY" type="number" value="0" min="-20" max="20" step=".5"></div>
+</div>
+<div class="tip" style="margin-top:12px">Auto Arrange चालू रहने पर Copies में जितनी संख्या देंगे, उतने ही कार्ड A4 पर कम खाली जगह के साथ grid में लगेंगे। Front + Back मोड में हर जोड़ी साथ रहेगी; Duplex में दोनों पेजों पर वही जगह रहेगी। Auto Arrange बंद करने पर नीचे के X/Y से जगह मैन्युअल सेट करें।</div>
+<div class="toolbar" style="margin-top:13px"><button id="printBtn" disabled>Front + Back Print करें</button></div>
+<div class="status" id="printStatus">पहले Front और/या Back ठीक करें।</div>
+</section>
+<section class="printpage" id="printpage"></section>
+</main>
+<script>
+const sides={};
+function solve(A,b){let n=b.length;for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];let d=A[i][i];if(Math.abs(d)<1e-10)throw Error('चारों कोने सही क्रम में चुनें।');for(let k=i;k<n;k++)A[i][k]/=d;b[i]/=d;for(let j=0;j<n;j++)if(j!==i){let q=A[j][i];for(let k=i;k<n;k++)A[j][k]-=q*A[i][k];b[j]-=q*b[i]}}return b}
+function homography(src,dst){let A=[],b=[];for(let i=0;i<4;i++){let [x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}return solve(A,b)}
+function initSide(name){
+ const s={name,img:null,points:[],drag:-1,scale:1,canvas:null,ctx:null,clean:null,ready:false,rotation:0};sides[name]=s;
+ const $=id=>document.getElementById(name+id);
+ s.stage=$( 'Stage');s.file=$( 'File');s.status=$( 'Status');s.result=$( 'Result');s.rctx=s.result.getContext('2d');
+ s.file.addEventListener('change',e=>{
+  const f=e.target.files && e.target.files[0]; if(!f)return;
+  s.status.textContent='फोटो पढ़ी जा रही है...';
+  if(!/^image\/(jpeg|png|webp|bmp|gif)$/i.test(f.type) && !/\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name)){
+    s.status.textContent='यह फोटो फॉर्मेट सपोर्ट नहीं है। JPG, PNG या WEBP चुनें।'; return;
+  }
+  const reader=new FileReader();
+  reader.onerror=()=>{s.status.textContent='फोटो पढ़ नहीं पाए। फाइल को PC में सेव करके फिर चुनें।';};
+  reader.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      if(!im.naturalWidth || !im.naturalHeight){s.status.textContent='फोटो खाली या खराब है। दूसरी फोटो चुनें।';return;}
+      s.img=im;s.canvas=document.createElement('canvas');s.canvas.width=im.naturalWidth;s.canvas.height=im.naturalHeight;
+      s.ctx=s.canvas.getContext('2d');s.ctx.drawImage(im,0,0);
+      s.points=[[im.naturalWidth*.06,im.naturalHeight*.06],[im.naturalWidth*.94,im.naturalHeight*.06],[im.naturalWidth*.94,im.naturalHeight*.94],[im.naturalWidth*.06,im.naturalHeight*.94]];
+      showEditor(s);['Reset','Fix','PreRotateLeft','PreRotateRight','FixOrientation'].forEach(x=>$(x).disabled=false);
+      s.status.textContent='फोटो सफलतापूर्वक लोड हुई। नीले बिंदुओं को कार्ड के चारों कोनों पर सेट करें।';
+      s.ready=false;updatePrint();
+    };
+    im.onerror=()=>{s.status.textContent='इस फोटो को खोल नहीं पाए। इसे JPG या PNG में सेव करके फिर चुनें।';};
+    im.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+ function showEditor(){s.stage.innerHTML='';let c=document.createElement('canvas');s.edit=c;let maxW=Math.max(240,Math.min(s.stage.clientWidth-16,760)),maxH=440;s.scale=Math.min(maxW/s.canvas.width,maxH/s.canvas.height,1);c.width=s.canvas.width;c.height=s.canvas.height;c.style.width=(c.width*s.scale)+'px';c.style.height=(c.height*s.scale)+'px';s.stage.appendChild(c);c.addEventListener('pointerdown',s.editDown);c.addEventListener('pointermove',s.editMove);c.addEventListener('pointerup',s.editUp);c.addEventListener('pointercancel',s.editUp);drawPoints()}
+ function drawPoints(){let c=s.edit,ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(s.canvas,0,0);ctx.strokeStyle='#00d7ff';ctx.lineWidth=Math.max(3,c.width/400);ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.stroke();s.points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],Math.max(12,c.width/65),0,Math.PI*2);ctx.fillStyle='#1769ff';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='white';ctx.font='bold '+Math.max(14,c.width/55)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,p[0],p[1])})}
+ s.draw=drawPoints;
+ s.editPointer=p=>{let r=s.edit.getBoundingClientRect();return [(p.clientX-r.left)*s.edit.width/r.width,(p.clientY-r.top)*s.edit.height/r.height]};
+ s.editDown=e=>{let p=s.editPointer(e),best=1e9;s.points.forEach((q,i)=>{let d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<best){best=d;s.drag=i}});if(best>Math.max(40,s.canvas.width/16))s.drag=-1;else s.edit.setPointerCapture(e.pointerId)};
+ s.editMove=e=>{if(s.drag<0)return;let p=s.editPointer(e);s.points[s.drag]=[Math.max(0,Math.min(s.canvas.width,p[0])),Math.max(0,Math.min(s.canvas.height,p[1]))];drawPoints()};
+ s.editUp=()=>s.drag=-1;
+ $( 'Reset').onclick=()=>{if(!s.img)return;s.points=[[s.canvas.width*.06,s.canvas.height*.06],[s.canvas.width*.94,s.canvas.height*.06],[s.canvas.width*.94,s.canvas.height*.94],[s.canvas.width*.06,s.canvas.height*.94]];s.draw()};
+ function rotateSource(deg){
+  if(!s.canvas)return;
+  const old=s.canvas,ow=old.width,oh=old.height,swap=Math.abs(deg)%180===90;
+  const nw=swap?oh:ow,nh=swap?ow:oh, nc=document.createElement('canvas');nc.width=nw;nc.height=nh;
+  const cx=nc.getContext('2d');cx.translate(nw/2,nh/2);cx.rotate(deg*Math.PI/180);cx.drawImage(old,-ow/2,-oh/2);
+  const transform=([x,y])=>deg===90?[oh-y,x]:deg===-90?[y,ow-x]:[ow-x,oh-y];
+  // Keep semantic corner order after rotating the source image: TL, TR, BR, BL.
+  const order=deg===90?[3,0,1,2]:deg===-90?[1,2,3,0]:[2,3,0,1];
+  s.points=order.map(index=>transform(s.points[index]));
+  s.canvas=nc;s.ctx=cx;
+  showEditor();
+  s.status.textContent='फोटो की दिशा बदली गई। अब चारों कोने कार्ड के अनुसार सेट करें।';
+ }
+ $( 'PreRotateLeft').onclick=()=>rotateSource(-90);
+ $( 'PreRotateRight').onclick=()=>rotateSource(90);
+ $( 'Fix').onclick=()=>{try{
+ let angle=Number($( 'FixOrientation').value)||0;
+ let order=angle===90?[3,0,1,2]:angle===180?[2,3,0,1]:angle===270?[1,2,3,0]:[0,1,2,3];
+ let orderedPoints=order.map(i=>s.points[i]);
+ // Measure the selected card quadrilateral and preserve its natural aspect ratio.
+ const dist=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+ const top=(dist(orderedPoints[0],orderedPoints[1])+dist(orderedPoints[3],orderedPoints[2]))/2;
+ const side=(dist(orderedPoints[0],orderedPoints[3])+dist(orderedPoints[1],orderedPoints[2]))/2;
+ const ratio=Math.max(0.5,Math.min(2.5,side/Math.max(1,top)));
+ let w=1000,h=Math.max(400,Math.round(w*ratio));
+ let H=homography([[0,0],[w,0],[w,h],[0,h]],orderedPoints),[a,b,c,d,e,f,g,k]=H,src=s.ctx.getImageData(0,0,s.canvas.width,s.canvas.height).data,out=s.rctx.createImageData(w,h),dst=out.data,sw=s.canvas.width,sh=s.canvas.height;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let den=g*x+k*y+1,sx=(a*x+b*y+c)/den,sy=(d*x+e*y+f)/den,i=(y*w+x)*4;if(sx>=0&&sy>=0&&sx<sw-1&&sy<sh-1){let xx=Math.floor(sx),yy=Math.floor(sy),dx=sx-xx,dy=sy-yy,p=(yy*sw+xx)*4;for(let ch=0;ch<3;ch++)dst[i+ch]=src[p+ch]*(1-dx)*(1-dy)+src[p+4+ch]*dx*(1-dy)+src[p+sw*4+ch]*(1-dx)*dy+src[p+sw*4+4+ch]*dx*dy;dst[i+3]=255}else{dst[i]=dst[i+1]=dst[i+2]=255;dst[i+3]=255}}s.result.width=w;s.result.height=h;s.rctx=s.result.getContext('2d');s.rctx.putImageData(out,0,0);s.clean=s.rctx.getImageData(0,0,w,h);s.ready=true;s.status.textContent='सीधा किया गया। अब adjustment करें या print करें।';['Bright','Contrast','Sharp','Clarity','Threshold','Glare','PhotoType','AutoEnhance','Apply','AdjReset','RotateLeft','RotateRight','Rotate180','AutoOrient','RotateReset'].forEach(x=>$(x).disabled=false);updatePrint()}catch(err){alert(err.message)}};
+ const bright=$( 'Bright'),contrast=$( 'Contrast'),sharp=$( 'Sharp'),clarity=$( 'Clarity'),threshold=$( 'Threshold'),glare=$( 'Glare');
+ $( 'AutoEnhance').onclick=()=>{const t=$( 'PhotoType').value;if(t==='mobile'){bright.value=102;contrast.value=110;sharp.value=32;glare.value=38;clarity.value='natural'}else if(t==='old'){bright.value=105;contrast.value=112;sharp.value=38;glare.value=48;clarity.value='natural'}else{bright.value=100;contrast.value=106;sharp.value=24;glare.value=20;clarity.value='natural'}labels();$( 'Apply').click();s.status.textContent='Photo + text enhancement लागू हुआ। चेहरा और रंग natural रखने के लिए sharpening हल्की रखी गई है। जरूरत पर स्लाइडर समायोजित करें।'};
+ function labels(){$( 'BrightVal').textContent=bright.value+'%';$( 'ContrastVal').textContent=contrast.value+'%';$( 'SharpVal').textContent=sharp.value;$( 'ThresholdVal').textContent=threshold.value;$( 'GlareVal').textContent=glare.value+'%'}
+ [bright,contrast,sharp,threshold,glare].forEach(x=>x.addEventListener('input',labels));
+ $( 'Apply').onclick=()=>{
+  if(!s.clean)return;
+  const w=s.result.width,h=s.result.height,src=s.clean.data,out=s.rctx.createImageData(w,h),dst=out.data;
+  const br=Number(bright.value)/100,co=Number(contrast.value)/100,sh=Number(sharp.value)/100,mode=clarity.value,cut=Number(threshold.value),gl=Number(glare.value)/100;
+  const gray=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++){const p=i*4;let r=src[p],g=src[p+1],b=src[p+2];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx-mn,hl=Math.max(0,Math.min(1,(mx-185)/70))*Math.max(0,Math.min(1,(75-sat)/65))*gl,cp=hl*(0.28+0.32*Math.max(0,Math.min(1,(mx-170)/85)));r-= (r-Math.min(r,190))*cp;g-=(g-Math.min(g,190))*cp;b-=(b-Math.min(b,190))*cp;gray[i]=Math.max(0,Math.min(255,((.299*r+.587*g+.114*b)*br-128)*co+128))}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=(y*w+x)*4,k=y*w+x;
+   // Specular-glare suppression: compress near-white highlights and gently restore local colour.
+   const rr=src[i],gg=src[i+1],bb=src[i+2],mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),sat=mx-mn;
+   const highlight=Math.max(0,Math.min(1,(mx-185)/70))*Math.max(0,Math.min(1,(75-sat)/65))*gl;
+   let glareR=rr,glareG=gg,glareB=bb;
+   if(highlight>0){const local=Math.max(0,Math.min(1,(mx-170)/85));const compress=highlight*(0.28+0.32*local);glareR=rr-(rr- Math.min(rr,190))*compress;glareG=gg-(gg-Math.min(gg,190))*compress;glareB=bb-(bb-Math.min(bb,190))*compress;}
+   if(mode==='bw'){
+    let sum=0,n=0;for(let yy=Math.max(0,y-7);yy<=Math.min(h-1,y+7);yy+=2)for(let xx=Math.max(0,x-7);xx<=Math.min(w-1,x+7);xx+=2){sum+=gray[yy*w+xx];n++}
+    const v=gray[k]<Math.min(cut,(sum/n)-8)?0:255;dst[i]=dst[i+1]=dst[i+2]=v;
+   }else if(mode==='document'){
+    let sum=0,n=0;for(let yy=Math.max(0,y-3);yy<=Math.min(h-1,y+3);yy+=2)for(let xx=Math.max(0,x-3);xx<=Math.min(w-1,x+3);xx+=2){sum+=gray[yy*w+xx];n++}
+    const local=sum/n,v=Math.max(0,Math.min(255,(gray[k]+(gray[k]-local)*(.55+sh*1.2)-128)*1.12+142));
+    dst[i]=dst[i+1]=dst[i+2]=v;
+   }else{
+    for(let ch=0;ch<3;ch++){let v=[glareR,glareG,glareB][ch]*br;if(sh){const amount=sh*0.18;let l=src[(y*w+Math.max(0,x-1))*4+ch],r=src[(y*w+Math.min(w-1,x+1))*4+ch],u=src[(Math.max(0,y-1)*w+x)*4+ch],d=src[(Math.min(h-1,y+1)*w+x)*4+ch];v=(1+4*amount)*v-amount*(l+r+u+d)*br}v=(v-128)*co+128;dst[i+ch]=Math.max(0,Math.min(255,v))}
+   }
+   dst[i+3]=255;
+  }
+  s.rctx.putImageData(out,0,0);s.status.textContent='Text clarity adjustment लागू हुआ। रिजल्ट की स्पष्टता जाँचें।';
+ };
+ $( 'AdjReset').onclick=()=>{bright.value=contrast.value=100;sharp.value=0;clarity.value='natural';threshold.value=155;glare.value=40;labels();if(s.clean)s.rctx.putImageData(s.clean,0,0)};
+ function rotateCard(deg){
+  if(!s.ready)return;
+  const old=document.createElement('canvas');old.width=s.result.width;old.height=s.result.height;
+  old.getContext('2d').drawImage(s.result,0,0);
+  const swap=Math.abs(deg)%180===90, nw=swap?old.height:old.width, nh=swap?old.width:old.height;
+  s.result.width=nw;s.result.height=nh;
+  s.rctx.save();s.rctx.translate(nw/2,nh/2);s.rctx.rotate(deg*Math.PI/180);
+  s.rctx.drawImage(old,-old.width/2,-old.height/2);s.rctx.restore();
+  s.clean=s.rctx.getImageData(0,0,nw,nh);s.rotation=(s.rotation+deg+360)%360;
+  s.status.textContent='Rotation बदला गया: '+s.rotation+'°';
+ }
+ $( 'RotateLeft').onclick=()=>rotateCard(-90);
+ $( 'RotateRight').onclick=()=>rotateCard(90);
+ $( 'Rotate180').onclick=()=>rotateCard(180);
+ function detectTextAxis(){
+  const w=s.result.width,h=s.result.height;
+  const data=s.rctx.getImageData(0,0,w,h).data;
+  // Sample luminance gradients inside the card, ignoring a small outer margin.
+  let horizontal=0,vertical=0,count=0;
+  const step=3;
+  for(let y=8;y<h-8;y+=step)for(let x=8;x<w-8;x+=step){
+   const i=(y*w+x)*4;
+   const lum=(j)=>.299*data[j]+.587*data[j+1]+.114*data[j+2];
+   const gx=Math.abs(lum(i+4)-lum(i-4));
+   const gy=Math.abs(lum(i+w*4)-lum(i-w*4));
+   horizontal+=gx; vertical+=gy; count++;
+  }
+  return {horizontal:horizontal/count,vertical:vertical/count};
+ }
+ $( 'AutoOrient').onclick=()=>{
+  if(!s.ready)return;
+  const scores=detectTextAxis();
+  const ratio=scores.horizontal/(scores.vertical||.001);
+  if(ratio>1.12){s.status.textContent='Text lines horizontal लग रही हैं। 90° rotation की जरूरत नहीं। अगर अक्षर उल्टे हैं तो 180° दबाएँ।';}
+  else if(ratio<0.89){rotateCard(90);s.status.textContent='Auto Orientation: कार्ड को 90° घुमाया गया। टेक्स्ट जाँच लें; उल्टा हो तो 180° दबाएँ।';}
+  else{s.status.textContent='दिशा स्पष्ट नहीं पहचान पाए। 90° Left/Right से जाँचें।';}
+ };
+ $( 'RotateReset').onclick=()=>{if(!s.ready)return;const deg=(360-s.rotation)%360;if(deg)rotateCard(deg);s.rotation=0;s.status.textContent='Rotation Reset हो गया।'};
+}
+initSide('front');initSide('back');
+function updatePrint(){let any=sides.front.ready||sides.back.ready;document.getElementById('printBtn').disabled=!any;document.getElementById('printStatus').textContent=any?'तैयार: उपलब्ध sides प्रिंट की जा सकती हैं।':'पहले Front और/या Back ठीक करें।'}
+document.getElementById('printBtn').onclick=()=>{
+ const f=sides.front,b=sides.back,mode=document.getElementById('mode').value;
+ if((mode==='front'&&!f.ready)||(mode==='back'&&!b.ready)||(mode==='both'&&(!f.ready||!b.ready))||(mode==='duplex'&&(!f.ready||!b.ready))){alert('चुने गए Print Mode के लिए जरूरी फोटो पहले upload और straighten करें।');return}
+ const cw=Number(document.getElementById('cw').value),ch=Number(document.getElementById('ch').value),copies=Math.max(1,Math.min(20,Number(document.getElementById('copies').value)||1)),dpi=Number(document.getElementById('dpi').value);
+ const fx=Number(document.getElementById('frontX').value)||0,fy=Number(document.getElementById('frontY').value)||0,bx=Number(document.getElementById('backX').value)||0,by=Number(document.getElementById('backY').value)||0,ox=Number(document.getElementById('offsetX').value)||0,oy=Number(document.getElementById('offsetY').value)||0;
+ const compact=document.getElementById('compactFill').checked, pageW=210,pageH=297,margin=8,gap=3;
+ if(cw<=0||ch<=0||cw>pageW-2*margin||ch>pageH-2*margin){alert('Card size A4 शीट के लिए बहुत बड़ा है। Card Width/Height जाँचें।');return}
+ if(!compact&&(fx<0||fy<0||bx<0||by<0||fx+cw*copies+gap*(copies-1)>pageW||bx+cw*copies+gap*(copies-1)>pageW||fy+ch>pageH||by+ch>pageH)){alert('Card की X/Y position A4 शीट (210 × 297 mm) के बाहर है।');return}
+ function data(side){let c=document.createElement('canvas');c.width=Math.round(cw/25.4*dpi);c.height=Math.round(ch/25.4*dpi);let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const scale=Math.min(c.width/side.result.width,c.height/side.result.height),dw=side.result.width*scale,dh=side.result.height*scale;x.drawImage(side.result,(c.width-dw)/2,(c.height-dh)/2,dw,dh);return c.toDataURL('image/png')}
+ const fd=f.ready?data(f):'',bd=b.ready?data(b):'',page=document.getElementById('printpage');page.innerHTML='';
+ function positions(pair=false){
+  const cellW=pair?cw*2+gap:cw, cols=Math.max(1,Math.floor((pageW-2*margin+gap)/(cellW+gap))), rows=Math.max(1,Math.floor((pageH-2*margin+gap)/(ch+gap)));
+  const capacity=cols*rows, count=Math.min(copies,capacity);
+  const arr=[];for(let i=0;i<count;i++){const col=i%cols,row=Math.floor(i/cols);if(row>=rows)break;const x=compact?margin+col*(cellW+gap):(pair?fx:fx),y=compact?margin+row*(ch+gap):(pair?fy:fy);arr.push({x,y,backX:pair?x+cw+gap:x})}return arr;
+ }
+ function sheet(items){
+  let div=document.createElement('div');div.style.cssText='position:relative;width:210mm;height:297mm;padding:0;margin:0;overflow:hidden;page-break-after:always;break-after:page;';
+  items.forEach(({url,x,y})=>{for(let i=0;i<(compact?1:copies);i++){let im=document.createElement('img');im.src=url;im.style.cssText='position:absolute;left:'+(x+i*(cw+gap))+'mm;top:'+y+'mm;width:'+cw+'mm;height:'+ch+'mm;object-fit:contain;margin:0;padding:0;border:0;';div.appendChild(im)}});
+  page.appendChild(div);
+ }
+ if(compact){
+  const pair=mode==='both',pos=positions(pair);
+  if(mode==='both'){const items=[];pos.forEach(q=>{items.push({url:fd,x:q.x,y:q.y},{url:bd,x:q.backX,y:q.y})});sheet(items)}
+  else if(mode==='duplex'){sheet(pos.map(q=>({url:fd,x:q.x,y:q.y})));sheet(pos.map(q=>({url:bd,x:q.x+ox,y:q.y+oy})))}
+  else if(mode==='front')sheet(pos.map(q=>({url:fd,x:q.x,y:q.y})));
+  else sheet(pos.map(q=>({url:bd,x:q.x,y:q.y})));
+ }else{
+  if(mode==='both')sheet([{url:fd,x:fx,y:fy},{url:bd,x:bx,y:by}]);
+  else if(mode==='duplex'){sheet([{url:fd,x:fx,y:fy}]);sheet([{url:bd,x:fx+ox,y:fy+oy}]);}
+  else if(mode==='front')sheet([{url:fd,x:fx,y:fy}]);
+  else sheet([{url:bd,x:bx,y:by}]);
+ }
+ setTimeout(()=>window.print(),300)
+};
+</script></body></html>
