@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 
 <html lang="en"><head>
-<script></script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Resize images online. Change image dimensions for websites, documents, forms and social media while preparing files for download. Try it online." name="description"/>
+<script></script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Resize images online by changing their dimensions for websites, documents, forms and social media. Prepare resized image files for download." name="description"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="image resizer, image resizer online, free image resizer online" name="keywords"/>
+<meta content="image resizer, resize image online, photo resizer, image size changer, change image dimensions, resize JPG online, resize PNG online, free image resizer, picture resizer, online photo resize" name="keywords"/>
 <link href="https://aitoolsathi.in/resize-image/" rel="canonical"/>
-<meta content="Resize Image Online | AI Tool Sathi" property="og:title"/>
-<meta content="Resize images online. Change image dimensions for websites, documents, forms and social media while preparing files for download. Try it online." property="og:description"/>
+<meta content="Image Resizer Online | Resize Photos – AI Tool Sathi" property="og:title"/>
+<meta content="Resize images online by changing their dimensions for websites, documents, forms and social media. Prepare resized image files for download." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://aitoolsathi.in/resize-image/" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="v12-protect-pdf-fixed" name="tool-saathi-version"/>
-<title>Resize Image Online | AI Tool Sathi</title><style>
+<title>Image Resizer Online | Resize Photos – AI Tool Sathi</title><style>
 .voice-help-note{font-size:11px;opacity:.72;margin-top:4px}
 .seo-tool-link{display:inline-block;margin:4px 0 7px;font-size:11px;color:#7c3aed;text-decoration:underline;position:relative;z-index:2}
 </style>
@@ -1069,9 +1069,26 @@ const ATS_SEO_PAGES = {
     ]
   });
 
-  window.addEventListener('load',function(){
-    if(typeof window.openTool==='function') window.openTool(page.toolName||page.name);
-  });
+  /* Reliable dedicated-tool launcher: wait until the shared tool engine is ready.
+     * Handles slow mobile loading and script-order differences without changing tool logic. */
+  (function launchDedicatedToolWhenReady(){
+    var attempts=0, launched=false;
+    function tryLaunch(){
+      if(launched) return;
+      if(typeof window.openTool==='function'){
+        launched=true;
+        try { window.openTool(page.toolName||page.name); }
+        catch(err){ console.error('Dedicated tool launch failed:',err); }
+        return;
+      }
+      attempts++;
+      if(attempts<80) window.setTimeout(tryLaunch,100);
+      else console.error('Dedicated tool engine did not become ready for:',page.name);
+    }
+    if(document.readyState==='complete') window.setTimeout(tryLaunch,0);
+    else window.addEventListener('load',tryLaunch,{once:true});
+    window.addEventListener('DOMContentLoaded',tryLaunch,{once:true});
+  })();
 })();
 </script>
 <link href="/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml"/>
@@ -1092,7 +1109,8 @@ const ATS_SEO_PAGES = {
 </style>
 <style>#aits-original-guide{padding:42px 0;background:#f8fafc}#aits-original-guide .wrap{max-width:1040px;margin:auto;padding:0 20px}#aits-original-guide h2{font-size:1.65rem;margin:0 0 16px}#aits-original-guide p{line-height:1.75;color:#435064;margin:0 0 14px}</style><script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3773073955353988"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Resizer Online", "url": "https://aitoolsathi.in/resize-image/", "description": "Resize images online. Change image dimensions for websites, documents, forms and social media while preparing files for download. Try it online.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true}</script>
-<style>.invoice-global-link{display:inline-block;margin:6px 10px;padding:8px 12px;border-radius:9px;background:#f1efff;color:#4b3cc4!important;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #ddd9ff}.invoice-global-link:hover{background:#e7e2ff}</style></head><body>
+<style>.invoice-global-link{display:inline-block;margin:6px 10px;padding:8px 12px;border-radius:9px;background:#f1efff;color:#4b3cc4!important;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #ddd9ff}.invoice-global-link:hover{background:#e7e2ff}</style><meta name="primary-keyword" content="image resizer"/>
+</head><body>
 <header><div class="wrap nav"><a class="logo" href="#">AI <b>Tool Saathi</b></a><nav><a href="#ai">AI Tools</a><a href="#pdf">PDF Tools</a><a href="#image">Image Tools</a><a href="#docs">Document Tools</a><a class="invoice-global-link" href="/invoice-maker/">🧾 Invoice Maker</a></nav><div class="auth-actions"><button class="auth-btn primary" id="loginOpen">Login / Sign up</button><div class="auth-user" id="authUser"><div class="auth-profile"><img alt="" class="auth-avatar" id="authAvatar"/><span id="authName"></span><button id="logoutBtn">Logout</button></div></div></div></div></header>
 <main><section class="hero"><div class="wrap"><span class="badge">Resize Image · AI Tool Saathi</span><h1>Best Image Resizer Online</h1><p>Resize images online with AI Tool Saathi. Change image width, height and pixel dimensions before downloading the processed image.</p><div class="search"><input id="search" placeholder="Search tools: Merge PDF, Resize Image..."/><button class="btn" onclick="filterTools()">Search</button></div></div></section>
 <section><div class="wrap"><div class="head"><h2>Popular Tools</h2><p>Start quickly with the most useful tools.</p></div><div class="grid">
